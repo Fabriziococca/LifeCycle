@@ -4,6 +4,7 @@ Consolidación 17/11/2026. Mantener el detalle funcional en sus fuentes enlazada
 
 | Decisión | Estado y fuente |
 | --- | --- |
+| Uso exclusivamente personal | El 29/11/2026 Fabrizio confirmó que LifeCycle queda para su propio uso. Las prioridades de producto se deciden por su rutina. QA conserva su función de prueba. El diagnóstico de uso está en etapa de propuesta y los cambios de visibilidad quedan a elección de Fabrizio. Ver [propuesta de diagnóstico](docs/PROPUESTA_DIAGNOSTICO_DE_USO.md). |
 | Una aplicación y cuenta, espacios Personal / Trabajo | Vigente desde 21/10. Seguridad, dispositivos, apariencia y backups compartidos; no duplicar perfiles o datos por presentación. docs/ORGANIZACION_Y_DISENO_2026-10-21.md |
 | Misma UX entre dominios | Reutilizar controles y formularios; registro frecuente de tarjeta en un toque, otra fecha en menú, detalles secundarios colapsados. docs/UX_CONVENTIONS.md; módulos de Clientes/Salud |
 | Diseño blanco/negro y cereza/rosa | Propuesta aprobada 25/10 aplicada a toda la app, ambos temas y PC/móvil. Sustituye carbón/piedra y azules anteriores. Navegación sin destellos ni entradas animadas. docs/REDISENO_VISUAL_2026-10-25.md |
