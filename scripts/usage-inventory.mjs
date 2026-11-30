@@ -6,6 +6,11 @@ import path from 'node:path';
 import { TODAY_QUICK_ACTIONS } from '../product-preferences.mjs';
 
 const allowed = /^[a-zA-Z][\w-]{0,75}$/;
+export function retainPublishedControls(current, previous) {
+    for(const key of Object.keys(previous).sort()) {
+        if(!Object.hasOwn(current,key)) current[key]=previous[key];
+    }
+}
 const helpers = { WorkModule:'work-action:', MaintenanceView:'work-action:maintenance-', RetainerView:'work-action:retainer-', AppointmentsModule:'appointment-action:', ChargingModule:'charge-action:', FinanceWorkspaceModule:'fw-action:' };
 export async function inventory(root, html) {
     const catalog = {};

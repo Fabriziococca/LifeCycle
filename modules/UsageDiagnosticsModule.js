@@ -225,6 +225,8 @@ export class UsageDiagnosticsModule {
                 if(!raw || this.session!==session || auth.readyUserId!==session.user) continue;
                 const response=await fetch('/api/usage/sample',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:raw,signal:AbortSignal.timeout(12000),keepalive:true});
                 if(response.status===403 && this.session===session) {this.disconnect();this.checked=true;this.clearQueue(session.user);break;}
+                // An invalid saved snapshot must not starve other streams or the next day.
+                if(response.status===400 || response.status===413) {localStorage.removeItem(key);continue;}
                 if(!response.ok) break;
                 if(localStorage.getItem(key)===raw) localStorage.removeItem(key);
             }

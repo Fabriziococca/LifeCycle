@@ -1,7 +1,7 @@
 {
   "name": "LifeCycle",
   "short_name": "LifeCycle",
-  "description": "Control unificado de hÃ¡bitos, lentes de contacto e higiene del hogar",
+  "description": "Organizá Personal y Trabajo con tareas, ciclos, recordatorios y clientes.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#141414",

@@ -4,13 +4,19 @@ import { createHash } from 'node:crypto';
 import { browserAssetNames } from '../browser-assets.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inventory } from './usage-inventory.mjs';
+import { inventory, retainPublishedControls } from './usage-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const htmlFile = path.join(root, 'index.html');
 const html = await readFile(htmlFile, 'utf8');
 const { sources, catalog, taggedHtml } = await inventory(root, html);
 const catalogPath = path.join(root,'usage-catalog.json');
+// A phone may still be running the previous bundle with a queued, valid sample.
+// Preserve shipped identifiers for replay and for interpreting historical reports.
+let previousCatalog={};
+try {previousCatalog=JSON.parse(await readFile(catalogPath,'utf8'));}
+catch(error) {if(error.code!=='ENOENT') throw error;}
+retainPublishedControls(catalog,previousCatalog);
 const catalogText = JSON.stringify(catalog,null,2)+'\n';
 if (process.argv.includes('--check')) {
     if ((await readFile(catalogPath,'utf8')).replaceAll('\r\n','\n') !== catalogText) throw new Error('Usage inventory is stale');

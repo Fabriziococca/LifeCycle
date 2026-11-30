@@ -6,6 +6,10 @@ Actualizado el 29/11/2026. El último corte operativo verificado en este documen
 
 Fabrizio eligió el lazo A para la aplicación y autorizó la medición privada durante 90 días. El [diagnóstico de uso](docs/PROPUESTA_DIAGNOSTICO_DE_USO.md) incluye el método para recuperar los resultados. Las imágenes originales y su comparativa permanecen en `qa-preview/marca-2026-11-29/`.
 
+- Alta propietaria confirmada desde el 29/11/2026 a las 21:15 hasta el 27/02/2027 a las 21:15 de Argentina. El día 30 se cumple el 29/12/2026. La consulta posterior conserva los resultados. El único efecto autorizado es medir.
+- En la primera publicación `3ad9e89`, QA autenticada abrió Buscar → Guía → Editar una comida. El informe recuperado desde Supabase registró una visita a Nutrición desde Buscar, cero clics directos en su pestaña y un día de exposición. «Bloquear LifeCycle» figuró con cero usos y la decisión de conservarlo. Evidencia sintética en `.tmp-sb/diagnostico-lazo/`.
+- Dos navegadores aislados, PC y móvil emulado, comprobaron que los datos pendientes sobrevivieran a una recarga tras un fallo de envío. En PostgreSQL, dos dispositivos durante siete días simulados produjeron 14 inserciones, 14 actualizaciones y 14 reintentos sin efecto. Dos bases PostgreSQL 17.12 reconstruidas pasaron el ensayo de recuperación con las 42 migraciones. El costo adicional contratado es USD 0.
+
 ## Acciones rápidas de Hoy del 19/11
 
 - La versión publicada es `bd59b86`. La comprobación visual de QA detectó que faltaba el icono de Nutrición. La versión final usa el icono de cubiertos incluido en la app y comprueba que todos los atajos tengan un icono disponible. Validate LifeCycle y Manual Deploy pasaron. Health confirmó el commit y un ciclo exitoso de avisos y renovaciones. Render registró cero advertencias, errores de aplicación o respuestas 5xx entre las 23:21 y 23:25 de Argentina.

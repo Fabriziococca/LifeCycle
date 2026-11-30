@@ -44,7 +44,7 @@ export function buildUsageReport(samples, {minDays=7}={}) {
         control:r.key, finalidad:catalog[r.key] || r.key, origen:r.source, dispositivo:r.device,
         dias_visible:r.visible.size,dias_usado:r.active.size,usos:r.uses,ultimo_uso:r.last,
         lectura:r.key==='id:privacy-lock-btn'?'Conservar por decisión personal':
-            /backup|recover/i.test(r.key+' '+catalog[r.key])?'Revisión individual por protección':
+            /backup|recover|respaldo|recuperaci[oó]n|restaur/i.test(r.key+' '+catalog[r.key])?'Revisión individual por protección':
             r.key==='ui:unmapped'?'Cobertura parcial, sin identificar':
             r.uses?'Usado':r.key.startsWith('visit:') && r.visible.size?'Pantalla visible, sin apertura intencional':
             catalog[r.key]?.includes('(grupo de plantilla)')?'Grupo de controles, revisar cobertura':

@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildUsageReport,validSample,localDay } from '../usage-diagnostic.mjs';
+import { retainPublishedControls } from '../scripts/usage-inventory.mjs';
 const sample={stream:'12345678-1234-4000-9000-012345678901',day:'2026-11-29',device:'pc',revision:1,counters:[['quick:open_nutrition','hoy-section',1,1]]};
+test('Previously published controls remain in the shared allowlist after a release',()=>{
+    const current={navigation:'Navegación actual'};
+    retainPublishedControls(current,{old:'Acceso anterior',navigation:'Nombre anterior'});
+    assert.deepEqual(current,{old:'Acceso anterior',navigation:'Navegación actual'});
+});
 test('Only catalogued counters and entry points cross the diagnostic boundary',()=>{
     assert.equal(validSample(sample),true);
     for(const row of [['nombre de cliente','nav',1,1],['ui:more','consulta privada',1,1],['ui:more','nav',-1,1],['ui:more','nav',0,0],['ui:more','nav',1,1,'texto']]) assert.equal(validSample({...sample,counters:[row]}),false);
