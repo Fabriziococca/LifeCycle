@@ -1,6 +1,6 @@
 # Estado actual de LifeCycle
 
-Actualizado el 29/11/2026. El último corte operativo verificado en este documento corresponde al 19/11. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+Actualizado el 29/11/2026. Último corte operativo verificado el 29/11. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 
 ## Marca y diagnóstico del 29/11
 
@@ -9,6 +9,7 @@ Fabrizio eligió el lazo A para la aplicación y autorizó la medición privada 
 - Alta propietaria confirmada desde el 29/11/2026 a las 21:15 hasta el 27/02/2027 a las 21:15 de Argentina. El día 30 se cumple el 29/12/2026. La consulta posterior conserva los resultados. El único efecto autorizado es medir.
 - En la primera publicación `3ad9e89`, QA autenticada abrió Buscar → Guía → Editar una comida. El informe recuperado desde Supabase registró una visita a Nutrición desde Buscar, cero clics directos en su pestaña y un día de exposición. «Bloquear LifeCycle» figuró con cero usos y la decisión de conservarlo. Evidencia sintética en `.tmp-sb/diagnostico-lazo/`.
 - Dos navegadores aislados, PC y móvil emulado, comprobaron que los datos pendientes sobrevivieran a una recarga tras un fallo de envío. En PostgreSQL, dos dispositivos durante siete días simulados produjeron 14 inserciones, 14 actualizaciones y 14 reintentos sin efecto. Dos bases PostgreSQL 17.12 reconstruidas pasaron el ensayo de recuperación con las 42 migraciones. El costo adicional contratado es USD 0.
+- La versión final `0737ad8` pasó [Validate LifeCycle](https://github.com/Fabriziococca/LifeCycle/actions/runs/46328008353) y Manual Deploy `dep-dc6c1emi0phs738fn6u0`. Pasaron 572 pruebas locales. Health confirmó el commit y éxitos de avisos y renovaciones después de publicar. Los siete archivos de marca comprobados por HTTP coincidieron byte por byte con los locales. La sesión QA recibió el manifiesto actualizado, volvió a Hoy y la base registró una visita desde navegación. Su alta de diagnóstico quedó pausada. El reemplazo del icono en un lanzador físico queda a cargo del sistema del teléfono.
 
 ## Acciones rápidas de Hoy del 19/11
 
