@@ -27,7 +27,7 @@ export class AdaptiveNavigationModule {
         shellHeader.className = 'adaptive-nav-header';
         shellHeader.innerHTML = `
             <span class="adaptive-nav-brand" aria-label="LifeCycle">
-                <i class="ph-fill ph-activity" aria-hidden="true"></i>
+                <img src="assets/brand/lazo-96.png" alt="" width="34" height="34">
                 <span>LifeCycle</span>
             </span>
             <button

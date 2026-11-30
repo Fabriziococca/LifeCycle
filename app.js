@@ -1,4 +1,5 @@
 import { HygieneModule } from './modules/HygieneModule.js';
+import { UsageDiagnosticsModule } from './modules/UsageDiagnosticsModule.js';
 import { ChargingModule } from './modules/ChargingModule.js';
 import { GroomingModule } from './modules/GroomingModule.js';
 import { LensModule } from './modules/LensModule.js';
@@ -598,6 +599,7 @@ class AppController {
         });
 
         this.lastActiveSectionId = sectionId;
+        if (persist) this.usage?.visit(targetButton.hasAttribute('data-custom-module-nav') ? 'custom' : sectionId);
         if (persist) this.saveUiState({ section: sectionId });
         this.updateAppHeaderFromButton(targetButton, { fallbackTitle: 'Inicio' });
         this.adaptiveNavigation?.updateActiveState?.(sectionId);
@@ -649,6 +651,7 @@ class AppController {
         });
 
         if (persist) this.saveUiState({ profileTab: tabId });
+        if (persist) this.usage?.visit('tab:'+tabId);
         this.updateAppHeaderFromButton(targetButton, { fallbackTitle: 'Perfil' });
         this.scrollControlIntoView(sidebar, targetButton, smooth);
         if (render && tabId === 'alertas') this.alerts?.render();
@@ -1002,6 +1005,7 @@ class AppController {
         this.backups = new BackupModule(this);
         this.recovery = new RecoveryModule(this);
         this.privacyLock = new PrivacyLockModule(this);
+        this.usage = new UsageDiagnosticsModule(this);
         this.auth = new AuthSyncModule(this);
         this.alerts = new AlertsModule(this);
         this.reminders = new RemindersModule(this);

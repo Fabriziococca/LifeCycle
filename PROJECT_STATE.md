@@ -2,9 +2,9 @@
 
 Actualizado el 29/11/2026. El último corte operativo verificado en este documento corresponde al 19/11. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 
-## Propuestas del 29/11
+## Marca y diagnóstico del 29/11
 
-Fabrizio confirmó el uso exclusivamente personal de LifeCycle y eligió revisar la propuesta antes de activar la medición. El alcance propuesto figura en [Diagnóstico de uso](docs/PROPUESTA_DIAGNOSTICO_DE_USO.md). La elección de marca también queda pendiente. Las dos imágenes originales y su comparativa sobre las capturas están en la carpeta local `qa-preview/marca-2026-11-29/`.
+Fabrizio eligió el lazo A para la aplicación y autorizó la medición privada durante 90 días. El [diagnóstico de uso](docs/PROPUESTA_DIAGNOSTICO_DE_USO.md) incluye el método para recuperar los resultados. Las imágenes originales y su comparativa permanecen en `qa-preview/marca-2026-11-29/`.
 
 ## Acciones rápidas de Hoy del 19/11
 
@@ -84,4 +84,4 @@ Regla: las suscripciones vinculadas a clientes las pagan ellos. cost/currency so
 - Automatización Codex Revisión de Supabase LifeCycle cada 5 días: PAUSED, id revisi-n-diaria-de-supabase-lifecycle, heartbeat ligado al chat anterior. No reanudar, duplicar ni trasladar por esta migración. Es diferente del scheduler operativo de avisos de LifeCycle, que sigue activo en Render.
 
 ## Próxima acción
-Esperar la elección de ícono y la decisión sobre el diagnóstico. Son dos decisiones independientes.
+Cuando Fabrizio lo pida, recuperar el informe de su cuenta para el período transcurrido y revisar las oportunidades de simplificación con él.

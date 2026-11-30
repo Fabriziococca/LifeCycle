@@ -109,8 +109,8 @@ self.addEventListener('push', (event) => {
     const delivery = getPushDeliveryMetadata(data);
     const options = {
         body: data.body,
-        icon: '/icon-v2.png',
-        badge: '/icon-v2.png',
+        icon: '/assets/brand/lazo-192.png',
+        badge: '/assets/brand/lazo-badge.png',
         vibrate: [100, 50, 100],
         ...(typeof data.notificationTag === 'string'
             && /^[A-Za-z0-9_-]{1,80}$/.test(data.notificationTag)

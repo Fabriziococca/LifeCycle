@@ -213,6 +213,7 @@ export class GymModule {
             content.classList.toggle('hidden', content.id !== `gym-${nextTab}-content`);
         });
         this.activeTab = nextTab;
+        if (persist) this.app.usage?.visit('gym-tab:'+nextTab);
         if (persist) this.app.saveUiState?.({ gymTab: nextTab });
         if (render) this.render();
         return true;

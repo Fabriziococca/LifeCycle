@@ -1,17 +1,29 @@
 {
   "name": "LifeCycle",
   "short_name": "LifeCycle",
-  "description": "Control unificado de hábitos, lentes de contacto e higiene del hogar",
+  "description": "Control unificado de hÃ¡bitos, lentes de contacto e higiene del hogar",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#141414",
   "theme_color": "#141414",
   "icons": [
     {
-      "src": "icon-v2.png",
+      "src": "assets/brand/lazo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/lazo-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/lazo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

@@ -4,8 +4,19 @@ import { createHash } from 'node:crypto';
 import { browserAssetNames } from '../browser-assets.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inventory } from './usage-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const htmlFile = path.join(root, 'index.html');
+const html = await readFile(htmlFile, 'utf8');
+const { sources, catalog, taggedHtml } = await inventory(root, html);
+const catalogPath = path.join(root,'usage-catalog.json');
+const catalogText = JSON.stringify(catalog,null,2)+'\n';
+if (process.argv.includes('--check')) {
+    if ((await readFile(catalogPath,'utf8')).replaceAll('\r\n','\n') !== catalogText) throw new Error('Usage inventory is stale');
+} else {
+    await writeFile(catalogPath,catalogText);
+}
 const result = await build({
     absWorkingDir: root,
     entryPoints: ['app.js'],
@@ -20,6 +31,10 @@ const result = await build({
     legalComments: 'inline',
     metafile: true,
     write: false,
+    plugins: [{name:'usage-controls',setup(plugin) {
+        plugin.onLoad({filter:/\.m?js$/},args=>sources.has(args.path)
+            ? {contents:sources.get(args.path),loader:'js'} : undefined);
+    }}],
     logLevel: 'warning'
 });
 const inputNames = Object.keys(result.metafile.inputs);
@@ -39,16 +54,14 @@ const styles = (await Promise.all(styleFiles.map(async file => {
     return `/* Source: ${file} */\n${css.trimEnd()}\n`;
 }))).join('\n');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 16);
-const htmlFile = path.join(root, 'index.html');
-const html = await readFile(htmlFile, 'utf8');
 const previous = browserAssetNames(html);
 const script = `app.bundle.${hash(output)}.js`;
 const stylesheet = `app.styles.${hash(styles)}.css`;
-const nextHtml = html.replace(`src="${previous.script}"`, `src="${script}"`)
+const nextHtml = taggedHtml.replace(`src="${previous.script}"`, `src="${script}"`)
     .replace(`href="${previous.stylesheet}"`, `href="${stylesheet}"`);
 const assets = [[script, output], [stylesheet, styles]];
 if (process.argv.includes('--check')) {
-    if (html !== nextHtml) throw new Error('Startup references are stale. Run npm run build:browser.');
+    if (html.replaceAll('\r\n','\n') !== nextHtml) throw new Error('Startup references are stale. Run npm run build:browser.');
     for (const [name, content] of assets) {
         if (await readFile(path.join(root, name), 'utf8') !== content) throw new Error(`Stale browser asset: ${name}`);
     }

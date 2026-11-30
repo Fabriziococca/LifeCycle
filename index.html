@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifeCycle | Control Personal Unificado</title>
-    <link rel="icon" type="image/png" href="icon-v2.png">
-    <link rel="apple-touch-icon" href="icon-v2.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/lazo-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/lazo-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/lazo-180.png">
     <meta name="description" content="Aplicación unificada para hacer seguimiento de higiene, cuidado corporal y lentes de contacto.">
     <!-- PWA -->
-    <link rel="manifest" href="manifest.json?v=2">
+    <link rel="manifest" href="manifest.json?v=lazo1">
     <meta name="theme-color" content="#141414">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -37,13 +38,13 @@
     <!-- Resumable uploads for imported media larger than 6 MB -->
     <script src="vendor/tus.min.js?v=4.3.1"></script>
     <!-- Styles -->
-    <link rel="stylesheet" href="app.styles.9f40fae4392f933c.css" onerror="this.dataset.loadFailed='true'">
+    <link rel="stylesheet" href="app.styles.70961a99b4b2993f.css" onerror="this.dataset.loadFailed='true'">
 </head>
 <body>
     <div id="access-gate" class="access-gate" aria-live="polite">
         <div class="access-gate-card">
             <div class="access-gate-brand">
-                <div class="access-gate-icon"><i class="ph-fill ph-activity"></i></div>
+                <img class="access-gate-icon" src="assets/brand/lazo-96.png" alt="" width="52" height="52">
                 <div>
                     <h1>LifeCycle</h1>
                     <p>Ingresá a tu cuenta</p>
@@ -65,7 +66,7 @@
                     <input type="password" id="access-password" class="text-input" autocomplete="current-password" required>
                 </div>
                 <p id="access-gate-error" class="access-gate-error hidden"></p>
-                <button type="submit" class="btn btn-primary access-gate-submit">
+                <button type="submit" class="btn btn-primary access-gate-submit" data-usage=u841713dee62c>
                     <i class="ph ph-sign-in"></i> Entrar a LifeCycle
                 </button>
                 <button id="access-open-registration" type="button" class="btn btn-secondary access-gate-register hidden">
@@ -309,10 +310,10 @@
         <!-- SECCIÓN 1: HIGIENE (Original HygieneTracker) -->
         <section id="higiene-section" class="main-section hidden">
             <nav class="tabs-container" id="tabs-container">
-                <button class="tab-btn active" data-category="tecnologia">Tecnología</button>
-                <button class="tab-btn" data-category="cargas">Cargas</button>
-                <button class="tab-btn" data-category="dormitorio_bano">Dormitorio & Baño</button>
-                <button class="tab-btn" data-category="cuidado_personal">Cuidado Personal</button>
+                <button class="tab-btn active" data-category="tecnologia" data-usage=u5aa4c5c3f18c>Tecnología</button>
+                <button class="tab-btn" data-category="cargas" data-usage=uc91c919827e8>Cargas</button>
+                <button class="tab-btn" data-category="dormitorio_bano" data-usage=u8e34016780df>Dormitorio & Baño</button>
+                <button class="tab-btn" data-category="cuidado_personal" data-usage=ud45e408baaea>Cuidado Personal</button>
             </nav>
 
             <section id="charging-root" class="charging-root" aria-label="Control de cargas"></section>
@@ -497,7 +498,7 @@
                         </div>
 
                         <details id="blood-history-disclosure" class="health-history-disclosure">
-                            <summary class="btn btn-history" role="button" aria-expanded="false" aria-controls="blood-tests-list">
+                            <summary class="btn btn-history" role="button" aria-expanded="false" aria-controls="blood-tests-list" data-usage=ud8b254301096>
                                 <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>
                                 <span>Ver historial (<span id="blood-history-count">0</span>)</span>
                             </summary>
@@ -774,7 +775,7 @@
                             </div>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <input type="date" id="doc-dni-input" class="date-input" aria-label="Vencimiento del DNI" style="padding: 4px 8px; height: 32px; font-size: 0.85rem; margin: 0; width: 140px;">
-                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="dni" title="Guardar vencimiento del DNI" aria-label="Guardar vencimiento del DNI" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="ph ph-floppy-disk"></i></button>
+                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="dni" title="Guardar vencimiento del DNI" aria-label="Guardar vencimiento del DNI" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;" data-usage=u290f52ed950d><i class="ph ph-floppy-disk"></i></button>
                             </div>
                         </div>
 
@@ -792,7 +793,7 @@
                             </div>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <input type="date" id="doc-license-input" class="date-input" aria-label="Vencimiento del registro de conducir" style="padding: 4px 8px; height: 32px; font-size: 0.85rem; margin: 0; width: 140px;">
-                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="license" title="Guardar vencimiento del registro de conducir" aria-label="Guardar vencimiento del registro de conducir" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="ph ph-floppy-disk"></i></button>
+                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="license" title="Guardar vencimiento del registro de conducir" aria-label="Guardar vencimiento del registro de conducir" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;" data-usage=u12ce679c7b2c><i class="ph ph-floppy-disk"></i></button>
                             </div>
                         </div>
 
@@ -810,7 +811,7 @@
                             </div>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <input type="date" id="doc-insurance-input" class="date-input" aria-label="Vencimiento del seguro del auto" style="padding: 4px 8px; height: 32px; font-size: 0.85rem; margin: 0; width: 140px;">
-                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="insurance" title="Guardar vencimiento del seguro del auto" aria-label="Guardar vencimiento del seguro del auto" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="ph ph-floppy-disk"></i></button>
+                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="insurance" title="Guardar vencimiento del seguro del auto" aria-label="Guardar vencimiento del seguro del auto" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;" data-usage=ue7005f2ed36f><i class="ph ph-floppy-disk"></i></button>
                             </div>
                         </div>
 
@@ -828,7 +829,7 @@
                             </div>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <input type="date" id="doc-vtv-input" class="date-input" aria-label="Vencimiento de la VTV" style="padding: 4px 8px; height: 32px; font-size: 0.85rem; margin: 0; width: 140px;">
-                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="vtv" title="Guardar vencimiento de la VTV" aria-label="Guardar vencimiento de la VTV" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="ph ph-floppy-disk"></i></button>
+                                <button type="button" class="btn btn-primary btn-save-doc" data-doc="vtv" title="Guardar vencimiento de la VTV" aria-label="Guardar vencimiento de la VTV" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin: 0; height: 32px; display: flex; align-items: center; justify-content: center;" data-usage=u2932a4e932ae><i class="ph ph-floppy-disk"></i></button>
                             </div>
                         </div>
                     </div>
@@ -849,7 +850,7 @@
                         </div>
                         <div class="card-body">
                             <details id="vehicle-issue-composer" class="vehicle-issue-composer">
-                                <summary class="btn btn-primary" role="button" aria-expanded="false" aria-controls="vehicle-add-issue-form">
+                                <summary class="btn btn-primary" role="button" aria-expanded="false" aria-controls="vehicle-add-issue-form" data-usage=u1be48cd89505>
                                     <i class="ph ph-plus-circle" aria-hidden="true"></i>
                                     Reportar falla
                                 </summary>
@@ -865,7 +866,7 @@
                                             <option value="alta">Alta urgencia (notificación push diaria)</option>
                                         </select>
                                     </div>
-                                    <button type="submit" class="btn btn-primary">
+                                    <button type="submit" class="btn btn-primary" data-usage=u458cb87666d3>
                                         <i class="ph ph-plus-circle"></i> Agregar falla
                                     </button>
                                 </form>
@@ -944,7 +945,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Guardar PR</button>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" data-usage=u71922c696512>Guardar PR</button>
                         </form>
                     </div>
                 </div>
@@ -1119,7 +1120,7 @@
                                     <input type="number" step="any" min="0" id="weight-log-fasting" class="number-input" placeholder="Ej: 12">
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;"><i class="ph ph-floppy-disk"></i> Guardar Peso</button>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" data-usage=u61e71d7891c6><i class="ph ph-floppy-disk"></i> Guardar Peso</button>
                         </form>
 
                         <div id="weight-history-list" class="hidden" style="margin-top: 1rem; background: rgba(0,0,0,0.15); border-radius: 8px; max-height: 150px; overflow-y: auto; padding: 10px; border: 1px solid var(--surface-border);">
@@ -1193,7 +1194,7 @@
                                     <datalist id="fixed-groups-list"></datalist>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;"><i class="ph ph-plus"></i> Agregar Comida</button>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" data-usage=u9a86b2474ed9><i class="ph ph-plus"></i> Agregar Comida</button>
                         </form>
 
                         <div class="table-container">
@@ -1258,7 +1259,7 @@
                                         <label for="vitd-log-date" style="font-size:0.8rem;">Fecha de la toma</label>
                                         <input type="date" id="vitd-log-date" class="date-input" required>
                                     </div>
-                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;"><i class="ph ph-floppy-disk"></i> Guardar</button>
+                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;" data-usage=ue4c2b9faeaf2><i class="ph ph-floppy-disk"></i> Guardar</button>
                                 </div>
                             </form>
 
@@ -1269,7 +1270,7 @@
                                         <label for="vitd-interval-days" style="font-size:0.8rem;">Intervalo objetivo (días)</label>
                                         <input type="number" id="vitd-interval-days" class="number-input" min="1" required>
                                     </div>
-                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;"><i class="ph ph-check"></i> Aplicar</button>
+                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;" data-usage=u704300ede0e1><i class="ph ph-check"></i> Aplicar</button>
                                 </div>
                             </form>
 
@@ -1341,7 +1342,7 @@
                                         <label for="pain-log-note">Motivo / Nota (Opcional)</label>
                                         <input type="text" id="pain-log-note" class="text-input" placeholder="Ej: Dolor de cabeza">
                                     </div>
-                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;"><i class="ph ph-floppy-disk"></i> Guardar</button>
+                                    <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px;" data-usage=ue4c2b9faeaf2><i class="ph ph-floppy-disk"></i> Guardar</button>
                                 </div>
                             </form>
 
@@ -1418,7 +1419,7 @@
                                     <datalist id="general-groups-list"></datalist>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;"><i class="ph ph-plus"></i> Guardar Comida General</button>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" data-usage=u4f670eff331b><i class="ph ph-plus"></i> Guardar Comida General</button>
                         </form>
 
                         <!-- Buscador de comida general para listas largas -->
@@ -1466,7 +1467,7 @@
             <!-- Dashboard Financiero -->
             <div class="financial-summary-toolbar">
                 <span>Resumen financiero</span>
-                <button type="button" class="financial-privacy-toggle" data-financial-privacy-toggle aria-pressed="false" aria-label="Ocultar montos de Proyectos y Finanzas" data-tooltip="Ocultar montos">
+                <button type="button" class="financial-privacy-toggle" data-financial-privacy-toggle aria-pressed="false" aria-label="Ocultar montos de Proyectos y Finanzas" data-tooltip="Ocultar montos" data-usage=u095c6429ce5e>
                     <i class="ph ph-eye-slash" aria-hidden="true"></i>
                     <span data-financial-privacy-label>Ocultar montos</span>
                 </button>
@@ -1571,7 +1572,7 @@
                                 <label for="sub-input-date">Fecha de Último Pago</label>
                                 <input type="date" id="sub-input-date" class="date-input" required>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px; display: flex; align-items: center; gap: 8px;"><i class="ph ph-floppy-disk"></i> Guardar</button>
+                            <button type="submit" class="btn btn-primary" style="margin: 0; width: auto; height: 42px; display: flex; align-items: center; gap: 8px;" data-usage=ub25dd2bba507><i class="ph ph-floppy-disk"></i> Guardar</button>
                         </div>
                     </form>
                 </div>
@@ -1584,7 +1585,7 @@
             </div>
             <div id="projectsList" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem;"></div>
             <details id="project-create-panel" class="card projects-create-panel">
-                <summary><i class="ph ph-plus-circle" aria-hidden="true"></i> Nuevo proyecto</summary>
+                <summary data-usage=u2923e8fd48ae><i class="ph ph-plus-circle" aria-hidden="true"></i> Nuevo proyecto</summary>
                 <div class="card-body">
                     <form id="projectForm">
                         <div class="project-template-picker">
@@ -1672,7 +1673,7 @@
                             <label for="customWorkanaFee">Comisión Workana Manual (%)</label>
                             <input type="number" id="customWorkanaFee" class="number-input" min="0" max="100" step="0.1" value="0">
                         </div>
-                        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">➕ Agregar Proyecto</button>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;" data-usage=u0bb70ff1a57f>➕ Agregar Proyecto</button>
                     </form>
                 </div>
             </details>
@@ -1682,12 +1683,12 @@
         <!-- SECCIÓN: FINANZAS (FinanzasTracker) -->
         <section id="finanzas-section" class="main-section hidden">
             <div id="finance-workspace"></div>
-            <details class="fw-legacy"><summary>Vista anterior y detalles anuales · referencia actual</summary>
+            <details class="fw-legacy"><summary data-usage=u33d0c1f8a715>Vista anterior y detalles anuales · referencia actual</summary>
             <p class="fw-note">Esta vista anterior convierte los equivalentes USD al cambio de referencia actual. Para ingresos y gastos con cotizaciones históricas y desglose original, usá Resumen y Movimientos arriba.</p>
             <!-- Dashboard Financiero (6 tarjetas) -->
             <div class="financial-summary-toolbar">
                 <span>Resumen financiero</span>
-                <button type="button" class="financial-privacy-toggle" data-financial-privacy-toggle aria-pressed="false" aria-label="Ocultar montos de Proyectos y Finanzas" data-tooltip="Ocultar montos">
+                <button type="button" class="financial-privacy-toggle" data-financial-privacy-toggle aria-pressed="false" aria-label="Ocultar montos de Proyectos y Finanzas" data-tooltip="Ocultar montos" data-usage=u095c6429ce5e>
                     <i class="ph ph-eye-slash" aria-hidden="true"></i>
                     <span data-financial-privacy-label>Ocultar montos</span>
                 </button>
@@ -1950,11 +1951,11 @@
             <p id="subs-summary-scope-note" class="fw-note">Sólo tus suscripciones propias se pueden registrar como gastos en Finanzas.</p>
             <!-- Filtros -->
             <div class="tabs-container" style="display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap;">
-                <button type="button" class="tab-btn active" data-subscription-filter="all">Todas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="active">Activas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="free">Gratuitas / Pruebas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="expiring">Por vencer (7d)</button>
-                <button type="button" class="tab-btn" data-subscription-filter="canceled">Canceladas / Pausadas</button>
+                <button type="button" class="tab-btn active" data-subscription-filter="all" data-usage=ud653cdcb19f7>Todas</button>
+                <button type="button" class="tab-btn" data-subscription-filter="active" data-usage=u9389d8acefd7>Activas</button>
+                <button type="button" class="tab-btn" data-subscription-filter="free" data-usage=u42f276871140>Gratuitas / Pruebas</button>
+                <button type="button" class="tab-btn" data-subscription-filter="expiring" data-usage=u4cdb3727260d>Por vencer (7d)</button>
+                <button type="button" class="tab-btn" data-subscription-filter="canceled" data-usage=u551839701f05>Canceladas / Pausadas</button>
             </div>
 
             <label class="planning-filter" for="sub-client-scope">Suscripciones de<select id="sub-client-scope" class="text-input"><option value="own">Propias</option><option value="clients">Clientes</option><option value="all">Todas</option></select></label>
@@ -1986,7 +1987,7 @@
                 <i class="ph ph-info"></i>
                 <span>Comprobando el grabador y el acceso privado...</span>
             </div>
-            <a class="profile-context-link" href="/recovery.html">Consultar mi copia cifrada local</a>
+            <a class="profile-context-link" href="/recovery.html" data-usage=u6b97dfb0146f>Consultar mi copia cifrada local</a>
 
             <div class="card transcription-capture-settings">
                 <div class="input-group">
@@ -2303,7 +2304,7 @@
                             </div>
                             <div class="card-body">
                                 <p class="backup-text">Recibí los avisos configurados en cualquier celular o computadora donde actives las notificaciones.</p>
-                                <button type="button" class="profile-context-link" data-profile-tab-link="alertas">
+                                <button type="button" class="profile-context-link" data-profile-tab-link="alertas" data-usage=ue87fd1aaad3a>
                                     <i class="ph ph-clock"></i>
                                     Configurar horarios y recordatorios
                                     <i class="ph ph-arrow-right"></i>
@@ -2340,7 +2341,7 @@
                         </div>
 
                         <details id="push-advanced-diagnostics" class="card push-manager-card push-advanced-diagnostics">
-                            <summary class="push-advanced-summary">
+                            <summary class="push-advanced-summary" data-usage=u1e7a344e7e54>
                                 <span class="push-manager-heading">
                                     <span class="icon-container"><i class="ph ph-stethoscope"></i></span>
                                     <span class="push-advanced-copy">
@@ -2454,10 +2455,10 @@
                                     <div class="input-group"><label for="recovery-password">Nueva clave local (mínimo 12 caracteres)</label><input id="recovery-password" type="password" class="text-input" minlength="12" maxlength="256" autocomplete="new-password" required></div>
                                     <div class="input-group"><label for="recovery-password-confirm">Repetir clave local</label><input id="recovery-password-confirm" type="password" class="text-input" minlength="12" maxlength="256" autocomplete="new-password" required></div>
                                     <p class="backup-help">Guardá esta clave en un lugar seguro: no se envía ni se puede recuperar. La copia protege este respaldo, no los demás datos que tu navegador conserva durante el uso normal.</p>
-                                    <button type="submit" class="btn btn-primary">Habilitar copia cifrada</button>
+                                    <button type="submit" class="btn btn-primary" data-usage=u6ce3355e6160>Habilitar copia cifrada</button>
                                 </form>
                                 <p id="recovery-status" class="backup-help" role="status" aria-live="polite">Todavía no hay copia de consulta en este dispositivo.</p>
-                                <a class="profile-context-link" href="/recovery.html">Abrir consulta y descargar copia cifrada</a>
+                                <a class="profile-context-link" href="/recovery.html" data-usage=u473ba902dd34>Abrir consulta y descargar copia cifrada</a>
                             </div>
                         </div>
                     </div>
@@ -2590,7 +2591,7 @@
                                     </div>
                                 </div>
                                 <div class="alerts-manager-actions">
-                                    <button type="button" class="btn btn-secondary" data-profile-tab-link="notificaciones">
+                                    <button type="button" class="btn btn-secondary" data-profile-tab-link="notificaciones" data-usage=u18e038d71512>
                                         <i class="ph ph-devices"></i> Ver dispositivos
                                     </button>
                                     <button id="btn-new-recurring-reminder" type="button" class="btn btn-secondary">
@@ -2693,7 +2694,7 @@
                     data-recurring-reminder-close
                     aria-label="Cerrar editor de recordatorio"
                     data-tooltip="Cerrar"
-                ><i class="ph ph-x"></i></button>
+                 data-usage=ue131bc029b12><i class="ph ph-x"></i></button>
             </header>
 
             <div id="reminder-client-context" class="hidden"></div>
@@ -2760,13 +2761,13 @@
             <fieldset id="recurring-reminder-weekly-fields" class="recurring-reminder-days-fieldset" data-recurring-schedule-fields="weekly">
                 <legend>Días activos</legend>
                 <div id="recurring-reminder-days" class="day-selectors">
-                    <button type="button" class="day-btn active" data-day="1" aria-label="Lunes" aria-pressed="true">L</button>
-                    <button type="button" class="day-btn active" data-day="2" aria-label="Martes" aria-pressed="true">M</button>
-                    <button type="button" class="day-btn active" data-day="3" aria-label="Miércoles" aria-pressed="true">M</button>
-                    <button type="button" class="day-btn active" data-day="4" aria-label="Jueves" aria-pressed="true">J</button>
-                    <button type="button" class="day-btn active" data-day="5" aria-label="Viernes" aria-pressed="true">V</button>
-                    <button type="button" class="day-btn active" data-day="6" aria-label="Sábado" aria-pressed="true">S</button>
-                    <button type="button" class="day-btn active" data-day="0" aria-label="Domingo" aria-pressed="true">D</button>
+                    <button type="button" class="day-btn active" data-day="1" aria-label="Lunes" aria-pressed="true" data-usage=u10d058db0abd>L</button>
+                    <button type="button" class="day-btn active" data-day="2" aria-label="Martes" aria-pressed="true" data-usage=u4c76eff1dbac>M</button>
+                    <button type="button" class="day-btn active" data-day="3" aria-label="Miércoles" aria-pressed="true" data-usage=u2aec7182757b>M</button>
+                    <button type="button" class="day-btn active" data-day="4" aria-label="Jueves" aria-pressed="true" data-usage=u1917af70cfe5>J</button>
+                    <button type="button" class="day-btn active" data-day="5" aria-label="Viernes" aria-pressed="true" data-usage=ufad2b0dc44c9>V</button>
+                    <button type="button" class="day-btn active" data-day="6" aria-label="Sábado" aria-pressed="true" data-usage=u1390fc465ec5>S</button>
+                    <button type="button" class="day-btn active" data-day="0" aria-label="Domingo" aria-pressed="true" data-usage=u2a7fc0666388>D</button>
                 </div>
             </fieldset>
 
@@ -2818,8 +2819,8 @@
 
             <p id="recurring-reminder-error" class="form-error hidden" role="alert"></p>
             <div class="modal-actions recurring-reminder-actions">
-                <button type="button" class="btn btn-cancel" data-recurring-reminder-close>Cancelar</button>
-                <button type="submit" class="btn btn-save"><i class="ph ph-floppy-disk"></i> Guardar recordatorio</button>
+                <button type="button" class="btn btn-cancel" data-recurring-reminder-close data-usage=u0655d19909b4>Cancelar</button>
+                <button type="submit" class="btn btn-save" data-usage=u923a12c2d7db><i class="ph ph-floppy-disk"></i> Guardar recordatorio</button>
             </div>
         </form>
     </div>
@@ -2829,7 +2830,7 @@
         <div class="modal-content subscription-modal-content">
             <div class="modal-header">
                 <h3 id="subscription-modal-title">Nueva Suscripción</h3>
-                <button type="button" class="icon-btn" data-subscription-modal-close aria-label="Cerrar modal">
+                <button type="button" class="icon-btn" data-subscription-modal-close aria-label="Cerrar modal" data-usage=ue081b74644d0>
                     <i class="ph ph-x"></i>
                 </button>
             </div>
@@ -2944,8 +2945,8 @@
                 <p id="subscription-form-error" class="form-error hidden" role="alert"></p>
 
                 <div class="modal-actions subscription-modal-actions">
-                    <button type="button" class="btn btn-secondary" data-subscription-modal-close>Cancelar</button>
-                    <button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-subscription-modal-close data-usage=ub6b1e7484994>Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-usage=u30e637131e24><i class="ph ph-floppy-disk"></i> Guardar</button>
                 </div>
             </form>
         </div>
@@ -2956,7 +2957,7 @@
         <div class="modal-content transcription-detail-content">
             <div class="modal-header">
                 <h3 id="trans-modal-heading">Detalle de Transcripción</h3>
-                <button type="button" class="icon-btn" data-transcription-modal-close aria-label="Cerrar modal">
+                <button type="button" class="icon-btn" data-transcription-modal-close aria-label="Cerrar modal" data-usage=u7a5c50a07272>
                     <i class="ph ph-x"></i>
                 </button>
             </div>
@@ -3016,7 +3017,7 @@
                     </button>
                 </div>
                 <div class="transcription-detail-save">
-                    <button type="button" class="btn btn-secondary" data-transcription-modal-close>Cerrar</button>
+                    <button type="button" class="btn btn-secondary" data-transcription-modal-close data-usage=ua1e4ac55a637>Cerrar</button>
                     <button type="button" id="btn-save-transcription-detail" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> Guardar Cambios</button>
                 </div>
             </div>
@@ -3136,10 +3137,10 @@
 
             <!-- Botones de selección rápida -->
             <div style="display:flex; gap:6px; margin-top: 0.75rem; flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="25" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;">25%</button>
-                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="30" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;">30%</button>
-                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="50" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;">50%</button>
-                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="70" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;">70%</button>
+                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="25" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;" data-usage=u975d9ff6cf51>25%</button>
+                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="30" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;" data-usage=ubfb9b04fce99>30%</button>
+                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="50" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;" data-usage=u428621bcec6f>50%</button>
+                <button type="button" class="btn btn-secondary btn-pct-preset" data-pct="70" style="margin:0; padding:6px 10px; font-size:0.75rem; flex:1;" data-usage=u7bc39ee2a30f>70%</button>
             </div>
 
             <div id="proj-partial-preview-box" style="margin-top: 1.25rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); padding: 12px; border-radius: 8px; text-align: center;">
@@ -3223,11 +3224,11 @@
 
             <!-- Botones de selección rápida -->
             <div style="display:flex; gap:8px; margin-top: 0.75rem; flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 100; window.projects.updateArbitrationPreview();">100%</button>
-                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 70; window.projects.updateArbitrationPreview();">70%</button>
-                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 50; window.projects.updateArbitrationPreview();">50%</button>
-                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 30; window.projects.updateArbitrationPreview();">30%</button>
-                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 0; window.projects.updateArbitrationPreview();">0%</button>
+                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 100; window.projects.updateArbitrationPreview();" data-usage=u9b8d547b9ac2>100%</button>
+                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 70; window.projects.updateArbitrationPreview();" data-usage=u99b4b535bf6b>70%</button>
+                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 50; window.projects.updateArbitrationPreview();" data-usage=u9f13eff7f7e7>50%</button>
+                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 30; window.projects.updateArbitrationPreview();" data-usage=uf96e77f3de06>30%</button>
+                <button type="button" class="btn btn-secondary" style="margin:0; padding:6px 12px; font-size:0.75rem; flex:1;" onclick="document.getElementById('proj-arbitration-pct').value = 0; window.projects.updateArbitrationPreview();" data-usage=u62e1dc0420e1>0%</button>
             </div>
 
             <div class="finance-block" style="margin-top: 1.5rem; padding: 12px; background: rgba(239, 68, 68, 0.05); border: 1px dashed var(--status-red); border-radius: 8px; display: flex; flex-direction: column; gap: 8px;">
@@ -3261,12 +3262,12 @@
             <div class="input-group" style="margin-top: 1rem;">
                 <label style="font-size:0.85rem; display:block; margin-bottom:6px; font-weight:600;">Opciones Rápidas</label>
                 <div id="status-note-chips" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem;">
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="⏳ Esperando Credenciales">⏳ Esperando Credenciales</button>
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="❓ Esperando Respuesta del Cliente">❓ Esperando Respuesta del Cliente</button>
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="👨‍💻 En Desarrollo">👨‍💻 En Desarrollo</button>
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="🔍 En Revisión del Cliente">🔍 En Revisión del Cliente</button>
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="⚠️ Cambios en Proceso">⚠️ Cambios en Proceso</button>
-                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px; background: rgba(239,68,68,0.15); color: #f87171;" data-note=""><i class="ph ph-trash" aria-hidden="true"></i> Limpiar estado</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="⏳ Esperando Credenciales" data-usage=u6a5fe5358a39>⏳ Esperando Credenciales</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="❓ Esperando Respuesta del Cliente" data-usage=u79f23f5a6143>❓ Esperando Respuesta del Cliente</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="👨‍💻 En Desarrollo" data-usage=u4e309c9bf979>👨‍💻 En Desarrollo</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="🔍 En Revisión del Cliente" data-usage=uf1456e9f8aa9>🔍 En Revisión del Cliente</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px;" data-note="⚠️ Cambios en Proceso" data-usage=u4a4f4b2dd53b>⚠️ Cambios en Proceso</button>
+                    <button type="button" class="btn btn-secondary chip-btn" style="margin:0; padding: 6px 12px; font-size: 0.8rem; border-radius: 20px; background: rgba(239,68,68,0.15); color: #f87171;" data-note="" data-usage=ub39de5855c78><i class="ph ph-trash" aria-hidden="true"></i> Limpiar estado</button>
                 </div>
             </div>
 
@@ -3296,7 +3297,7 @@
                     <h3 id="trading-event-modal-title">Nuevo evento financiero</h3>
                     <p class="modal-desc">Programá un balance o una fecha importante con avisos progresivos.</p>
                 </div>
-                <button type="button" class="icon-btn" data-trading-event-close aria-label="Cerrar editor de evento" data-tooltip="Cerrar">
+                <button type="button" class="icon-btn" data-trading-event-close aria-label="Cerrar editor de evento" data-tooltip="Cerrar" data-usage=u319f0da63831>
                     <i class="ph ph-x"></i>
                 </button>
             </header>
@@ -3362,8 +3363,8 @@
                 <p id="trading-event-form-error" class="form-error hidden" role="alert"></p>
             </div>
             <div class="modal-actions trading-event-form-actions">
-                <button type="button" class="btn btn-cancel" data-trading-event-close>Cancelar</button>
-                <button type="submit" class="btn btn-save"><i class="ph ph-floppy-disk"></i> Guardar evento</button>
+                <button type="button" class="btn btn-cancel" data-trading-event-close data-usage=u2fc2e327c720>Cancelar</button>
+                <button type="submit" class="btn btn-save" data-usage=u11a82faa204e><i class="ph ph-floppy-disk"></i> Guardar evento</button>
             </div>
         </form>
     </div>
@@ -3870,7 +3871,7 @@
                 </label>
 
                 <div id="project-template-form-error" class="form-error hidden" role="alert"></div>
-                <button type="submit" class="btn btn-primary project-template-save-button">
+                <button type="submit" class="btn btn-primary project-template-save-button" data-usage=ue3b7e5a0d090>
                     <i class="ph ph-floppy-disk"></i> Guardar plantilla
                 </button>
             </form>
@@ -4077,10 +4078,10 @@
                     <i class="card-icon"></i>
                 </div>
                 <div class="header-actions">
-                    <button type="button" class="btn-info" title="Ver instrucciones" aria-label="Ver instrucciones" aria-expanded="false">
+                    <button type="button" class="btn-info" title="Ver instrucciones" aria-label="Ver instrucciones" aria-expanded="false" data-usage=u651e7ae910fe>
                         <i class="ph ph-book-open"></i>
                     </button>
-                    <button type="button" class="btn-card-edit" title="Editar fecha del último registro" aria-label="Editar fecha del último registro">
+                    <button type="button" class="btn-card-edit" title="Editar fecha del último registro" aria-label="Editar fecha del último registro" data-usage=ud07d8b01ce61>
                         <i class="ph ph-pencil-simple"></i>
                     </button>
                     <div class="status-indicator">
@@ -4113,7 +4114,7 @@
                     <div class="progress-bar"></div>
                 </div>
                 
-                <button type="button" class="btn btn-history hygiene-history-btn" style="margin-top: 0.75rem; width: 100%; display: none; font-size: 0.85rem; padding: 6px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); cursor: pointer; transition: all 0.2s;">Ver historial</button>
+                <button type="button" class="btn btn-history hygiene-history-btn" style="margin-top: 0.75rem; width: 100%; display: none; font-size: 0.85rem; padding: 6px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); cursor: pointer; transition: all 0.2s;" data-usage=u139d8ba46936>Ver historial</button>
                 <div class="history-log hygiene-history-log hidden" style="margin-top: 0.5rem; background: rgba(0,0,0,0.15); border-radius: 6px; padding: 8px;"></div>
             </div>
 
@@ -4122,7 +4123,7 @@
             </div>
 
             <div class="card-footer">
-                <button type="button" class="btn-wash">
+                <button type="button" class="btn-wash" data-usage=uf10a86545ecd>
                     <i class="ph-bold ph-waves"></i>
                     <span>Registrar Lavado</span>
                 </button>
@@ -4152,7 +4153,7 @@
             window.setTimeout(window.lifecycleBootFailure, 30000);
         })();
     </script>
-    <script type="module" src="app.bundle.f0c53e9de9190d57.js" onerror="window.lifecycleBootFailure()"></script>
+    <script type="module" src="app.bundle.55f83e03381ccf9d.js" onerror="window.lifecycleBootFailure()"></script>
     <script>
         if (!window.__LIFECYCLE_IS_NATIVE__ && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {

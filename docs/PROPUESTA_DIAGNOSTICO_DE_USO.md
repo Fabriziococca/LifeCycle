@@ -1,6 +1,6 @@
 # Qué lugar merece cada control de LifeCycle
 
-Propuesta del 29/11/2026 para revisión de Fabrizio. La medición empezaría con su activación. La decisión de conservar, mover u ocultar un control sería individual y reversible.
+Fabrizio aprobó la medición el 29/11/2026. La decisión de conservar, mover u ocultar cada control queda en sus manos.
 
 ## Qué se puede saber hoy
 
@@ -30,6 +30,17 @@ Para cada control, el informe mostraría qué resuelve, días disponible, días 
 
 **Bloquear LifeCycle** queda marcado como «quiero conservarlo», por pedido de Fabrizio. Respaldos y recuperación merecen revisión individual por lo que protegen. Ante dos caminos hacia una función usada, se evalúa el acceso redundante por separado. Fabrizio decide qué conservar a mano, mover a «Más» u ocultar. Cada ocultación acordada debe quedar identificada para poder revertirla desde el chat sin borrar datos ni interrumpir avisos.
 
-### Fuentes del proyecto
+### Cómo recuperar el informe
+
+1. Leer `started_at`, `ends_at` y `paused` en `public.usage_studies` para el grupo `owner`. La ventana empieza con el alta central y el teléfono o la PC empiezan a aportar al cargar la versión publicada. La fecha se agrupa en horario argentino.
+2. Ejecutar `node scripts/usage-report.mjs --sql 30 owner` para los primeros 30 días de calendario, o usar `90 owner` para la ventana completa. Ejecutar la consulta generada en Supabase LifeCycle, paginar todas las filas si corresponde y guardar el array de resultados en un JSON privado dentro de `.tmp-sb/`.
+3. Ejecutar `node scripts/usage-report.mjs ARCHIVO_PRIVADO.json`. El resultado incluye catálogo, origen, dispositivo, usos, días distintos y último uso. El total combina PC y teléfono sin sumar dos días por una misma fecha. Los códigos de las plantillas se consultan en `usage-catalog.json` de la versión correspondiente en Git.
+4. Presentar primero los controles disponibles durante al menos siete días distintos y con cero usos. Ese umbral sirve para ordenar la conversación. Para cada candidato, explicar su finalidad, en qué pantalla apareció y si otro acceso a esa función tuvo uso. Los formularios compartidos y los controles sin código individual tienen cobertura agrupada. Revisar los respaldos, la recuperación y las pantallas consultadas pasivamente por separado.
+
+Los conteos provienen de aperturas, activaciones y exposición de controles habilitados dentro de la ventana visible. La restauración de la última pantalla sólo puede aportar exposición. Quedan fuera texto ingresado, valores, consultas, claves, identificadores de registros, lectura con la app cerrada y visor de recuperación offline. Algunas activaciones por teclado se agrupan por atajo. La medición distingue celulares y tabletas móviles de PC según el navegador. Los bloques locales pendientes se reintentan con la misma identidad y revisión. La base rechaza muestras fuera de la ventana y de cuentas sin alta. Los días anteriores a la activación quedan fuera del estudio.
+
+La lectura sigue disponible después del día 90. A pedido explícito se puede pausar el alta o borrar únicamente ese estudio y sus muestras relacionadas. Las operaciones se limitan al grupo e identidad confirmados. Las pruebas QA usan su propia alta. Los datos funcionales y sus respaldos tienen almacenamiento independiente.
+
+### Referencias
 
 [Última vista del usuario](../ui-state.mjs) · [Navegación](../app.js) · [Atajos de Hoy](../modules/TodayModule.js) · [Visibilidad de módulos](../modules/CustomTrackersModule.js) · [Actividad técnica de Push](../push-management.js)

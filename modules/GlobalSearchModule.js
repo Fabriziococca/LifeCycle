@@ -112,6 +112,7 @@ export class GlobalSearchModule {
     handleGlobalKeydown(event) {
         const isShortcut = matchesKeyboardShortcut(event, 'command-palette');
         if (isShortcut) {
+            if(event.isTrusted) this.app.usage?.shortcut('ui:search-shortcut');
             event.preventDefault();
             this.modal?.classList.contains('hidden') ? this.open() : this.close();
             return;
@@ -149,6 +150,7 @@ export class GlobalSearchModule {
         }
 
         if (event.key === 'Enter' && this.activeIndex >= 0) {
+            if(event.isTrusted) this.app.usage?.shortcut('ui:search-result');
             event.preventDefault();
             this.activateResult(this.results[this.activeIndex]);
         }

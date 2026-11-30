@@ -1844,6 +1844,22 @@ async function requireSupabaseUser(req, res, next) {
     }
 }
 
+const { validSample } = require('./usage-diagnostic.mjs');
+app.post('/api/usage/sample', requireSupabaseUser, authenticatedMutationRateLimiter, async (req,res) => {
+    if (!validSample(req.body)) return res.status(400).end();
+    const {stream,day,device,revision,counters}=req.body;
+    try {
+        const {data,error}=await supabase.rpc('save_usage_sample',{
+            p_user:req.authenticatedUser.id,p_stream:stream,p_day:day,p_device:device,
+            p_revision:revision,p_counters:counters
+        });
+        if(error) return res.status(503).end();
+        return res.status(data===true?204:403).end();
+    } catch {
+        return res.status(503).end();
+    }
+});
+
 async function getSubscriptionRowsForUser(userId) {
     const baseSelect = 'id, subscription, created_at';
     const metadataSelect = `${baseSelect}, device_name, platform, browser, user_agent, endpoint_fingerprint, last_seen_at, last_success_at, last_failure_at, consecutive_failures`;

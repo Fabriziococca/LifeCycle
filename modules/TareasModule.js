@@ -730,6 +730,7 @@ export class TareasModule {
             }
 
             event.preventDefault();
+            if(event.isTrusted) this.app.usage?.shortcut('ui:task-shortcut');
             this.openTaskCapture({ quick: true });
         });
 

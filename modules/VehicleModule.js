@@ -211,6 +211,7 @@ export class VehicleModule {
         });
         this.activeTab = nextTab;
         if (persist) this.controller.saveUiState?.({ vehicleTab: nextTab });
+        if (persist) this.controller.usage?.visit('vehicle-tab:'+nextTab);
         if (render) this.render();
         return true;
     }
