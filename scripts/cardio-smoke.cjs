@@ -123,6 +123,7 @@ async function exercise(browser, url, viewport, supported, theme) {
         await phase('Carrera moderada');
         await finish.click();
         await page.getByRole('dialog').getByRole('button',{name:'Finalizar',exact:true}).click();
+        await root.getByText(/Tiempo activo del temporizador · Fases saltadas: 1/).waitFor();
         await field('rpe').selectOption('6');
         await field('discomfort').fill('QA <b>literal</b>');
         await button('save').click();

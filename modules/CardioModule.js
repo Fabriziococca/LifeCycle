@@ -271,7 +271,7 @@ export class CardioModule {
     review(run) {
         this.root.innerHTML = `<div class="card cardio-card"><h3>Resumen de cardio</h3>
         <p>${STAGES[run.plan.stage].name} · ${run.reason === 'manual' ? 'Finalización manual' : 'Plan terminado'}</p>
-        <strong class="cardio-result">${timeText(run.elapsed)}</strong><p>Tiempo activo del temporizador · ${run.skips} fases saltadas</p>
+        <strong class="cardio-result">${timeText(run.elapsed)}</strong><p>Tiempo activo del temporizador · Fases saltadas: ${run.skips}</p>
         <div class="cardio-grid"><label>Esfuerzo percibido (opcional)<select class="text-input" name="rpe"><option value="">Sin registrar</option>${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}" ${String(run.rpe) === String(i + 1) ? 'selected' : ''}>${i + 1}/10</option>`).join('')}</select></label>
         <label>Molestias (opcional)<input class="text-input" name="discomfort" maxlength="240" value="${escapeHtml(run.discomfort || '')}"></label></div>
         ${button('save', 'Guardar en el historial', true)}${button('discard', 'Descartar sesión')}</div>`;
