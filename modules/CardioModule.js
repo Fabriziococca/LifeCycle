@@ -6,6 +6,7 @@ import {
     phases,
     newRun,
     clock,
+    cardioCue,
     changeRun,
     validRun,
     timeText,
@@ -19,6 +20,8 @@ const pace = (n) => String(n).replace('.', ',');
 const button = (action, label, primary = false) =>
     `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-secondary'}" data-cardio-action="${action}">${label}</button>`;
 const signalNotes = {
+    fifteen: [700],
+    five: [950, 950],
     mobility: [440],
     warm: [440, 510],
     brisk: [490, 565],
@@ -28,6 +31,15 @@ const signalNotes = {
     cool: [490, 390, 310],
     end: [660, 825, 990],
 };
+const settingGroups = [
+    ['Calentamiento', 'Hacé movilidad fuera de la cinta. Después caminá suave, caminá más rápido y acercate de a poco al trote.', ['mobility', 'easy', 'easySpeed', 'brisk', 'briskSpeed', 'ramp', 'rampSpeed']],
+    ['Tandas', 'Cada tanda combina un tramo de trote o carrera y una caminata para recuperar el aire.', ['rounds', 'work', 'speed', 'recovery', 'walkSpeed']],
+    ['Vuelta a la calma', 'Al terminar la última tanda, caminá suave para cerrar la sesión.', ['cool', 'coolSpeed']],
+];
+function duration(seconds) {
+    const min = Math.floor(seconds / 60), sec = seconds % 60;
+    return [min && min + ' min', sec && sec + ' s'].filter(Boolean).join(' ');
+}
 const help = {
     mobility: 'Tobillos, cadera, sentadillas suaves y elevaciones de talones.',
     warm: 'Empezá caminando con comodidad.',
@@ -60,6 +72,7 @@ export class CardioModule {
         this.app = gym.app;
         this.root = document.getElementById('gym-cardio-content');
         if (!this.root) return;
+        this.voices = new Set();
         this.onAction = (e) => {
             const el = e.target.closest('[data-cardio-action]');
             if (el) void this.action(el.dataset.cardioAction).catch((err) => this.error(err));
@@ -160,13 +173,15 @@ export class CardioModule {
     stopView() {
         this.viewActive = false;
         this.lastTick = null;
+        this.silence();
         clearInterval(this.timer);
         this.timer = null;
         this.setWake(false);
     }
     plan() {
         const saved = this.prefs.plans?.[this.stage + '-' + this.arrival];
-        return validPlan(saved) ? saved : defaults(this.stage, this.arrival);
+        return validPlan(saved) && saved.stage === this.stage && saved.arrival === this.arrival
+            ? saved : defaults(this.stage, this.arrival);
     }
     savePrefs(plan) {
         const plans = { ...this.prefs.plans };
@@ -180,21 +195,22 @@ export class CardioModule {
     }
     settings() {
         const p = this.plan();
-        const fields = Object.entries(FIELDS)
-            .map(
-                ([key, [label, min, max, step]]) =>
-                    `<label>${label}<input class="text-input" type="number" required name="${key}" min="${min}" max="${max}" step="${step}" value="${p[key]}"></label>`,
-            )
-            .join('');
+        const field = key => {
+            const [label, min, max, step] = FIELDS[key];
+            return `<label>${label}<input class="text-input" type="number" required name="${key}" min="${min}" max="${max}" step="${step}" value="${p[key]}"></label>`;
+        };
+        const groups = settingGroups.map(([title, hint, keys]) =>
+            `<fieldset class="cardio-fieldset"><legend>${title}</legend><p>${hint}</p><div class="cardio-grid cardio-fields">${keys.map(field).join('')}</div></fieldset>`).join('');
         this.root.innerHTML = `<div class="card cardio-card">
             <h3>Cardio en cinta</h3>
             <div class="cardio-grid"><label>Etapa<select class="text-input" name="stage">${STAGES.map((s, i) => `<option value="${i}" ${i === p.stage ? 'selected' : ''}>${s.name}</option>`).join('')}</select></label>
             <label>Llegué al gimnasio<select class="text-input" name="arrival"><option value="walk" ${p.arrival === 'walk' ? 'selected' : ''}>Caminando</option><option value="car" ${p.arrival === 'car' ? 'selected' : ''}>En auto</option></select></label></div>
-            <p class="cardio-prescription" data-preview></p>
+            <div aria-live="polite"><p class="cardio-prescription" data-preview></p><p data-plan-time></p></div>
             ${button('start', 'Iniciar entrenamiento', true)}
-            <details><summary>Ajustar cinta e intervalos</summary><div class="cardio-grid cardio-fields">${fields}</div></details>
+            <details><summary>Ajustar cinta e intervalos</summary><div class="cardio-grid cardio-fields">${field('incline')}</div>${groups}
+                <button type="button" class="btn btn-secondary" data-cardio-action="restore" hidden>Volver al plan de esta etapa</button></details>
             <details><summary>Sonido y pantalla</summary><div class="cardio-grid">${this.volumeSelect()}${button('test', 'Probar señales')}</div>
-            <p>Probalo con tu música y tus auriculares. Mantené Cardio abierto en la cinta. Con el teléfono bloqueado o la app en segundo plano podés perder avisos.</p><p data-sound-status role="status"></p></details>
+            <p>Un tono cuando faltan 15 s, dos cortos cuando faltan 5 s y una melodía al cambiar de fase. Probalo con tu música y tus auriculares. Mantené Cardio abierto para escuchar los avisos.</p><p data-sound-status role="status"></p></details>
             </div><details class="card cardio-guide"><summary>Ver plan completo</summary>
             <h4>Una sesión el fin de semana</h4><p>Musculación de lunes a viernes, con piernas el miércoles. Preferí el domingo, o el sábado si ya te recuperaste. Podés repetir cualquier etapa.</p>
             <h4>Antes de correr</h4><p>A pie: caminá 15–20 min hasta el gimnasio. Hacé 2–3 min de movilidad, 2 min a 4 km/h, 2 min a 5–6 km/h y 4 min de progresión hacia el trote.</p>
@@ -210,8 +226,18 @@ export class CardioModule {
     }
     preview(p) {
         const total = phases(p).reduce((n, s) => n + s.ms, 0);
+        const base = defaults(p.stage, p.arrival);
+        const modified = Object.keys(FIELDS).some(key => p[key] !== base[key]);
+        const activity = p.stage < 2 ? 'trote' : 'carrera';
         this.root.querySelector('[data-preview]').textContent =
-            `${timeText(total)} en total · ${p.rounds} tandas de ${timeText(p.work * 1000)} + ${timeText(p.recovery * 1000)} · ${pace(p.speed)} km/h`;
+            `${p.rounds} ${p.rounds === 1 ? 'tanda' : 'tandas'} de ${duration(p.work)} de ${activity} a ${pace(p.speed)} km/h y ${duration(p.recovery)} caminando a ${pace(p.walkSpeed)} km/h.`;
+        this.root.querySelector('[data-plan-time]').textContent =
+            `${duration(total / 1000)} en total, con calentamiento y vuelta a la calma. ${modified ? 'Con tus ajustes.' : 'Plan de la etapa.'}`;
+        this.root.querySelector('[data-cardio-action="restore"]').hidden = !modified;
+    }
+    showPlan(p) {
+        for (const key of Object.keys(FIELDS)) this.root.querySelector(`[name="${key}"]`).value = p[key];
+        this.preview(p);
     }
     formPlan() {
         const p = { stage: this.stage, arrival: this.arrival };
@@ -229,6 +255,7 @@ export class CardioModule {
     edit(el) {
         if (el.name === 'volume') {
             this.volume = Number(el.value);
+            this.silence();
             this.savePrefs();
             if (this.volume && this.mode === 'player') void this.arm();
             return;
@@ -237,7 +264,7 @@ export class CardioModule {
             if (el.name === 'stage') this.stage = Number(el.value);
             else this.arrival = el.value;
             this.savePrefs();
-            this.settings();
+            this.showPlan(this.plan());
             return;
         }
         if (Object.hasOwn(FIELDS, el.name)) {
@@ -281,16 +308,15 @@ export class CardioModule {
             state = this.run ? clock(this.run, now) : null;
         const mode = !state ? 'setup' : state.ended !== null ? 'review' : 'player';
         const changed = mode !== this.mode;
-        if (
-            !force &&
-            this.lastTick &&
-            state &&
-            this.lastTick.id === state.id &&
-            (state.index !== this.lastTick.index || (mode === 'review' && this.mode === 'player')) &&
-            now - this.lastTick.now < 1800
-        )
-            this.tone(mode === 'review' ? 'end' : state.steps[state.index].kind);
-        this.lastTick = state ? { id: state.id, index: state.index, now } : null;
+        const cue = !force && state && cardioCue(this.lastTick, state, now);
+        if (cue) {
+            this.silence();
+            this.tone(cue);
+        }
+        this.lastTick = state ? {
+            id: state.id, index: state.index, now, running: state.anchor !== null,
+            remaining: mode === 'player' ? state.steps[state.index].ms - state.offset : 0,
+        } : null;
         if (changed || force) {
             this.mode = mode;
             if (mode === 'setup') this.settings();
@@ -357,25 +383,39 @@ export class CardioModule {
             return false;
         }
     }
+    silence() {
+        for (const osc of this.voices) {
+            osc.disconnect();
+            osc.stop();
+        }
+        this.voices.clear();
+    }
     tone(kind, delay = 0) {
         if (!this.volume || this.audio?.state !== 'running' || !this.visible()) return;
         const t = this.audio.currentTime + 0.015 + delay;
+        const length = kind === 'five' ? 0.12 : kind === 'fifteen' ? 0.30 : 0.22;
+        const spacing = kind === 'five' ? 0.20 : 0.28;
+        const peak = this.volume / 320;
         signalNotes[kind].forEach((hz, i) => {
             const osc = this.audio.createOscillator(),
                 gain = this.audio.createGain(),
-                start = t + i * 0.19;
+                start = t + i * spacing;
+            osc.type = 'triangle';
             osc.frequency.value = hz;
             gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.exponentialRampToValueAtTime(this.volume / 500, start + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
+            gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
+            gain.gain.setValueAtTime(peak, start + length - 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
             osc.connect(gain);
             gain.connect(this.audio.destination);
             osc.onended = () => {
+                this.voices.delete(osc);
                 osc.disconnect();
                 gain.disconnect();
             };
             osc.start(start);
-            osc.stop(start + 0.16);
+            this.voices.add(osc);
+            osc.stop(start + length);
         });
     }
     deviceStatus() {
@@ -421,17 +461,26 @@ export class CardioModule {
     }
     async action(action) {
         if (!this.visible()) return;
+        if (action === 'restore' && this.mode === 'setup') {
+            const plan = defaults(this.stage, this.arrival);
+            this.savePrefs(plan);
+            this.root.querySelector('[data-cardio-action="restore"]').closest('details').querySelector('summary').focus();
+            this.showPlan(plan);
+            return;
+        }
         if (action === 'test') {
             const ok = await this.arm();
             if (ok) {
-                this.tone('work');
-                this.tone('recovery', 0.65);
-                this.tone('end', 1.3);
+                this.silence();
+                this.tone('fifteen');
+                this.tone('five', 0.70);
+                this.tone('work', 1.40);
+                this.tone('end', 2.25);
             }
             const status = this.root.querySelector('[data-sound-status]');
             if (status)
                 status.textContent = ok
-                    ? 'Prueba: carrera, recuperación y final.'
+                    ? 'Prueba de los avisos de 15 s, 5 s, cambio de fase y fin.'
                     : this.volume
                       ? 'Audio no disponible. Seguí las señales en pantalla.'
                       : 'Elegí un volumen para probar los avisos.';
@@ -487,6 +536,7 @@ export class CardioModule {
             } else if (action === 'discard') next = null;
             else next = changeRun(saved, command, now);
             this.write('run', next);
+            if (['start', 'pause', 'skip', 'finish', 'discard'].includes(command)) this.silence();
             this.run = next;
             this.lastTick = null;
             this.paint();

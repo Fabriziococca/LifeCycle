@@ -49679,8 +49679,12 @@ input::placeholder,textarea::placeholder { color: var(--placeholder-color); opac
 .cardio-card summary, .cardio-guide summary { cursor: pointer; font-weight: 650; padding-block: .65rem; }
 .cardio-card details { border-top: 1px solid var(--surface-border); }
 .cardio-card details[open] > :not(summary) { margin-top: .65rem; }
+.cardio-card .cardio-fieldset { min-width: 0; margin-inline: 0; border: 0; border-top: 1px solid var(--surface-border); padding: .5rem 0; }
+.cardio-fieldset legend { font-weight: 650; padding-right: .6rem; }
+.cardio-fieldset p { font-size: .9rem; margin-bottom: .7rem; }
+.cardio-card [hidden] { display: none; }
 .cardio-card .btn { min-height: 46px; justify-content: center; }
-.cardio-prescription, .cardio-card .cardio-target { color: var(--text-primary); font-weight: 650; }
+.cardio-card .cardio-prescription, .cardio-card .cardio-target { color: var(--text-primary); font-weight: 650; }
 .cardio-guide { padding: .5rem 1rem; margin-top: 1rem; }
 .cardio-guide h4 { margin: 1.15rem 0 .4rem; }
 .cardio-guide p + p { margin-top: .45rem; }

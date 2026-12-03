@@ -63,12 +63,31 @@ async function exercise(browser, url, viewport, supported, theme) {
         const startBeforeSettings = await button('start').evaluate(el =>
             Boolean(el.compareDocumentPosition(el.closest('.cardio-card').querySelector('details')) & Node.DOCUMENT_POSITION_FOLLOWING));
         assert.ok(startBeforeSettings);
+        await root.locator('summary').filter({hasText:'Ajustar cinta'}).click();
+        const presets = [[3,60,8,120], [5,120,8,120], [5,60,9,180], [5,60,10,180]];
+        for (const [stage, expected] of presets.entries()) {
+            await field('stage').selectOption(String(stage));
+            const values = await Promise.all(['rounds','work','speed','recovery'].map(key => field(key).inputValue()));
+            assert.deepEqual(values.map(Number), expected);
+            assert.ok(await field('rounds').isVisible());
+            assert.match(await root.locator('[data-preview]').innerText(), new RegExp(expected[2]+' km/h'));
+            assert.match(await root.locator('[data-plan-time]').innerText(), /Plan de la etapa/);
+        }
+        await field('speed').fill('10.5');
+        await field('speed').blur();
+        assert.match(await root.locator('[data-plan-time]').innerText(), /Con tus ajustes/);
+        await field('arrival').selectOption('car');
+        assert.equal(await field('speed').inputValue(), '10');
+        await field('arrival').selectOption('walk');
+        assert.equal(await field('speed').inputValue(), '10.5');
+        await button('restore').click();
+        assert.equal(await field('speed').inputValue(), '10');
+        assert.ok(await button('restore').isHidden());
         await field('stage').selectOption('2');
         await field('arrival').selectOption('car');
-        await root.locator('summary').filter({hasText:'Ajustar cinta'}).click();
         assert.equal(await field('easy').inputValue(), '300');
         await field('incline').fill('0');
-        await field('mobility').fill('1');
+        await field('mobility').fill('17');
         await field('mobility').blur();
         await root.locator('summary').filter({hasText:'Sonido y pantalla'}).click();
         if (supported) {
@@ -89,14 +108,19 @@ async function exercise(browser, url, viewport, supported, theme) {
         }
         await button('test').click();
         await root.locator('[data-sound-status]').filter({hasText:supported ? 'Prueba' : 'Audio no disponible'}).waitFor();
+        if (supported) assert.deepEqual(await page.evaluate(() => window.qaSounds.splice(0)), [700,950,950,680,860,660,825,990]);
         await button('start').click();
         await phase('Movilidad');
-        await advance(1000);
+        await advance(2000);
+        await root.locator('[data-clock]').filter({hasText:/^0:15$/}).waitFor();
+        await advance(10000);
+        await root.locator('[data-clock]').filter({hasText:/^0:05$/}).waitFor();
+        await advance(5000);
         await phase('Caminata fácil');
         assert.match(await root.locator('[data-target]').textContent(), /4 km\/h · Incl\. 0 %/);
         if (supported) {
             await page.waitForFunction(() => window.qaTestMusic?.currentTime > 0 && !window.qaTestMusic.paused);
-            assert.deepEqual(await page.evaluate(() => window.qaSounds.slice(-2)), [440,510]);
+            assert.deepEqual(await page.evaluate(() => window.qaSounds), [700,950,950,440,510]);
             assert.equal(await page.evaluate(() => window.qaLocks.length), 1);
         }
         const layout = await root.locator('.cardio-player').evaluate(el => ({
@@ -154,7 +178,7 @@ async function exercise(browser, url, viewport, supported, theme) {
         assert.equal(await history.locator('b').count(), 0);
         await page.waitForFunction(() => JSON.parse(window.qaCloudDocument().gym_sessions || '[]').some(s => s.type === 'cardio'));
         const cardio = await page.evaluate(() => JSON.parse(window.qaCloudDocument().gym_sessions)[0].cardio);
-        assert.deepEqual([cardio.elapsedMs,cardio.skips,cardio.plan.stage,cardio.rpe], [431000,1,2,6]);
+        assert.deepEqual([cardio.elapsedMs,cardio.skips,cardio.plan.stage,cardio.rpe], [447000,1,2,6]);
         await page.reload();
         await history.getByText('Esfuerzo: 6/10').waitFor();
         await page.locator('[data-gym-tab="cardio"]').click();

@@ -44,11 +44,11 @@ export const STAGES = [
 export const FIELDS = {
     rounds: ['Tandas', 1, 30, 1],
     incline: ['Inclinación (%)', 0, 20, 0.5],
-    work: ['Intervalo activo (s)', 1, 1800, 1],
-    speed: ['Trote o carrera (km/h)', 0.5, 25, 0.1],
-    recovery: ['Recuperación (s)', 1, 1800, 1],
-    walkSpeed: ['Recuperación (km/h)', 0.5, 15, 0.1],
-    mobility: ['Movilidad (s)', 1, 900, 1],
+    work: ['Tiempo de trote o carrera (s)', 1, 1800, 1],
+    speed: ['Velocidad al correr (km/h)', 0.5, 25, 0.1],
+    recovery: ['Tiempo caminando por tanda (s)', 1, 1800, 1],
+    walkSpeed: ['Velocidad al recuperar (km/h)', 0.5, 15, 0.1],
+    mobility: ['Movilidad fuera de la cinta (s)', 1, 900, 1],
     easy: ['Caminata fácil (s)', 1, 1800, 1],
     easySpeed: ['Caminata fácil (km/h)', 0.5, 15, 0.1],
     brisk: ['Caminata rápida (s)', 1, 1800, 1],
@@ -234,6 +234,27 @@ export function validRun(r) {
 export function timeText(ms) {
     const sec = Math.max(0, Math.ceil(ms / 1000));
     return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+
+// Detect a newly crossed deadline. Visibility changes and manual clock edits
+// establish a fresh baseline; a late render must never replay a queue of cues.
+export function cardioCue(previous, state, now) {
+    if (!previous?.running || previous.id !== state.id || now < previous.now) return null;
+    const graceMs = 1600;
+    if (state.ended !== null) {
+        return state.reason === 'completed' && previous.index === state.steps.length - 1 &&
+            now - state.ended < graceMs ? 'end' : null;
+    }
+    if (state.anchor === null) return null;
+    const step = state.steps[state.index];
+    if (state.index !== previous.index) {
+        return state.index === previous.index + 1 && state.offset < graceMs ? step.kind : null;
+    }
+    const remaining = step.ms - state.offset;
+    for (const [threshold, cue] of [[5000, 'five'], [15000, 'fifteen']]) {
+        if (previous.remaining > threshold && remaining <= threshold && threshold - remaining < graceMs) return cue;
+    }
+    return null;
 }
 
 export function validCardioRecord(record) {

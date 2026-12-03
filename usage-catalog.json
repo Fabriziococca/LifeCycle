@@ -16,6 +16,7 @@
   "cardio-action:discard": "Descartar sesión",
   "cardio-action:extend": "+15 s",
   "cardio-action:finish": "Finalizar",
+  "cardio-action:restore": "Volver al plan de esta etapa",
   "cardio-action:save": "Guardar en el historial",
   "cardio-action:shorten": "−15 s",
   "cardio-action:skip": "Saltar fase",

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, phases, validPlan, newRun, clock, changeRun, validRun, sessionRecord, timeText } from '../cardio-utils.mjs';
+import { defaults, phases, validPlan, newRun, clock, cardioCue, changeRun, validRun, sessionRecord, timeText } from '../cardio-utils.mjs';
 import { createBackupPayload, parseAndValidateBackupText, normalizeBackupStorageEntry } from '../backup-utils.mjs';
 
 const start = 10000;
@@ -66,6 +66,37 @@ test('skipping the last phase, shortening near boundary and invalid phase data',
     assert.equal(last.elapsed, end(run) - start - 1000);
     assert.ok(validRun(last));
     assert.ok(!validRun({...run, index: run.steps.length}));
+});
+
+test('foreground countdown emits each warning once and prioritizes the new phase', () => {
+    const run = session();
+    const cue = (from, to) => {
+        const prior = clock(run, start + from);
+        const previous = {id: prior.id, index: prior.index, running: prior.anchor !== null,
+            remaining: prior.steps[prior.index].ms - prior.offset, now: start + from};
+        return cardioCue(previous, clock(run, start + to), start + to);
+    };
+    assert.equal(cue(104900, 105100), 'fifteen');
+    assert.equal(cue(105100, 105450), null);
+    assert.equal(cue(114900, 115000), 'five');
+    assert.equal(cue(115000, 115250), null);
+    assert.equal(cue(113000, 120100), 'warm');
+    assert.equal(cue(119000, 124000), null);
+    assert.equal(cue(104500, 114000), null);
+    assert.equal(cue(1000, 245000), null);
+    const finish = end(run) - start;
+    assert.equal(cue(finish - 100, finish), 'end');
+    assert.equal(cue(finish - 5000, finish + 5000), null);
+});
+
+test('refresh, pause, changed session and clock rollback never replay a cue', () => {
+    const run = session(), now = start + 115000, state = clock(run, now);
+    const previous = {id: run.id, index: 0, running: true, remaining: 5200, now: now - 200};
+    assert.equal(cardioCue(null, state, now), null);
+    assert.equal(cardioCue({...previous, running: false}, state, now), null);
+    assert.equal(cardioCue(previous, changeRun(run, 'pause', now), now), null);
+    assert.equal(cardioCue({...previous, id: 'other-run'}, state, now), null);
+    assert.equal(cardioCue({...previous, now: now + 1000}, state, now), null);
 });
 
 test('cardio and strength round trip in the same backup, malformed cardio is rejected', () => {

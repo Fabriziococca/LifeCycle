@@ -2,6 +2,11 @@
 
 Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 
+## Cardio listo para iniciar y avisos previos del 03/12
+
+- El resumen de cada etapa muestra las tandas, el tiempo a cada velocidad y la duración completa con el calentamiento elegido. Distingue el plan original de los ajustes personales y permite restaurar únicamente la combinación de etapa y llegada seleccionada.
+- Con Cardio visible y el sonido habilitado, cada fase avisa al faltar 15 segundos (un tono), 5 segundos (dos pulsos) y al pasar a la siguiente (melodía). La prueba de sonido incluye las tres señales y la de fin. El reloj recupera la fase vigente sin encadenar avisos atrasados.
+
 ## Rutina por día y acceso al cronómetro del 03/12
 
 - Rutina abre el día hábil actual (lunes el fin de semana). La selección se recuerda durante ese día en la pestaña. Cada ejercicio ocupa una fila; tocarla abre el editor con Guardar, Cancelar y Eliminar. Se conservan los ejercicios anteriores, los vínculos lunes/jueves y martes/viernes y el inicio de sesiones de musculación desde la rutina.
