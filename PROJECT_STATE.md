@@ -6,6 +6,7 @@ Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 
 - El resumen de cada etapa muestra las tandas, el tiempo a cada velocidad y la duración completa con el calentamiento elegido. Distingue el plan original de los ajustes personales y permite restaurar únicamente la combinación de etapa y llegada seleccionada.
 - Con Cardio visible y el sonido habilitado, cada fase avisa al faltar 15 segundos (un tono), 5 segundos (dos pulsos) y al pasar a la siguiente (melodía). La prueba de sonido incluye las tres señales y la de fin. El reloj recupera la fase vigente sin encadenar avisos atrasados.
+- Publicado en `e351e6e`, Render `dep-dc8u8bq9lscs73ep74h0`, con 579 pruebas aprobadas y [CI exitoso](https://github.com/Fabriziococca/LifeCycle/actions/runs/47210868182). Chrome comprobó los patrones de audio con otra pista reproduciéndose, la recuperación y los ajustes por etapa y llegada. En la cuenta QA a 390 px se contrastaron las cuatro etapas, ambos traslados y la transición automática de movilidad a caminata con pantalla encendida. Se descartó el entrenamiento de QA. Los archivos públicos coincidieron por SHA-256 y ambos motores registraron éxitos. La audibilidad con música y auriculares Bluetooth sigue pendiente de prueba física.
 
 ## Rutina por día y acceso al cronómetro del 03/12
 
