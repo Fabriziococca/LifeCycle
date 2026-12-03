@@ -54,6 +54,7 @@ const VALID_GYM_TABS = new Set([
     'records',
     'routine',
     'sessions',
+    'cardio',
     'nutrition',
     'general-meals'
 ]);

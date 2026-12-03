@@ -1,3 +1,4 @@
+import { validCardioRecord } from './cardio-utils.mjs';
 import { normalizeActiveGymSession, parseGymRecordRir } from './gym-session-utils.mjs';
 import { validateFinanceWorkspace } from './finance-workspace-utils.mjs';
 import {
@@ -570,6 +571,9 @@ function validateGymSet(set, path) {
 }
 
 function validateGymSession(session, path) {
+    if (session.type === 'cardio' && !validCardioRecord(session.cardio)) {
+        throw new BackupValidationError(`Los datos de cardio en ${path} no son válidos.`);
+    }
     assertOptionalId(session, path);
     assertOptionalTextFields(session, path, ['date', 'day', 'startedAt', 'updatedAt', 'completedAt']);
     assertRecord(session.exercises, `${path}.exercises`);

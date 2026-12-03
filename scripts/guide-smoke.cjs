@@ -5,7 +5,8 @@ exports.runGuideSmoke = async function(page, width) {
     if (width < 500) await page.locator('.adaptive-nav-more').click();
     else await page.locator('#global-search-btn').click();
     await guide().click();
-    assert.equal(await page.getByRole('option').count(),7);
+    assert.equal(await page.getByRole('option').count(),8);
+    await page.getByRole('option',{name:/Entrenar cardio en cinta/}).waitFor();
     const steps = page.getByRole('option',{name:/Cobrar un mantenimiento/}).locator('.global-search-result-copy span');
     assert.equal(await steps.evaluate(el => el.scrollWidth <= el.clientWidth + 1),true);
     if (width < 500) await page.screenshot({path:'.tmp-sb/ui-smoke/guide-mobile.png',animations:'disabled'});

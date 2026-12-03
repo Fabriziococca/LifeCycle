@@ -445,3 +445,44 @@ input::placeholder,textarea::placeholder { color: var(--placeholder-color); opac
     #nutrition-edit-modal .form-row:first-of-type .input-group:first-child { grid-column: 1 / -1; }
     #nutrition-edit-modal .input-group { min-width: 0; }
 }
+
+#gym-cardio-content { max-width: 52rem; margin-inline: auto; scroll-margin-top: 1rem; }
+.cardio-card { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 2rem); }
+.cardio-card h3, .cardio-card p, .cardio-guide h4, .cardio-guide p { margin: 0; }
+.cardio-card p, .cardio-guide p, .cardio-history p { color: var(--text-secondary); line-height: 1.5; }
+.cardio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: end; }
+.cardio-card label { display: grid; gap: .4rem; min-width: 0; font-size: .9rem; font-weight: 600; }
+.cardio-card .text-input { width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; }
+.cardio-card summary, .cardio-guide summary { cursor: pointer; font-weight: 650; padding-block: .65rem; }
+.cardio-card details { border-top: 1px solid var(--surface-border); }
+.cardio-card details[open] > :not(summary) { margin-top: .65rem; }
+.cardio-card .btn { min-height: 46px; justify-content: center; }
+.cardio-prescription, .cardio-card .cardio-target { color: var(--text-primary); font-weight: 650; }
+.cardio-guide { padding: .5rem 1rem; margin-top: 1rem; }
+.cardio-guide h4 { margin: 1.15rem 0 .4rem; }
+.cardio-guide p + p { margin-top: .45rem; }
+.cardio-guide p:last-child { margin-bottom: .7rem; }
+.cardio-player { gap: .6rem; }
+.cardio-player header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; color: var(--text-secondary); }
+.cardio-player header strong { color: var(--primary-color); }
+.cardio-player h3 { margin-top: .4rem; font-size: clamp(1.5rem, 5vw, 2.5rem); }
+.cardio-clock, .cardio-result { font-variant-numeric: tabular-nums; line-height: 1.05; letter-spacing: -.045em; }
+.cardio-clock { font-size: clamp(4rem, 20vw, 8rem); font-weight: 750; }
+.cardio-result { font-size: 3rem; }
+.cardio-target { font-size: clamp(1.2rem, 5vw, 2rem); }
+.cardio-player progress { accent-color: var(--primary-color); width: 100%; height: .65rem; margin-top: .45rem; }
+.cardio-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; }
+.cardio-actions > button { min-width: 0; padding-inline: .4rem; }
+.cardio-device { font-size: .85rem; }
+.cardio-history { margin-top: .6rem; }
+.cardio-history p { margin: .3rem 0; overflow-wrap: anywhere; }
+@media (max-width: 450px) {
+    .cardio-grid { grid-template-columns: 1fr; }
+    .cardio-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+    .cardio-player { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+    .cardio-player header, .cardio-player details, .cardio-device { grid-column: 1 / -1; }
+    .cardio-clock { grid-column: 1; grid-row: 3 / span 2; font-size: clamp(3rem, 16vh, 6rem); }
+    .cardio-player [data-next] { grid-column: 1 / -1; }
+}

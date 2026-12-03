@@ -26,6 +26,7 @@ const URGENCY_LABELS = Object.freeze({
 });
 
 const GUIDE = [
+    { title:'Entrenar cardio en cinta', path:'Personal → Gimnasio → Cardio. Elegí una etapa y cómo llegaste. Al finalizar podés guardar el entrenamiento en Sesiones.', keywords:'correr trotar cinta intervalos cardio temporizador hiit', section:'gym-section', view:'cardio' },
     { title:'Cobrar un mantenimiento', path:'Trabajo → Clientes → Abrir ficha → Mantenimiento. Si el período está pendiente, elegí «Sí, recibí el pago».', keywords:'cobrar mantenimiento mensual registrar cobro pago cliente', section:'work-clients-section', view:'retainers' },
     { title:'Registrar una revisión de cliente', path:'Trabajo → Clientes → Abrir ficha → Tarjetas y avisos. Abrí la tarjeta que revisaste.', keywords:'registrar revisión control recordatorio rutina cliente', section:'work-clients-section', view:'reminders' },
     { title:'Agregar un servicio del cliente', path:'Trabajo → Clientes → Abrir ficha → Suscripciones → Nueva suscripción. El importe lo paga el cliente.', keywords:'servicio del cliente dominio hosting renovación suscripción', section:'work-clients-section', view:'subscriptions' },

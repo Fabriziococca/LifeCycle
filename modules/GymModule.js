@@ -15,6 +15,8 @@ import {
     checkResourceCreationCapacity
 } from '../resource-limit-ui.mjs?v=20260829-all-limits';
 
+import { CardioModule, cardioHistoryHtml } from './CardioModule.js';
+
 export class GymModule {
     constructor(appController) {
         this.app = appController;
@@ -32,6 +34,7 @@ export class GymModule {
 
         window.gym = this;
         this.loadData();
+        this.cardio = new CardioModule(this);
         this.setupListeners();
         this.activateGymTab(this.activeTab, {
             persist: false,
@@ -83,7 +86,7 @@ export class GymModule {
             delete this.routineFocus['Domingo'];
 
             const sessions = localStorage.getItem('gym_sessions');
-            if (sessions) this.sessions = JSON.parse(sessions);
+            this.sessions = sessions ? JSON.parse(sessions) : [];
 
             const activeSession = localStorage.getItem('gym_active_session');
             this.activeSession = normalizeActiveGymSession(activeSession);
@@ -194,6 +197,7 @@ export class GymModule {
             'records',
             'routine',
             'sessions',
+            'cardio',
             'nutrition',
             'general-meals'
         ]);
@@ -921,6 +925,8 @@ export class GymModule {
         else if (tab === 'sessions') {
             this.syncActiveSessionUI();
             this.renderSessionsLog();
+        } else if (tab === 'cardio') {
+            this.cardio.refresh();
         } else if (tab === 'nutrition') {
             this.renderNutrition();
             this.renderSupplements();
@@ -1190,7 +1196,7 @@ export class GymModule {
             card.style.background = 'var(--surface-subtle)';
 
             let exHtml = '<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">';
-            Object.keys(s.exercises).forEach(ex => {
+            Object.keys(s.exercises || {}).forEach(ex => {
                 const sets = s.exercises[ex];
                 const safeExerciseName = escapeHtml(ex);
                 const setsStr = sets.map((val, idx) => {
@@ -1211,6 +1217,8 @@ export class GymModule {
                 `;
             });
             exHtml += '</div>';
+            const isCardio = s.type === 'cardio';
+            if (isCardio) exHtml = cardioHistoryHtml(s.cardio);
 
             const sessionDate = /^\d{4}-\d{2}-\d{2}$/.test(s.date || '')
                 ? DateUtils.formatInputDate(s.date)
@@ -1219,7 +1227,7 @@ export class GymModule {
                 <div class="card-header" style="justify-content: space-between; border-bottom: 1px dashed var(--surface-border); padding-bottom: 0.5rem;">
                     <div style="display:flex; align-items:center; gap:8px;">
                         <i class="ph ph-calendar" style="color:var(--primary-color);"></i>
-                        <h4 style="margin: 0; color: var(--text-primary);">Entrenamiento del ${sessionDate}</h4>
+                        <h4 style="margin: 0; color: var(--text-primary);">${isCardio ? 'Cardio' : 'Entrenamiento'} del ${sessionDate}</h4>
                     </div>
                     <button class="btn-history-delete" style="padding:0;" title="Eliminar Sesión"><i class="ph ph-trash" style="font-size:1.15rem;"></i></button>
                 </div>

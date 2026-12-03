@@ -11,6 +11,7 @@ Corte 19/11/2026. La continuidad del 17/11 se verificó y dio paso a la tanda de
 | Caché de arranque y recuperación | Caché publicada, restauración local verificada | db7042a. Medidas de reapertura, actualización QA y ensayo reproducible en docs/CACHE_Y_RECUPERACION_2026-11-19.md. |
 | Acciones rápidas de Hoy | Publicadas y comprobadas en QA | Destinos de revisión y cobro desde Historial, pendiente puntual por cliente y Nutrición opcionales. Pruebas y limpieza en PROJECT_STATE.md. |
 | Diagnóstico de uso personal | Ventana de 90 días autorizada | Consultar a pedido. Exposición, uso y cobertura por dispositivo en docs/PROPUESTA_DIAGNOSTICO_DE_USO.md. Cada cambio de visibilidad se decide con Fabrizio. |
+| Cardio en cinta | Implementado en Gimnasio | Etapas manuales, reloj por fases e historial común. Ver PROJECT_STATE.md para la publicación y docs/CARDIO_EN_CINTA.md para las pruebas en el teléfono. |
 | Personal/Trabajo y recordatorios comunes | Implementado/publicado | docs/ORGANIZACION_Y_DISENO_2026-10-21.md; una sola cuenta, una sola vez |
 | Diseño y arranque | Implementado/publicado | docs/REDISENO_VISUAL_2026-10-25.md y docs/ARRANQUE_HTTP2_2026-10-25.md |
 | Clientes, mantenimiento, turnos y tarjetas | Implementado/publicado | Fuentes por dominio enlazadas en PROJECT_MASTER.md; no nueva tanda pendiente |

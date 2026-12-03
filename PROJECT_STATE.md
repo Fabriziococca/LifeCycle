@@ -1,6 +1,11 @@
 # Estado actual de LifeCycle
 
-Actualizado el 29/11/2026. Último corte operativo verificado el 29/11. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+
+## Cardio en cinta del 03/12
+
+- Gimnasio incorpora Cardio con cuatro etapas manuales y calentamiento según el traslado. El reloj en curso y los ajustes se recuperan por cuenta en el mismo dispositivo. Las sesiones guardadas comparten historial, sincronización y respaldo con musculación. Se reutiliza el esquema vigente.
+- Pasaron 577 pruebas locales. El recorrido en Chrome con nube sintética cubrió 390 × 844, 844 × 390 y 1280 × 800, incluido recuperar el reloj, omitir avisos atrasados, guardar el esfuerzo y una nota, y volver a cargar el historial. La guía de uso y las pruebas pendientes en hardware están en [Cardio en cinta](docs/CARDIO_EN_CINTA.md).
 
 ## Marca y diagnóstico del 29/11
 

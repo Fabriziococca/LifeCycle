@@ -11,7 +11,7 @@ export function retainPublishedControls(current, previous) {
         if(!Object.hasOwn(current,key)) current[key]=previous[key];
     }
 }
-const helpers = { WorkModule:'work-action:', MaintenanceView:'work-action:maintenance-', RetainerView:'work-action:retainer-', AppointmentsModule:'appointment-action:', ChargingModule:'charge-action:', FinanceWorkspaceModule:'fw-action:' };
+const helpers = { WorkModule:'work-action:', MaintenanceView:'work-action:maintenance-', RetainerView:'work-action:retainer-', AppointmentsModule:'appointment-action:', ChargingModule:'charge-action:', FinanceWorkspaceModule:'fw-action:', CardioModule:'cardio-action:' };
 export async function inventory(root, html) {
     const catalog = {};
     const sources = new Map();
@@ -26,7 +26,7 @@ export async function inventory(root, html) {
         for (const [,key,value] of src.matchAll(/\bdata-([\w-]+(?:-action|-tab|-choice)|tab|section)="([\w-]+)"/g)) {
             known(key+':'+value);
         }
-        if (helpers[name]) for (const [,value,label] of src.matchAll(/\b(?:btn|button)\('([\w-]+)',(?:'([^']*)')?/g)) {
+        if (helpers[name]) for (const [,value,label] of src.matchAll(/\b(?:btn|button)\('([\w-]+)',\s*(?:'([^']*)')?/g)) {
             known(helpers[name]+value,label);
         }
         const tags=/<(button|select|summary|input|a|form)(?=[\s>])(?:[^>"']|"[^"]*"|'[^']*')*>/gi;

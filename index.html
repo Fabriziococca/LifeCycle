@@ -38,7 +38,7 @@
     <!-- Resumable uploads for imported media larger than 6 MB -->
     <script src="vendor/tus.min.js?v=4.3.1"></script>
     <!-- Styles -->
-    <link rel="stylesheet" href="app.styles.70961a99b4b2993f.css" onerror="this.dataset.loadFailed='true'">
+    <link rel="stylesheet" href="app.styles.bfc1ed872bda04d3.css" onerror="this.dataset.loadFailed='true'">
 </head>
 <body>
     <div id="access-gate" class="access-gate" aria-live="polite">
@@ -902,6 +902,7 @@
                 <button class="tab-btn active" data-gym-tab="records"><i class="ph ph-trophy"></i> Récords</button>
                 <button class="tab-btn" data-gym-tab="routine"><i class="ph ph-clipboard-text"></i> Rutina</button>
                 <button class="tab-btn" data-gym-tab="sessions"><i class="ph ph-barbell"></i> Sesiones</button>
+                <button class="tab-btn" data-gym-tab="cardio"><i class="ph ph-heartbeat"></i> Cardio</button>
                 <button class="tab-btn" data-gym-tab="nutrition"><i class="ph ph-fork-knife"></i> Nutrición</button>
                 <button class="tab-btn" data-gym-tab="general-meals"><i class="ph ph-notebook"></i> Comidas Generales</button>
             </div>
@@ -1034,6 +1035,8 @@
             </div>
 
             <!-- SUB-TAB 4: NUTRICIÓN -->
+            <div id="gym-cardio-content" class="gym-tab-content hidden"></div>
+
             <div id="gym-nutrition-content" class="gym-tab-content hidden">
                 <!-- Dashboard de Macros -->
                 <div class="card" style="margin-bottom: 2rem;">
@@ -4153,7 +4156,7 @@
             window.setTimeout(window.lifecycleBootFailure, 30000);
         })();
     </script>
-    <script type="module" src="app.bundle.df61e9cab2de12f3.js" onerror="window.lifecycleBootFailure()"></script>
+    <script type="module" src="app.bundle.152c8b2cf4f0caab.js" onerror="window.lifecycleBootFailure()"></script>
     <script>
         if (!window.__LIFECYCLE_IS_NATIVE__ && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {
