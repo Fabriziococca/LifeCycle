@@ -2,6 +2,12 @@
 
 Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 
+## Rutina por día y acceso al cronómetro del 03/12
+
+- Rutina abre el día hábil actual (lunes el fin de semana). La selección se recuerda durante ese día en la pestaña. Cada ejercicio ocupa una fila; tocarla abre el editor con Guardar, Cancelar y Eliminar. Se conservan los ejercicios anteriores, los vínculos lunes/jueves y martes/viernes y el inicio de sesiones de musculación desde la rutina.
+- Cardio coloca Iniciar inmediatamente después de etapa, llegada y resumen; los ajustes y la guía siguen plegados. En el reloj se identifica la inclinación junto a la velocidad. El plan y los sonidos conservan su comportamiento.
+- Chrome comprobó Rutina a 320, 390 y 1440 px en claro y oscuro, incluidos guardado, cancelación, deshacer, vínculos, borradores y recarga. Cardio pasó las pruebas vertical, horizontal y de escritorio; una pista de audio independiente siguió reproduciéndose al sonar la transición en Chrome. La mezcla física por Bluetooth y el ahorro de batería dependen del teléfono. Fabrizio eligió Chrome móvil y QA para esta publicación.
+
 ## Cardio en cinta del 03/12
 
 - Gimnasio incorpora Cardio con cuatro etapas manuales y calentamiento según el traslado. El reloj en curso y los ajustes se recuperan por cuenta en el mismo dispositivo. Las sesiones guardadas comparten historial, sincronización y respaldo con musculación. Se reutiliza el esquema vigente.

@@ -109,6 +109,7 @@ async function runActiveModulesSmoke(page) {
     await page.locator('#record-form [type=submit]').click();
     assert.equal(await page.evaluate(()=>window.lifecycle_controller.gym.records.length),1);
     await page.evaluate(()=>window.lifecycle_controller.gym.activateGymTab('routine'));
+    await page.locator('#routine-days-container').getByRole('button',{name:'Lunes',exact:true}).click();
     await page.locator('.inline-add-exercise-form[data-day="Lunes"] input').fill('AUDIT Press');
     await page.locator('.inline-add-exercise-form[data-day="Lunes"] button[type=submit]').click();
     assert.equal(await page.evaluate(()=>window.lifecycle_controller.gym.routine.filter(x=>x.name==='AUDIT Press').length),2);

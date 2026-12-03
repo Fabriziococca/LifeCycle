@@ -59,6 +59,10 @@ async function exercise(browser, url, viewport, supported, theme) {
         const field = name => root.locator('[name="'+name+'"]');
         const phase = value => root.locator('[data-phase]').filter({hasText:value}).waitFor();
         const advance = ms => page.evaluate(ms => window.qaAdvance(ms), ms);
+        assert.equal(await root.locator('details[open]').count(), 0);
+        const startBeforeSettings = await button('start').evaluate(el =>
+            Boolean(el.compareDocumentPosition(el.closest('.cardio-card').querySelector('details')) & Node.DOCUMENT_POSITION_FOLLOWING));
+        assert.ok(startBeforeSettings);
         await field('stage').selectOption('2');
         await field('arrival').selectOption('car');
         await root.locator('summary').filter({hasText:'Ajustar cinta'}).click();
@@ -67,13 +71,31 @@ async function exercise(browser, url, viewport, supported, theme) {
         await field('mobility').fill('1');
         await field('mobility').blur();
         await root.locator('summary').filter({hasText:'Sonido y pantalla'}).click();
+        if (supported) {
+            // Play a separate silent media stream alongside the cues in real Chrome.
+            // Speaker routing and Bluetooth mixing still require a physical device.
+            await page.evaluate(() => document.addEventListener('click', () => {
+                const ctx = new AudioContext();
+                const stream = ctx.createMediaStreamDestination();
+                const source = ctx.createConstantSource();
+                source.offset.value = 0;
+                source.connect(stream);
+                source.start();
+                const music = new Audio();
+                music.srcObject = stream.stream;
+                window.qaTestMusic = music;
+                void ctx.resume().then(() => music.play());
+            }, {once: true}));
+        }
         await button('test').click();
         await root.locator('[data-sound-status]').filter({hasText:supported ? 'Prueba' : 'Audio no disponible'}).waitFor();
         await button('start').click();
         await phase('Movilidad');
         await advance(1000);
         await phase('Caminata fácil');
+        assert.match(await root.locator('[data-target]').textContent(), /4 km\/h · Incl\. 0 %/);
         if (supported) {
+            await page.waitForFunction(() => window.qaTestMusic?.currentTime > 0 && !window.qaTestMusic.paused);
             assert.deepEqual(await page.evaluate(() => window.qaSounds.slice(-2)), [440,510]);
             assert.equal(await page.evaluate(() => window.qaLocks.length), 1);
         }

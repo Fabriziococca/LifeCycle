@@ -191,11 +191,10 @@ export class CardioModule {
             <div class="cardio-grid"><label>Etapa<select class="text-input" name="stage">${STAGES.map((s, i) => `<option value="${i}" ${i === p.stage ? 'selected' : ''}>${s.name}</option>`).join('')}</select></label>
             <label>Llegué al gimnasio<select class="text-input" name="arrival"><option value="walk" ${p.arrival === 'walk' ? 'selected' : ''}>Caminando</option><option value="car" ${p.arrival === 'car' ? 'selected' : ''}>En auto</option></select></label></div>
             <p class="cardio-prescription" data-preview></p>
-            <p>Mantené Cardio abierto en la cinta para escuchar los cambios de fase.</p>
+            ${button('start', 'Iniciar entrenamiento', true)}
             <details><summary>Ajustar cinta e intervalos</summary><div class="cardio-grid cardio-fields">${fields}</div></details>
             <details><summary>Sonido y pantalla</summary><div class="cardio-grid">${this.volumeSelect()}${button('test', 'Probar señales')}</div>
-            <p>Probalo con tu música y tus auriculares. Con el teléfono bloqueado o la app en segundo plano podés perder avisos.</p><p data-sound-status role="status"></p></details>
-            ${button('start', 'Iniciar entrenamiento', true)}
+            <p>Probalo con tu música y tus auriculares. Mantené Cardio abierto en la cinta. Con el teléfono bloqueado o la app en segundo plano podés perder avisos.</p><p data-sound-status role="status"></p></details>
             </div><details class="card cardio-guide"><summary>Ver plan completo</summary>
             <h4>Una sesión el fin de semana</h4><p>Musculación de lunes a viernes, con piernas el miércoles. Preferí el domingo, o el sábado si ya te recuperaste. Podés repetir cualquier etapa.</p>
             <h4>Antes de correr</h4><p>A pie: caminá 15–20 min hasta el gimnasio. Hacé 2–3 min de movilidad, 2 min a 4 km/h, 2 min a 5–6 km/h y 4 min de progresión hacia el trote.</p>
@@ -316,7 +315,7 @@ export class CardioModule {
                     ? 'Fuera de la cinta'
                     : (step.kind === 'ramp' ? 'Hasta ' : '') +
                           pace(step.speed) +
-                          ' km/h · ' +
+                          ' km/h · Incl. ' +
                           pace(state.plan.incline) +
                           ' %',
             );

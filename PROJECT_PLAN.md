@@ -32,7 +32,7 @@ Corte 19/11/2026. La continuidad del 17/11 se verificó y dio paso a la tanda de
 
 No hay otra implementación READY abierta. No convertir el inventario de limitaciones en autorización para nuevos desarrollos.
 
-**Idea de diseño para evaluar con Fabrizio (03/12).** En la Rutina se muestran los cinco días y todos sus campos editables a la vez. Probar primero un selector de día y filas compactas que se abran para editar. Como segundo paso, evaluar accesos directos a Nutrición y Cardio, reunir Rutina, iniciar sesión y Récords bajo Fuerza, y abrir el catálogo de comidas desde Nutrición. El historial común seguiría accesible desde Fuerza y Cardio. Contrastar la navegación con el diagnóstico de uso antes de cambiarla. Fabrizio pidió conservar las funciones y revisar esta propuesta antes de implementarla.
+**Gimnasio (03/12).** Rutina incorpora el selector de día y la edición de una fila a la vez. En Cardio el inicio queda inmediatamente después del resumen. Fabrizio difirió la reorganización de Récords, Sesiones, Nutrición y Comidas Generales hasta revisar el diagnóstico de uso.
 
 ## Pendientes humanos / límites de evidencia
 - Recepción Push: el usuario confirmó el 14/10 dos casos Android (segundo plano y app cerrada/pantalla bloqueada). No repetir como pendiente absoluto. No se midió demora exacta ni se cubrió Doze prolongado, todas las restricciones del fabricante o todos los multihorarios.

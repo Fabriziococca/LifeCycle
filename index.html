@@ -38,7 +38,7 @@
     <!-- Resumable uploads for imported media larger than 6 MB -->
     <script src="vendor/tus.min.js?v=4.3.1"></script>
     <!-- Styles -->
-    <link rel="stylesheet" href="app.styles.bfc1ed872bda04d3.css" onerror="this.dataset.loadFailed='true'">
+    <link rel="stylesheet" href="app.styles.64723509550d7ba9.css" onerror="this.dataset.loadFailed='true'">
 </head>
 <body>
     <div id="access-gate" class="access-gate" aria-live="polite">
@@ -959,7 +959,41 @@
 
             <!-- SUB-TAB 2: RUTINA MAESTRA -->
             <div id="gym-routine-content" class="gym-tab-content hidden">
-                <div id="routine-days-container" class="grid-container"></div>
+                <div id="routine-days-container">
+                    <div class="routine-week" role="group" aria-label="Día de la rutina">
+                        <button type="button" data-routine-day="Lunes" aria-label="Lunes" aria-pressed="false" data-usage=u4ec979b902a4><span aria-hidden="true">Lun</span></button>
+                        <button type="button" data-routine-day="Martes" aria-label="Martes" aria-pressed="false" data-usage=u143d8b84f36c><span aria-hidden="true">Mar</span></button>
+                        <button type="button" data-routine-day="Miércoles" aria-label="Miércoles" aria-pressed="false" data-usage=u07ac516913fd><span aria-hidden="true">Mié</span></button>
+                        <button type="button" data-routine-day="Jueves" aria-label="Jueves" aria-pressed="false" data-usage=ucdc8303e8073><span aria-hidden="true">Jue</span></button>
+                        <button type="button" data-routine-day="Viernes" aria-label="Viernes" aria-pressed="false" data-usage=uf890dd6ef5f5><span aria-hidden="true">Vie</span></button>
+                    </div>
+                    <section class="card routine-day-panel" aria-labelledby="routine-day-title">
+                        <div class="routine-day-heading">
+                            <h3 id="routine-day-title"></h3>
+                            <input class="day-focus-input" type="text" aria-label="Enfoque del día" placeholder="Agregar enfoque del día">
+                        </div>
+                        <ul class="routine-rows" aria-labelledby="routine-day-title"></ul>
+                        <p class="routine-empty">Todavía no hay ejercicios para este día.</p>
+                        <form class="inline-add-exercise-form" data-usage=u9c3dca38773d>
+                            <input type="text" name="exercise" class="text-input" aria-label="Nombre del nuevo ejercicio" placeholder="Añadir ejercicio…" required>
+                            <button type="submit" class="btn btn-primary" aria-label="Añadir ejercicio" data-usage=ub36969eddd04><i class="ph ph-plus" aria-hidden="true"></i></button>
+                        </form>
+                    </section>
+                    <form id="routine-exercise-editor" hidden aria-label="Editar ejercicio">
+                        <label>Ejercicio<input name="name" type="text" class="text-input" required></label>
+                        <div class="routine-numbers">
+                            <label>Series<input name="series" type="number" inputmode="numeric" min="1" step="1" class="text-input" placeholder="3"></label>
+                            <label>Reps<input name="reps" type="number" inputmode="numeric" min="0" step="1" class="text-input"></label>
+                            <label>Peso (kg)<input name="weight" type="number" inputmode="decimal" step="any" class="text-input"></label>
+                        </div>
+                        <p class="routine-linked" hidden></p>
+                        <div class="routine-edit-actions">
+                            <button type="button" class="btn-history-delete" data-routine-action="delete" aria-label="Eliminar ejercicio" title="Eliminar ejercicio"><i class="ph ph-trash" aria-hidden="true"></i></button>
+                            <button type="button" class="btn btn-secondary" data-routine-action="cancel">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" data-routine-action="save">Guardar</button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
             <!-- SUB-TAB 3: SESIONES DIARIAS -->
@@ -4156,7 +4190,7 @@
             window.setTimeout(window.lifecycleBootFailure, 30000);
         })();
     </script>
-    <script type="module" src="app.bundle.1420f5934af9bdc5.js" onerror="window.lifecycleBootFailure()"></script>
+    <script type="module" src="app.bundle.226f3ebdea505e3b.js" onerror="window.lifecycleBootFailure()"></script>
     <script>
         if (!window.__LIFECYCLE_IS_NATIVE__ && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {

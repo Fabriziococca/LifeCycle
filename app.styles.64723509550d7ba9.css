@@ -49709,3 +49709,35 @@ input::placeholder,textarea::placeholder { color: var(--placeholder-color); opac
     .cardio-clock { grid-column: 1; grid-row: 3 / span 2; font-size: clamp(3rem, 16vh, 6rem); }
     .cardio-player [data-next] { grid-column: 1 / -1; }
 }
+
+#routine-days-container { max-width: 56rem; margin-inline: auto; }
+.routine-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; padding: .25rem; border: 1px solid var(--surface-border); border-radius: 12px; margin-bottom: .8rem; }
+.routine-week button { min-height: 44px; padding: .35rem; background: transparent; border: 0; border-radius: 8px; font: inherit; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+.routine-week button[aria-pressed=true] { background: var(--primary-color); color: var(--text-on-accent); }
+.routine-day-panel { padding: clamp(.85rem, 3vw, 1.45rem); }
+.routine-day-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; padding-bottom: .55rem; }
+.routine-day-heading h3 { margin: 0; font-size: 1.3rem; }
+.routine-day-heading .day-focus-input { width: min(16rem, 100%); max-width: 100%; min-height: 44px; text-align: start; font-size: .95rem; }
+.routine-rows { list-style: none; margin: 0; padding: 0; }
+.routine-rows li { border-top: 1px solid var(--surface-border); }
+.routine-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 1.1rem; align-items: center; gap: .7rem; width: 100%; min-height: 48px; padding: .5rem .25rem; text-align: start; border: 0; background: transparent; color: var(--text-primary); cursor: pointer; font: inherit; }
+.routine-row[aria-expanded=true] { color: var(--primary-color); }
+.routine-name { font-weight: 600; overflow-wrap: anywhere; }
+.routine-row i, .routine-dose, .routine-linked, .routine-empty { color: var(--text-secondary); }
+.routine-dose { font-size: .87rem; font-variant-numeric: tabular-nums; }
+#routine-exercise-editor:not([hidden]) { display: grid; gap: .8rem; padding: .85rem; margin-bottom: .45rem; border-radius: 10px; background: var(--surface-subtle); }
+#routine-exercise-editor label { display: grid; gap: .32rem; font-size: .88rem; min-width: 0; }
+#routine-exercise-editor .text-input, #routine-days-container .inline-add-exercise-form .text-input { min-width: 0; width: 100%; min-height: 44px; font-size: 1rem; }
+.routine-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.routine-linked { margin: 0; font-size: .82rem; }
+.routine-edit-actions { display: flex; align-items: center; gap: .5rem; }
+.routine-edit-actions .btn { min-height: 44px; width: auto; }
+.routine-edit-actions .btn-history-delete { margin-right: auto; min-height: 44px; min-width: 44px; }
+#routine-days-container .inline-add-exercise-form .btn { min-width: 44px; min-height: 44px; }
+.routine-week button:focus-visible, .routine-row:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+@media (max-width: 600px) {
+    .routine-day-heading { align-items: stretch; flex-direction: column; }
+    .routine-day-heading .day-focus-input { width: 100%; }
+    .routine-row { grid-template-columns: minmax(0, 1fr) 1.1rem; gap: .13rem .6rem; padding: .52rem .1rem; }
+    .routine-row i { grid-column: 2; grid-row: 1 / span 2; }
+}

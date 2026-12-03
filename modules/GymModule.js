@@ -16,6 +16,7 @@ import {
 } from '../resource-limit-ui.mjs?v=20260829-all-limits';
 
 import { CardioModule, cardioHistoryHtml } from './CardioModule.js';
+import { GymRoutineView } from './GymRoutineView.js';
 
 export class GymModule {
     constructor(appController) {
@@ -35,6 +36,7 @@ export class GymModule {
         window.gym = this;
         this.loadData();
         this.cardio = new CardioModule(this);
+        this.routineView = new GymRoutineView(this);
         this.setupListeners();
         this.activateGymTab(this.activeTab, {
             persist: false,
@@ -49,18 +51,21 @@ export class GymModule {
             if (records) this.records = JSON.parse(records);
 
             const routine = localStorage.getItem('gym_routine');
-            if (routine) this.routine = JSON.parse(routine);
+            this.routine = routine ? JSON.parse(routine) : [];
             // Purgar ejercicios del fin de semana
             this.routine = this.routine.filter(r => r.day !== 'Sábado' && r.day !== 'Domingo');
-
-            // Sincronizar y generar linkId para la rutina si no existen
-            this.routine.forEach(item => {
-                if (!item.linkId) {
-                    item.linkId = 'link_' + item.id;
+            if (this.routine.some(item => item.id == null || item.id === '')) {
+                const ids = new Set(this.routine.map(item => String(item.id)));
+                let id = Date.now();
+                for (const item of this.routine) {
+                    if (item.id != null && item.id !== '') continue;
+                    while (ids.has(String(id))) id++;
+                    item.id = id++;
                 }
-            });
+            }
 
-            // Emparejar por posición de forma retrospectiva (Lunes-Jueves y Martes-Viernes)
+            // Datos anteriores a linkId: emparejar por posición solo si falta el vínculo.
+            // Los vínculos actuales sobreviven aunque ambos días tengan órdenes distintos.
             const pairDays = [['Lunes', 'Jueves'], ['Martes', 'Viernes']];
             pairDays.forEach(([dayA, dayB]) => {
                 const listA = this.routine.filter(r => r.day === dayA);
@@ -69,15 +74,20 @@ export class GymModule {
                 for (let i = 0; i < maxLen; i++) {
                     const itemA = listA[i];
                     const itemB = listB[i];
-                    if (itemA && itemB) {
-                        itemB.linkId = itemA.linkId;
+                    if (itemA && itemB && (!itemA.linkId || !itemB.linkId)) {
+                        const link = itemA.linkId || itemB.linkId || 'link_' + itemA.id;
+                        if (!listA.some(item => item !== itemA && item.linkId === link)
+                            && !listB.some(item => item !== itemB && item.linkId === link)) {
+                            itemA.linkId = itemB.linkId = link;
+                        }
                     }
                 }
             });
+            for (const item of this.routine) if (!item.linkId) item.linkId = 'link_' + item.id;
             localStorage.setItem('gym_routine', JSON.stringify(this.routine));
 
             const routineFocus = localStorage.getItem('gym_routine_focus');
-            if (routineFocus) this.routineFocus = JSON.parse(routineFocus);
+            this.routineFocus = routineFocus ? JSON.parse(routineFocus) : {};
             this.routineFocus = Object.assign({
                 'Lunes': '', 'Martes': '', 'Miércoles': '', 'Jueves': '', 'Viernes': '', 'Sábado': '', 'Domingo': ''
             }, this.routineFocus);
@@ -267,143 +277,6 @@ export class GymModule {
             });
         }
 
-        // Form 2: Routine inline values change
-        const routineContainer = document.getElementById('routine-days-container');
-        if (routineContainer) {
-            routineContainer.addEventListener('change', (e) => {
-                const target = e.target;
-                const links = { 'Lunes': 'Jueves', 'Jueves': 'Lunes', 'Martes': 'Viernes', 'Viernes': 'Martes' };
-
-                if (target.classList.contains('day-focus-input')) {
-                    const day = target.getAttribute('data-day');
-                    const val = target.value.trim();
-                    this.routineFocus[day] = val;
-                    const pairedDay = links[day];
-                    if (pairedDay) {
-                        this.routineFocus[pairedDay] = val;
-                    }
-                    this.saveData('gym_routine_focus');
-                    this.renderRoutine();
-                } else if (target.classList.contains('routine-weight-input')) {
-                    const id = parseInt(target.getAttribute('data-id'));
-                    const val = parseFloat(target.value);
-                    const ex = this.routine.find(r => r.id === id);
-                    if (ex) {
-                        const weightVal = isNaN(val) ? null : val;
-                        ex.weight = weightVal;
-                        if (ex.linkId) {
-                            this.routine.forEach(r => {
-                                if (r.linkId === ex.linkId) r.weight = weightVal;
-                            });
-                        }
-                        this.saveData('gym_routine');
-                        this.renderRoutine();
-                    }
-                } else if (target.classList.contains('routine-reps-input')) {
-                    const id = parseInt(target.getAttribute('data-id'));
-                    const val = parseInt(target.value);
-                    const ex = this.routine.find(r => r.id === id);
-                    if (ex) {
-                        const repsVal = isNaN(val) ? null : val;
-                        ex.reps = repsVal;
-                        if (ex.linkId) {
-                            this.routine.forEach(r => {
-                                if (r.linkId === ex.linkId) r.reps = repsVal;
-                            });
-                        }
-                        this.saveData('gym_routine');
-                        this.renderRoutine();
-                    }
-                } else if (target.classList.contains('routine-series-input')) {
-                    const id = parseInt(target.getAttribute('data-id'));
-                    const val = parseInt(target.value);
-                    const ex = this.routine.find(r => r.id === id);
-                    if (ex) {
-                        const seriesVal = isNaN(val) || val < 1 ? 3 : val;
-                        ex.series = seriesVal;
-                        if (ex.linkId) {
-                            this.routine.forEach(r => {
-                                if (r.linkId === ex.linkId) r.series = seriesVal;
-                            });
-                        }
-                        this.saveData('gym_routine');
-                        this.renderRoutine();
-                    }
-                } else if (target.classList.contains('routine-name-input')) {
-                    const id = parseInt(target.getAttribute('data-id'));
-                    const val = target.value.trim();
-                    const ex = this.routine.find(r => r.id === id);
-                    if (ex && val) {
-                        ex.name = val;
-                        if (ex.linkId) {
-                            this.routine.forEach(r => {
-                                if (r.linkId === ex.linkId) r.name = val;
-                            });
-                        }
-                        this.saveData('gym_routine');
-                        this.renderRoutine();
-                    }
-                }
-            });
-
-            routineContainer.addEventListener('submit', (e) => {
-                if (e.target.classList.contains('inline-add-exercise-form')) {
-                    e.preventDefault();
-                    const day = e.target.getAttribute('data-day');
-                    const input = e.target.querySelector('input[type="text"]');
-                    const name = input.value.trim();
-                    if (!name) return;
-
-                    const links = { 'Lunes': 'Jueves', 'Jueves': 'Lunes', 'Martes': 'Viernes', 'Viernes': 'Martes' };
-                    const pairedDay = links[day];
-                    const requestedCount = pairedDay ? 2 : 1;
-                    const capacity = this.getGymResourceCapacity(
-                        RESOURCE_KEYS.GYM_ROUTINE_EXERCISES,
-                        requestedCount
-                    );
-                    if (!capacity) return;
-
-                    const linkId = 'link_' + Date.now();
-
-                    this.routine.push({
-                        id: Date.now(),
-                        linkId,
-                        day,
-                        name,
-                        weight: null,
-                        reps: null,
-                        series: 3
-                    });
-
-                    if (pairedDay) {
-                        this.routine.push({
-                            id: Date.now() + 1,
-                            linkId,
-                            day: pairedDay,
-                            name,
-                            weight: null,
-                            reps: null,
-                            series: 3
-                        });
-                    }
-
-                    this.saveData('gym_routine');
-                    this.renderRoutine();
-                    this.app.showToast?.(appendResourceCapacityNotice(
-                        pairedDay
-                            ? 'Ejercicio agregado a los dos días vinculados.'
-                            : 'Ejercicio agregado a la rutina.',
-                        RESOURCE_KEYS.GYM_ROUTINE_EXERCISES,
-                        capacity,
-                        requestedCount
-                    ));
-
-                    // Re-enfocar el input del día correspondiente
-                    const newInput = document.querySelector(`.inline-add-exercise-form[data-day="${day}"] input[type="text"]`);
-                    if (newInput) newInput.focus();
-                }
-            });
-        }
 
         // Set today as default in the day selector (Lunes-Viernes)
         const daySelect = document.getElementById('start-session-day-select');
@@ -1003,102 +876,45 @@ export class GymModule {
     }
 
     renderRoutine() {
-        const container = document.getElementById('routine-days-container');
-        if (!container) return;
-        container.innerHTML = '';
+        this.routineView.render();
+    }
 
-        const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
-        days.forEach(day => {
-            const dayExercises = this.routine.filter(r => r.day === day);
-            const focus = this.routineFocus[day] || '';
-            const safeFocus = escapeHtml(focus);
-
-            const card = document.createElement('div');
-            card.className = 'day-card';
-
-            card.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--surface-border); padding-bottom: 0.5rem; margin-bottom: 1rem;">
-                    <h3 style="margin: 0; color: var(--primary-color); font-size: 1.1rem;">${day}</h3>
-                    <input type="text" class="day-focus-input" data-day="${day}" placeholder="Ej: Pecho y Tríceps" value="${safeFocus}" aria-label="Foco de la rutina del ${day}">
-                </div>
-                <div class="routine-exercises-list" style="display:flex; flex-direction:column; gap:8px;">
-                    ${dayExercises.length === 0 ? '<p style="color:var(--text-secondary); font-size:0.8rem; font-style:italic; padding:5px 0;">Sin ejercicios programados.</p>' : ''}
-                </div>
-            `;
-
-            const listContainer = card.querySelector('.routine-exercises-list');
-
-            dayExercises.forEach(ex => {
-                const item = document.createElement('div');
-                item.className = 'routine-exercise-item';
-                item.style.flexDirection = 'column';
-                item.style.alignItems = 'stretch';
-                item.style.gap = '8px';
-
-                const exerciseId = escapeHtml(ex.id);
-                const exerciseName = escapeHtml(ex.name || '');
-                const parsedWeight = Number(ex.weight);
-                const parsedReps = Number(ex.reps);
-                const parsedSeries = Number(ex.series);
-                const w = ex.weight !== null && Number.isFinite(parsedWeight) ? parsedWeight : '';
-                const reps = ex.reps !== null && Number.isFinite(parsedReps) ? parsedReps : '';
-                const series = Number.isFinite(parsedSeries) && parsedSeries > 0 ? parsedSeries : 3;
-
-                item.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                        <input type="text" class="routine-name-input" data-id="${exerciseId}" value="${exerciseName}" aria-label="Nombre del ejercicio" style="background:transparent; border:none; border-bottom:1px solid transparent; color:var(--text-primary); font-weight:600; font-size:1rem; padding:2px 0; width:80%; outline:none; transition: border-color 0.2s;" onfocus="this.style.borderBottomColor='var(--primary-color)'" onblur="this.style.borderBottomColor='transparent'">
-                        <button type="button" class="btn-history-delete" data-id="${exerciseId}" style="padding:0;" title="Eliminar ejercicio" aria-label="Eliminar ejercicio ${exerciseName}"><i class="ph ph-trash" style="font-size:1rem;"></i></button>
-                    </div>
-                    <div class="routine-inputs-row">
-                        <div class="input-unit-wrapper">
-                            <input type="number" step="0.5" class="routine-weight-input" data-id="${exerciseId}" placeholder="0.0" value="${w}" aria-label="Peso de ${exerciseName}">
-                            <span class="unit-label">kg</span>
-                        </div>
-                        <span class="separator">×</span>
-                        <div class="input-unit-wrapper">
-                            <input type="number" class="routine-reps-input" data-id="${exerciseId}" placeholder="0" value="${reps}" aria-label="Repeticiones de ${exerciseName}">
-                            <span class="unit-label">reps</span>
-                        </div>
-                        <span class="separator">|</span>
-                        <div class="input-unit-wrapper">
-                            <input type="number" class="routine-series-input" data-id="${exerciseId}" placeholder="3" value="${series}" min="1" aria-label="Series de ${exerciseName}">
-                            <span class="unit-label">series</span>
-                        </div>
-                    </div>
-                `;
-                item.querySelector('.btn-history-delete').addEventListener('click', () => {
-                    this.deleteRoutine(ex.id);
-                });
-                listContainer.appendChild(item);
-            });
-
-            // Inline add form
-            const form = document.createElement('form');
-            form.className = 'inline-add-exercise-form';
-            form.setAttribute('data-day', day);
-            form.innerHTML = `
-                <input type="text" class="text-input" placeholder="Añadir ejercicio..." aria-label="Añadir ejercicio al ${day}" required>
-                <button type="submit" class="btn btn-primary" title="Añadir ejercicio" aria-label="Añadir ejercicio al ${day}"><i class="ph ph-plus"></i></button>
-            `;
-            card.appendChild(form);
-
-            container.appendChild(card);
-        });
+    addRoutineExercise(name, day, pairedDay) {
+        const requestedCount = pairedDay ? 2 : 1;
+        const key = RESOURCE_KEYS.GYM_ROUTINE_EXERCISES;
+        const capacity = this.getGymResourceCapacity(key, requestedCount);
+        if (!capacity) return false;
+        // Clientes ya instalados esperan identificadores numéricos.
+        const used = new Set(this.routine.map(item => String(item.id)));
+        let id = Date.now();
+        while (used.has(String(id)) || used.has(String(id + 1))) id++;
+        const linkId = 'link_' + id;
+        for (const target of pairedDay ? [day, pairedDay] : [day]) {
+            this.routine.push({ id: id++, day: target, linkId, name, weight: null, reps: null, series: 3 });
+        }
+        this.saveData('gym_routine');
+        const message = pairedDay ? 'Ejercicio agregado a los dos días vinculados.' : 'Ejercicio agregado a la rutina.';
+        this.app.showToast?.(appendResourceCapacityNotice(message, key, capacity, requestedCount));
+        return true;
     }
 
     deleteRoutine(id) {
         const exercise = this.routine.find(item => item.id === id);
         if (!exercise) return;
-        const previousRoutine = this.routine.map(item => ({ ...item }));
-        if (exercise.linkId) {
-            this.routine = this.routine.filter(item => item.linkId !== exercise.linkId);
-        } else {
-            this.routine = this.routine.filter(item => item.id !== id);
-        }
+        const owner = this.app.auth?.readyUserId;
+        const removed = [];
+        this.routine = this.routine.filter((item, index) => {
+            if (item !== exercise && (!exercise.linkId || item.linkId !== exercise.linkId)) return true;
+            removed.push({ item, index });
+            return false;
+        });
         this.saveData('gym_routine');
         this.renderRoutine();
         this.app.showUndo('Ejercicio quitado de la rutina.', () => {
-            this.routine = previousRoutine;
+            if (this.app.auth?.readyUserId !== owner) return;
+            for (const { item, index } of removed) {
+                if (!this.routine.some(ex => ex.id === item.id)) this.routine.splice(index, 0, item);
+            }
             this.saveData('gym_routine');
             this.renderRoutine();
         });
