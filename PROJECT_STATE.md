@@ -7,6 +7,7 @@ Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
 - Gimnasio incorpora Cardio con cuatro etapas manuales y calentamiento según el traslado. El reloj en curso y los ajustes se recuperan por cuenta en el mismo dispositivo. Las sesiones guardadas comparten historial, sincronización y respaldo con musculación. Se reutiliza el esquema vigente.
 - Pasaron 577 pruebas locales. El recorrido en Chrome con nube sintética cubrió 390 × 844, 844 × 390 y 1280 × 800, incluido recuperar el reloj, omitir avisos atrasados, guardar el esfuerzo y una nota, y volver a cargar el historial. La guía de uso y las pruebas pendientes en hardware están en [Cardio en cinta](docs/CARDIO_EN_CINTA.md).
 - La cuenta QA verificada probó el recorrido publicado en `9d31405`: conservó 1:55 en pausa al recargar, reanudó, saltó a caminata y guardó una sesión identificada en el historial común. Se comprobó su presencia tras recargar y su ausencia tras retirar la prueba y recargar de nuevo. El control de publicación verificó los archivos públicos por SHA-256 y los dos motores en health.
+- La versión final `083b1de` ajustó el texto del resumen y pasó [Validate LifeCycle](https://github.com/Fabriziococca/LifeCycle/actions/runs/47030633202) y los tres recorridos locales de Cardio. Render completó el despliegue `dep-dc8ee5a9lscs7380i5k0`. A las 00:51 de Argentina health confirmó esa revisión y éxitos de avisos y renovaciones, sin fallos consecutivos. El JavaScript y el CSS públicos coincidieron con el build local.
 
 ## Marca y diagnóstico del 29/11
 
