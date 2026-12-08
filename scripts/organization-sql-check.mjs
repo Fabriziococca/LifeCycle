@@ -10,14 +10,20 @@ try {
  create table public.user_data(user_id uuid primary key,data jsonb not null default '{}',updated_at timestamptz default now(),revision bigint default 1);
  create table private.lifecycle_access_profiles(user_id uuid,access_tier text);
  grant usage on schema public,auth to authenticated,anon,service_role;`);
- for(const file of ['20261014191358_personal_planning.sql','20261017183000_work_workspace.sql','20261017220000_charging_controls.sql','20261020164626_client_maintenance_and_health_appointments.sql','20261022004255_client_retainer_billing.sql','20261022015610_unified_reminder_schedules.sql'])await db.exec(await readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
+ for(const file of ['20261014191358_personal_planning.sql','20261017183000_work_workspace.sql','20261017220000_charging_controls.sql','20261020164626_client_maintenance_and_health_appointments.sql','20261022004255_client_retainer_billing.sql','20261022015610_unified_reminder_schedules.sql','20261208195517_uncap_card_instructions.sql'])await db.exec(await readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
 
  await db.exec(`set request.jwt.claim.sub='${a}';set role authenticated`);
  const save=async(value,revision)=>(await db.query('select public.save_work_state($1,$2) as v',[{...value,revision:revision+1},revision])).rows[0].v;
  let state={...emptyWork(),clients:[{id:cid,name:'QA',contact:'',context:'',archived:false}]};
  const item={id:'44444444-4444-4444-8444-444444444444',clientId:cid,title:'QA',actor:'me',status:'open',priority:'normal',reviewOn:'2026-10-21',promisedOn:'',reminderEnabled:true,reminderTime:'09:00',maintenance:{version:1,scheduleVersion:1,instructions:'QA',pushTitle:'QA',times:['09:00'],history:[],paused:false,archived:false,completed:false,repeatUntilDone:false,cadence:{type:'scheduled',anchorDate:'2026-10-21',schedule:{type:'once',date:'2026-10-21'}}}};
  const revision=()=>state.revision;
+ item.maintenance.instructions = 'Línea de instrucciones.\n'.repeat(250) + 'Fin.';
  state=await save({...state,followups:[item]},revision());
+ const persisted = (await db.query('select public.get_work_state() as v')).rows[0].v;
+ assert.equal(persisted.followups[0].maintenance.instructions, item.maintenance.instructions);
+ const malformed = structuredClone(state);
+ malformed.followups[0].maintenance.instructions = 123;
+ await assert.rejects(save(malformed,revision()), /Invalid maintenance routine/);
  for(const schedule of [{type:'weekly',days:[1,3]},{type:'monthly',day:31},{type:'yearly',month:2,day:29},{type:'interval',every:3,unit:'days',startDate:'2026-10-21'}]) {
   const next=structuredClone(state);next.followups[0].maintenance.cadence.schedule=schedule;
   state=await save(next,revision());

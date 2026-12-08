@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-exports.runMaintenanceEscalationSmoke=async(page,{width,theme})=>{
+exports.runMaintenanceEscalationSmoke=async(page,{width,theme,instructions='Instrucciones de prueba.\n'.repeat(120)+'Fin de las instrucciones.'})=>{
  await page.waitForFunction(()=>window.lifecycle_controller.work.store.state);
  await page.evaluate(()=>window.lifecycle_controller.activateSection('work-clients-section'));
  const section=page.locator('#work-clients-section'),dialog=page.locator('#planning-dialog');
@@ -7,6 +7,12 @@ exports.runMaintenanceEscalationSmoke=async(page,{width,theme})=>{
  await section.locator('[data-work-action=client]').click();await dialog.locator('[name=name]').fill('QA Rutinas');await save();
  await section.locator('[data-work-action=maintenance-card-new]').click();
  await dialog.locator('[name=name]').fill('QA Reinicio coordinado');await dialog.locator('[name=startOn]').fill('2026-10-01');
+ await dialog.getByText('Proyecto e instrucciones (opcional)').click();
+ const field = dialog.locator('[name=instructions]');
+ await page.context().grantPermissions(['clipboard-read','clipboard-write'], {origin:new URL(page.url()).origin});
+ await page.evaluate(text=>navigator.clipboard.writeText(text),instructions);
+ await field.press('Control+v');
+ await page.waitForFunction(text=>document.querySelector('[name=instructions]')?.value===text,instructions);
  await dialog.locator('[name=noticeTime]').fill('22:00');await dialog.locator('[name=enabled]').uncheck();await save();
  const card=section.locator('.maintenance-cycle-card').filter({hasText:'QA Reinicio coordinado'});
  await card.waitFor();if(width>=1100)assert.ok(await card.evaluate(el=>el.getBoundingClientRect().width)<500,'one card keeps the same compact width as Hygiene');assert.match(await card.innerText(),/Vencido/i);assert.match(await card.innerText(),/Sin registrar/);
@@ -17,6 +23,7 @@ exports.runMaintenanceEscalationSmoke=async(page,{width,theme})=>{
  assert.equal(await dialog.locator('[type=submit]').count(),0,'history is read-only');await dialog.getByText('Sin realizaciones registradas.',{exact:false}).waitFor();await dialog.getByRole('button',{name:'Cerrar',exact:true}).click();
  await menu();await card.locator('[data-work-action=maintenance-done-date]').click();assert.equal(await dialog.locator('[name=doneOn]').count(),1);await dialog.getByRole('button',{name:'Cancelar',exact:true}).click();
  await menu();await card.locator('[data-work-action=maintenance-card-edit]').click();
+ assert.equal(await field.inputValue(),instructions);
  assert.equal(await dialog.locator('[name=warningDays]').inputValue(),'3');assert.equal(await dialog.locator('[name=deadlineDays]').inputValue(),'7');
  await dialog.locator('[name=deadlineDays]').fill('2');await dialog.locator('[type=submit]').click();await dialog.getByRole('alert').getByText('El vencimiento debe',{exact:false}).waitFor();
  await dialog.locator('[name=deadlineDays]').fill('7');await dialog.locator('[data-add-time]').click();assert.equal(await dialog.locator('[name=noticeTime]').count(),2);await save();
@@ -32,6 +39,16 @@ exports.runMaintenanceEscalationSmoke=async(page,{width,theme})=>{
  await page.locator('#reminders-hub [data-hub-action=new]').click();await page.locator('#recurring-reminder-frequency').selectOption('once');await page.locator('#recurring-reminder-form').getByRole('button',{name:'Cancelar',exact:true}).click();
  await page.reload({waitUntil:'networkidle'});await page.waitForFunction(()=>window.lifecycle_controller.work.store.state?.followups?.[0]?.maintenance?.history?.length===1);
  await page.evaluate(()=>window.lifecycle_controller.activateSection('work-clients-section'));await section.locator('[data-work-action=detail]').click();
+ await menu();await card.locator('[data-work-action=maintenance-instructions]').click();
+ assert.equal(await dialog.locator('.work-text').textContent(),instructions);
+ await dialog.getByRole('button',{name:'Cerrar',exact:true}).click();
+ await menu();await card.locator('[data-work-action=maintenance-edit]').click();
+ const scheduleBody=page.locator('#recurring-reminder-body');
+ assert.equal(await scheduleBody.inputValue(),instructions);
+ assert.equal(await scheduleBody.getAttribute('maxlength'),null);
+ await page.locator('#recurring-reminder-form [type=submit]').click();
+ await page.locator('#recurring-reminder-modal').waitFor({state:'hidden'});
+ assert.equal(await page.evaluate(()=>window.lifecycle_controller.work.store.value.followups[0].maintenance.instructions),instructions);
  assert.match(await section.innerText(),/Atención desde el día 3/);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
  if(width>=1100)assert.ok(await page.locator('#main-nav').evaluate(el=>el.getBoundingClientRect().width)<260,'desktop sidebar stays compact');
  await page.screenshot({path:'.tmp-sb/ui-smoke/maintenance-'+width+'-'+theme+'.png',fullPage:false});

@@ -5,7 +5,7 @@ export function validateMaintenance(item) {
     const m=item.maintenance;
     if(m===undefined)return item;
     assert(m && m.version===1 && Number.isSafeInteger(m.scheduleVersion) && m.scheduleVersion>=1 && item.actor==='me' && item.status==='open' && validDay(item.reviewOn), 'Rutina de mantenimiento no válida.');
-    assert(typeof m.instructions==='string' && m.instructions.length<=2000 && typeof m.paused==='boolean' && typeof m.archived==='boolean', 'Configuración de mantenimiento no válida.');
+    assert(typeof m.instructions==='string' && typeof m.paused==='boolean' && typeof m.archived==='boolean', 'Configuración de mantenimiento no válida.');
     validateTimes(m.times); assert(validTime(item.reminderTime) && item.reminderTime===m.times[0], 'Horario principal de mantenimiento no válido.');
     const c=m.cadence;
     assert(c && ['interval','weekly','scheduled'].includes(c.type) && validDay(c.anchorDate), 'Frecuencia no válida.');

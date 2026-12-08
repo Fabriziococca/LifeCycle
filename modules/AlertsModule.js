@@ -599,10 +599,12 @@ export class AlertsModule {
         document.getElementById('recurring-reminder-name').value = reminder?.name || '';
         document.getElementById('recurring-reminder-category').value = reminder?.category || 'otros';
         document.getElementById('recurring-reminder-title').value = reminder?.title || '';
-        document.getElementById('recurring-reminder-body').value = reminder?.body || '';
+        const bodyField = document.getElementById('recurring-reminder-body');
+        bodyField.value = reminder?.body || '';
         document.getElementById('recurring-reminder-name').maxLength = context.onSave ? 300 : 90;
-        document.getElementById('recurring-reminder-body').maxLength = context.onSave ? 2000 : 240;
-        document.getElementById('recurring-reminder-body').required = false;
+        if (context.onSave) bodyField.removeAttribute('maxlength');
+        else bodyField.maxLength = 240;
+        bodyField.required = false;
         const categoryField = document.getElementById('recurring-reminder-category').closest('.input-group');
         categoryField.hidden = this.reminderContext.workspace === 'work';
         const clientContext = document.getElementById('reminder-client-context');
