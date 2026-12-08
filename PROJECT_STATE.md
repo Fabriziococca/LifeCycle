@@ -1,6 +1,12 @@
 # Estado actual de LifeCycle
 
-Actualizado el 03/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+Actualizado el 08/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+
+## Instrucciones de las tarjetas de clientes del 08/12
+
+El campo Instrucciones admite textos de más de 2.000 caracteres en la tarjeta y en el editor de frecuencia. La migración `20261208195517` conserva la validación de tipo y las reglas de programación e historial. En Chrome con datos sintéticos, el mismo texto de 2.170 caracteres se pegó, guardó y recuperó íntegro tras recargar en escritorio y móvil emulado, en ambos temas. PostgreSQL aislado comprobó la persistencia por RPC y el rechazo de valores de tipo incorrecto.
+
+Publicado en `3344978`, Render `dep-dcc61skipgvc73cjgq50`, con 579 pruebas aprobadas y [CI exitoso](https://github.com/Fabriziococca/LifeCycle/actions/runs/48147849869). Los archivos públicos coincidieron por SHA-256 y ambos motores completaron un ciclo. Se actualizó por pedido de Fabrizio el texto de la tarjeta de ngrok de Diego. Una lectura posterior confirmó la coincidencia íntegra y la conservación del historial y la programación.
 
 ## Cardio listo para iniciar y avisos previos del 03/12
 
