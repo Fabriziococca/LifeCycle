@@ -1609,10 +1609,10 @@ const authenticatedMutationRateLimiter = createFixedWindowRateLimiter({
 const pushTestRateLimiter = createFixedWindowRateLimiter({
     scope: 'push-test',
     windowMs: 10 * 60 * 1000,
-    max: 6,
+    max: 20,
     maxEntries: 5_000,
     keyGenerator: req => req.authenticatedUser?.id || normalizeClientAddress(req),
-    message: 'Alcanzaste el límite temporal de pruebas Push. Esperá unos minutos antes de repetirlas.'
+    message: 'Se agotó el cupo temporal de pruebas Push. Los recordatorios programados siguen activos. Probá de nuevo en unos minutos.'
 });
 
 // Middleware

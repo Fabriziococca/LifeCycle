@@ -1,6 +1,16 @@
 # Estado actual de LifeCycle
 
-Actualizado el 08/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+Actualizado el 17/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+
+## Recuperación de hosting del 17/12
+
+- Render confirmó la suspensión por facturación del servicio original `lifecycle-ykn5`. Su URL respondió HTTP 503. Fabrizio ya abrió una consulta con Render por el cómputo de horas.
+- La URL operativa es [LifeCycle](https://lifecycle-gfvo.onrender.com/), en el plan Free de Render en Virginia, con el mismo repositorio y rama `main`. El despliegue `dep-dci10vm1egvs73e3v1hg` sirve `332c4ab`, cuya diferencia con la revisión anterior `3344978` es documental. Se verificaron la pantalla de ingreso, el manifiesto, la coincidencia SHA-256 de JS y CSS y el mismo proyecto de Supabase.
+- Se restauró la configuración de producción aprobada, incluida la firma VAPID anterior. Los motores de avisos y renovaciones completaron ciclos a las 13:41 y 13:46 de Argentina, con cero fallos consecutivos y timeouts. La consulta de solo lectura confirmó la presencia del documento sincronizado correspondiente a la cuenta propietaria. Fabrizio inició sesión en el dominio nuevo y registró su teléfono.
+- UptimeRobot `805072313` figura Up en `/api/health` con frecuencia de cinco minutos y alertas por correo a la cuenta operativa de Fabrizio. El monitor histórico `803395170` sigue asociado a la URL anterior, suspendida al comprobarla. El conector de Render previo administra el servicio original. Para publicar en el actual, usar el panel autenticado del nuevo workspace y verificar la revisión exacta.
+- La sesión, instalación de la PWA, permisos Push, preferencias locales, borrador de Cardio y copia cifrada pertenecen al origen de cada navegador o dispositivo. En la URL nueva corresponde iniciar sesión con la misma cuenta, instalar la PWA, volver a habilitar los avisos y activar la copia local si se usaba. Conservar los datos locales del origen anterior mientras haya borradores, pendientes de sincronizar o copias útiles.
+- En una prueba con LifeCycle en segundo plano y pantalla bloqueada, el proveedor aceptó el aviso a las 13:57:39 y el navegador lo mostró a las 13:58:31, cuando Fabrizio reabrió LifeCycle. Después de seleccionar «Sin restricciones» para Chrome y LifeCycle en los ajustes de batería del Samsung, Fabrizio confirmó que recibió las pruebas con la app cerrada y la pantalla bloqueada. La telemetría registró dos pruebas mostradas en alrededor de dos segundos a las 14:07:51 y 14:08:07. Aplicó ambos ajustes juntos.
+- El cupo compartido por los dos botones de prueba Push sube de seis a 20 solicitudes por cuenta cada diez minutos. Los recordatorios programados corren fuera de ese cupo.
 
 ## Instrucciones de las tarjetas de clientes del 08/12
 
