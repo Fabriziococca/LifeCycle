@@ -38,7 +38,7 @@
     <!-- Resumable uploads for imported media larger than 6 MB -->
     <script src="vendor/tus.min.js?v=4.3.1"></script>
     <!-- Styles -->
-    <link rel="stylesheet" href="app.styles.8c40485bf6b321cc.css" onerror="this.dataset.loadFailed='true'">
+    <link rel="stylesheet" href="app.styles.1e8917da147f5ab5.css" onerror="this.dataset.loadFailed='true'">
 </head>
 <body>
     <div id="access-gate" class="access-gate" aria-live="polite">
@@ -172,41 +172,26 @@
         </div>
 
         <div class="header-actions" aria-label="Acciones rápidas">
-            <!-- Captura rápida disponible desde cualquier módulo -->
-            <div class="quick-task-wrapper">
-                <button
-                    id="global-quick-task-btn"
-                    class="quick-task-btn"
-                    type="button"
-                    aria-label="Crear una tarea rápida"
-                    data-tooltip="Nueva tarea rápida (Alt+N)"
-                >
-                    <i class="ph ph-plus-circle"></i>
-                    <span>Nueva tarea</span>
+            <div class="header-tools">
+                <button type="button" id="header-tools-btn" class="global-search-btn"
+                    aria-expanded="false" aria-controls="header-tools-panel"
+                    aria-label="Acciones" data-tooltip="Tarea, búsqueda y bloqueo">
+                    <i class="ph ph-dots-three" aria-hidden="true"></i><span>Acciones</span>
                 </button>
+                <div id="header-tools-panel" role="group" aria-label="Acciones" hidden>
+                    <button id="global-quick-task-btn" type="button" aria-label="Crear una tarea rápida" data-tooltip="Nueva tarea (Alt+N)">
+                        <i class="ph ph-plus-circle" aria-hidden="true"></i>Nueva tarea
+                    </button>
+                    <button id="global-search-btn" type="button" aria-label="Buscar en LifeCycle" data-tooltip="Buscar (Ctrl+K)">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>Buscar
+                    </button>
+                    <button id="privacy-lock-btn" type="button" aria-label="Bloquear LifeCycle">
+                        <i class="ph ph-lock-key" aria-hidden="true"></i>Bloquear
+                    </button>
+                </div>
             </div>
-
-            <!-- Búsqueda local de tarjetas, tareas y proyectos -->
-            <div class="global-search-wrapper">
-                <button
-                    id="global-search-btn"
-                    class="global-search-btn"
-                    type="button"
-                    aria-label="Buscar en LifeCycle"
-                    data-tooltip="Buscar en LifeCycle (Ctrl+K)"
-                >
-                    <i class="ph ph-magnifying-glass"></i>
-                    <span>Buscar</span>
-                </button>
-            </div>
-
-            <!-- Centro de Notificaciones (Tareas Críticas en Rojo) -->
-            <button id="privacy-lock-btn" type="button" class="global-search-btn"
-                aria-label="Bloquear LifeCycle" data-tooltip="Bloquear LifeCycle">
-                <i class="ph ph-lock-key"></i><span>Bloquear</span>
-            </button>
             <div class="notifications-wrapper">
-                <button id="notification-bell-btn" class="bell-btn" aria-label="Abrir tareas críticas pendientes" data-tooltip="Tareas críticas pendientes">
+                <button id="notification-bell-btn" aria-expanded="false" aria-controls="notification-dropdown-panel" class="bell-btn" aria-label="Abrir tareas críticas pendientes" data-tooltip="Tareas críticas pendientes">
                     <i class="ph ph-bell"></i>
                     <span id="notification-badge" class="bell-badge" style="display: none;">0</span>
                 </button>
@@ -514,15 +499,20 @@
         <!-- SECCIÓN: VEHÍCULO -->
         <section id="vehiculo-section" class="main-section hidden">
             <!-- Pestañas de Navegación del Auto -->
-            <div id="vehicle-tabs-container" class="tabs-container" style="margin-bottom: 2rem;">
-                <button class="tab-btn active" data-vehicle-tab="maint">
-                    <i class="ph ph-wrench"></i> Mantenimiento
-                </button>
-                <button class="tab-btn" data-vehicle-tab="docs">
-                    <i class="ph ph-file-text"></i> Documentación
-                </button>
-                <button class="tab-btn" data-vehicle-tab="issues">
-                    <i class="ph ph-warning-octagon"></i> Fallas y Pendientes
+            <div class="vehicle-section-bar">
+                <div id="vehicle-tabs-container" class="tabs-container">
+                    <button class="tab-btn active" data-vehicle-tab="maint">
+                        <i class="ph ph-wrench"></i> Mantenimiento
+                    </button>
+                    <button class="tab-btn" data-vehicle-tab="docs">
+                        <i class="ph ph-file-text"></i> Documentación
+                    </button>
+                    <button class="tab-btn" data-vehicle-tab="issues">
+                        <i class="ph ph-warning-octagon"></i> Fallas y Pendientes
+                    </button>
+                </div>
+                <button type="button" id="vehicle-new-card" class="btn btn-secondary runtime-new-card">
+                    <i class="ph ph-plus" aria-hidden="true"></i> Nueva tarjeta
                 </button>
             </div>
 
@@ -2604,8 +2594,7 @@
                                 <div class="custom-trackers-manager-note">
                                     <i class="ph ph-cursor-click"></i>
                                     <span>
-                                        “Nueva tarea” siempre permanece disponible en el
-                                        encabezado. Estos accesos son adicionales.
+                                        “Nueva tarea” está en Acciones (···) en el encabezado. Estos accesos son adicionales.
                                     </span>
                                 </div>
                                 <div id="today-actions-summary"></div>
@@ -4190,7 +4179,7 @@
             window.setTimeout(window.lifecycleBootFailure, 30000);
         })();
     </script>
-    <script type="module" src="app.bundle.ecc34eebaea6e9f5.js" onerror="window.lifecycleBootFailure()"></script>
+    <script type="module" src="app.bundle.d5f9e71734f1e818.js" onerror="window.lifecycleBootFailure()"></script>
     <script>
         if (!window.__LIFECYCLE_IS_NATIVE__ && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {

@@ -41,6 +41,18 @@ Los conteos provienen de aperturas, activaciones y exposición de controles habi
 
 La lectura sigue disponible después del día 90. A pedido explícito se puede pausar el alta o borrar únicamente ese estudio y sus muestras relacionadas. Las operaciones se limitan al grupo e identidad confirmados. Las pruebas QA usan su propia alta. Los datos funcionales y sus respaldos tienen almacenamiento independiente.
 
+### Cambio de cobertura del 20/12/2026
+
+En la versión anterior, las acciones de la campana compartían el código
+`ud8bdab8c0b21`. Los botones que usaban `data-section` como destino de una
+operación de tarjetas podían computar como `visit:custom`. No adjudicar esos
+conteos históricos a Abrir, Listo, Ordenar o Registrar varias por separado.
+Desde la actualización, la campana distingue `critical-action:open` y
+`critical-action:complete`. La sección sólo identifica navegación en botones
+de navegación. Se conserva el catálogo anterior para clientes pendientes.
+Al comparar períodos, considerar que las acciones de cabecera ahora sólo
+acumulan exposición al desplegar Acciones y el ingreso múltiple está oculto.
+
 ### Referencias
 
 [Última vista del usuario](../ui-state.mjs) · [Navegación](../app.js) · [Atajos de Hoy](../modules/TodayModule.js) · [Visibilidad de módulos](../modules/CustomTrackersModule.js) · [Actividad técnica de Push](../push-management.js)

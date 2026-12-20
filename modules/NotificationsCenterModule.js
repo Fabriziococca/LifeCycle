@@ -15,7 +15,8 @@ import { getPauseAdjustedDate } from '../pause-utils.mjs';
 import {
     getCustomTrackerState,
     isUnifiedCustomTrackerRegistry,
-    isStateReminderTracker
+    isStateReminderTracker,
+    isMedicalStudyTracker
 } from '../custom-tracker-utils.mjs?v=20260818-unified-registry';
 
 const COMPLETABLE_MODULES = new Set([
@@ -48,20 +49,33 @@ export class NotificationsCenterModule {
             e.stopPropagation();
             this.app?.tooltips?.hide();
             this.panel.classList.toggle('hidden');
-            if (!this.panel.classList.contains('hidden')) {
+            const expanded = !this.panel.classList.contains('hidden');
+            this.bellBtn.setAttribute('aria-expanded', String(expanded));
+            if (expanded) {
                 this.render();
             }
         });
         
         document.addEventListener('click', (e) => {
             if (this.panel && !this.panel.contains(e.target) && !this.bellBtn.contains(e.target)) {
-                this.panel.classList.add('hidden');
+                this.closePanel();
             }
         });
         
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !this.panel.classList.contains('hidden')) {
+                this.closePanel();
+                this.bellBtn.focus();
+            }
+        });
         // Renderizado inicial y polling periódico
         setTimeout(() => this.updateBadge(), 1000);
         setInterval(() => this.updateBadge(), 30000);
+    }
+
+    closePanel() {
+        this.panel?.classList.add('hidden');
+        this.bellBtn?.setAttribute('aria-expanded', 'false');
     }
 
     getOverdueItems() {
@@ -411,12 +425,14 @@ export class NotificationsCenterModule {
     }
 
     isItemCompletable(item) {
+        if (item?.module === 'custom_tracker' && isMedicalStudyTracker(
+            this.app.customTrackers?.getTracker(item.id)
+        )) return false;
         return item?.completable !== false && COMPLETABLE_MODULES.has(item?.module);
     }
 
     openItem(item) {
         if (!item) return false;
-        if(item.module==='subscriptions' && this.app.subscriptions){const sub=this.app.subscriptions.subscriptions.find(s=>s.id===item.id);this.app.subscriptions.clientScope=sub?.clientId?'clients':'own';const scope=document.getElementById('sub-client-scope');if(scope)scope.value=this.app.subscriptions.clientScope;this.app.subscriptions.render();}
 
         let sectionId = null;
         let targetTab = null;
@@ -454,6 +470,7 @@ export class NotificationsCenterModule {
             targetElementId = targetElementId || `task-item-${item.id}`;
         } else if (item.module === 'subscriptions') {
             sectionId = 'suscripciones-section';
+            this.app.subscriptions?.revealSubscription(item.id);
             targetElementId = targetElementId || `subscription-${item.id}`;
         } else if (item.module === 'projects' || item.module === 'workana') {
             if (item.targetSection === 'suscripciones-section') {
@@ -466,17 +483,14 @@ export class NotificationsCenterModule {
             }
         } else if (item.module === 'custom_tracker') {
             const tracker = this.app.customTrackers?.getTracker(item.id);
-            const sectionMap = {
-                hygiene: 'higiene-section',
-                grooming: 'cuidado-section',
-                lenses: 'lentes-section',
-                health: 'salud-section',
-                gym: 'gym-section',
-                vehicle: 'vehiculo-section'
-            };
-            sectionId = sectionMap[tracker?.section] || tracker?.section || null;
-            if(sectionId==='salud-section')this.app.appointments?.activate('controls');
-            targetElementId = targetElementId || (tracker ? `custom-card-${tracker.id}` : null);
+                        if (!tracker || tracker.deleted || tracker.archived) return false;
+            const legacySection = { gym: 'gym-section', vehicle: 'vehiculo-section' };
+            sectionId = this.app.customTrackers.getSections()[tracker.section]?.mainSectionId
+                || legacySection[tracker.section];
+            if (!sectionId) return false;
+            if (!this.app.customTrackers.isModuleVisible(sectionId)) return false;
+            if (tracker.section === 'health') this.app.appointments?.activate('controls');
+            if (tracker.section === 'hygiene') this.app.hygiene.activateCategory(tracker.subsection);
         } else if (item.module === 'gym') {
             sectionId = 'gym-section';
             if (item.id === 'vit_d' || item.gymTab === 'nutrition') {
@@ -522,7 +536,7 @@ export class NotificationsCenterModule {
             });
         }
 
-        this.panel?.classList.add('hidden');
+        this.closePanel();
 
         // Scroll to specific element if targetElementId exists or card exists
         requestAnimationFrame(() => {
@@ -533,14 +547,18 @@ export class NotificationsCenterModule {
                     ? document.getElementById(sectionId)?.querySelector(`#${CSS.escape(targetElementId)}`)
                     : document.getElementById(targetElementId);
             }
-            if (!targetEl && item.id) {
-                targetEl = document.querySelector(`[data-project-id="${item.id}"]`)
-                    || document.querySelector(`[data-card-id="${item.id}"]`)
-                    || document.querySelector(`[data-tracker-id="${item.id}"]`)
-                    || document.querySelector(`[data-task-id="${item.id}"]`);
+            const section = document.getElementById(sectionId);
+            if (!targetEl && section && item.id != null) {
+                const id = CSS.escape(String(item.id));
+                targetEl = section.querySelector(
+                    `[data-project-id="${id}"], [data-card-id="${id}"], .custom-tracker-card[data-tracker-id="${id}"], [data-task-id="${id}"], [data-vehicle-card-id="${id}"]:not(button)`
+                );
             }
             if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (!targetEl.hasAttribute('tabindex') && targetEl.tabIndex < 0) targetEl.tabIndex = -1;
+                targetEl.focus({ preventScroll: true });
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                targetEl.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'center' });
                 targetEl.classList.add('highlight-target-pulse');
                 setTimeout(() => targetEl.classList.remove('highlight-target-pulse'), 2200);
             } else {
@@ -594,30 +612,33 @@ export class NotificationsCenterModule {
             const safeName = escapeHtml(item.name || 'Recordatorio');
             const safeDescription = escapeHtml(item.desc || '');
             const isCompletable = this.isItemCompletable(item);
-            const actionLabel = isCompletable ? 'Listo' : 'Abrir';
-            const actionIcon = isCompletable ? 'ph-check' : 'ph-arrow-right';
             el.innerHTML = `
-                <div class="notification-item-info">
-                    <div class="notification-item-title">
-                        <i class="ph ${safeIcon}"></i>
+                <button type="button" class="notification-item-info" data-critical-action="open"
+                    aria-label="Abrir: ${safeName}">
+                    <span class="notification-item-title">
+                        <i class="ph ${safeIcon}" aria-hidden="true"></i>
                         <span>${safeName}</span>
-                    </div>
-                    <div class="notification-item-desc">${safeDescription}</div>
-                </div>
-                <button type="button" class="notification-item-btn" aria-label="${isCompletable ? 'Marcar como resuelto' : 'Abrir'}: ${safeName}">
-                    <i class="ph ${actionIcon}"></i> ${actionLabel}
+                    </span>
+                    <span class="notification-item-desc">${safeDescription}</span>
+                    <span class="notification-open-label">Abrir <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
                 </button>
+                ${isCompletable ? `
+                    <button type="button" class="notification-item-btn" data-critical-action="complete"
+                        aria-label="Marcar como resuelto: ${safeName}">
+                        <i class="ph ph-check" aria-hidden="true"></i> Listo
+                    </button>` : ''}
             `;
-            
-            el.querySelector('.notification-item-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (isCompletable) {
-                    this.completeTask(item.module, item.id, item);
-                } else {
-                    this.openItem(item);
+            el.querySelector('[data-critical-action="open"]').addEventListener('click', () => {
+                if (!this.openItem(item)) {
+                    this.closePanel();
+                    this.app.showToast?.('Revisá si la sección está visible en Perfil → Módulos.', { tone: 'warning' });
                 }
             });
-            
+            el.querySelector('[data-critical-action="complete"]')?.addEventListener('click', event => {
+                event.stopPropagation();
+                this.completeTask(item.module, item.id, item);
+            });
+
             this.listContainer.appendChild(el);
         });
     }

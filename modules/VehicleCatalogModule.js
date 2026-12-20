@@ -329,6 +329,9 @@ export class VehicleCatalogModule {
     }
 
     setupRuntimeListeners() {
+        document.getElementById('vehicle-new-card')?.addEventListener('click', event => {
+            this.openEditor(null, event.currentTarget);
+        });
         const root = document.getElementById('vehiculo-section');
         root?.addEventListener('click', event => {
             const actionButton = event.target.closest('[data-vehicle-card-action]');
@@ -904,10 +907,12 @@ export class VehicleCatalogModule {
             ? `Editar ${card.name}`
             : 'Nueva tarjeta de vehículo';
         this.editorDialog.querySelector('#vehicle-card-name').value = card?.name || '';
-        this.editorDialog.querySelector('#vehicle-card-type').value = card?.type || 'maintenance';
-        this.editorDialog.querySelector('#vehicle-card-section').value = card?.section || 'maintenance';
-        this.editorDialog.querySelector('#vehicle-card-action-label').value = card?.actionLabel || VEHICLE_CARD_TYPES.maintenance.defaultAction;
-        this.editorDialog.querySelector('#vehicle-card-icon').value = card?.icon || VEHICLE_CARD_TYPES.maintenance.defaultIcon;
+        const docs = trigger?.id === 'vehicle-new-card' && this.vehicle.activeTab === 'docs';
+        const defaults = docs ? VEHICLE_CARD_TYPES.document : VEHICLE_CARD_TYPES.maintenance;
+        this.editorDialog.querySelector('#vehicle-card-type').value = card?.type || (docs ? 'document' : 'maintenance');
+        this.editorDialog.querySelector('#vehicle-card-section').value = card?.section || (docs ? 'documents' : 'maintenance');
+        this.editorDialog.querySelector('#vehicle-card-action-label').value = card?.actionLabel || defaults.defaultAction;
+        this.editorDialog.querySelector('#vehicle-card-icon').value = card?.icon || defaults.defaultIcon;
         this.iconPicker?.refresh();
         this.editorDialog.querySelector('#vehicle-card-interval-km').value = card?.intervalKm || '';
         this.editorDialog.querySelector('#vehicle-card-warning-km').value = card?.warningKm || '';
@@ -1018,9 +1023,13 @@ export class VehicleCatalogModule {
             const savedCard = this.editingId
                 ? this.getCard(this.editingId)
                 : this.catalog.cards[this.catalog.cards.length - 1];
+            const fromSection = this.lastDialogTrigger?.id === 'vehicle-new-card';
             this.syncCardAlertConfig(savedCard);
             this.closeEditor();
             this.persist({ message: wasEditing ? 'Tarjeta actualizada.' : 'Tarjeta creada.' });
+            if (fromSection) this.app.notificationsCenter?.openItem({
+                module: 'vehicle', id: savedCard.id, section: savedCard.section
+            });
         } catch (caught) {
             error.textContent = caught?.message || 'No se pudo guardar la tarjeta.';
             error.classList.remove('hidden');

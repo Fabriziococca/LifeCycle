@@ -156,6 +156,13 @@ const { runRecoverySmoke } = require('./recovery-legacy-smoke.cjs');
                 await runPrivacyLockSmoke(page, { width, theme }); assert.deepEqual(errors, []);
                 console.log(JSON.stringify({width,theme,privacyLock:true})); await context.close(); continue;
             }
+            if (process.env.LIFECYCLE_UI_SMOKE_ONLY === 'shortcuts') {
+                await require('./shortcuts-smoke.cjs').runShortcutsSmoke(page, {width, theme});
+                assert.deepEqual(errors, []);
+                console.log(JSON.stringify({width, theme, shortcuts:true}));
+                await context.close();
+                continue;
+            }
             if (process.env.LIFECYCLE_UI_SMOKE_ONLY === 'audit') {
                 await runFullAuditSmoke(page,{width,theme});assert.deepEqual(errors,[]);console.log(JSON.stringify({width,theme,fullAudit:true}));await context.close();continue;
             }
@@ -196,6 +203,7 @@ const { runRecoverySmoke } = require('./recovery-legacy-smoke.cjs');
             const saved = await page.evaluate(() => window.lifecycle_controller.subscriptions.subscriptions[0]);
             assert.equal(saved.name, 'Workana de prueba');
             assert.deepEqual(saved.alert.times, ['14:00', '21:00']);
+            await page.locator('#header-tools-btn').click();
             await page.locator('#global-search-btn').click();
             await page.locator('#global-search-input').fill('Workana de prueba');
             await page.locator('.global-search-result').filter({hasText:'Workana de prueba'}).click();

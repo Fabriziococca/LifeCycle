@@ -9,7 +9,7 @@ function controlKey(el) {
         d.quickActionId && 'quick:'+d.quickActionId,
         d.workAction==='client-tab' && 'client-tab:'+d.id,
         d.adaptiveNavModule && (known('more:'+d.adaptiveNavModule)?'more:'+d.adaptiveNavModule:'more:custom'),
-        d.section && (known('section:'+d.section)?'section:'+d.section:'visit:custom'),
+        el.classList.contains('nav-btn') && d.section && (known('section:'+d.section)?'section:'+d.section:'visit:custom'),
         el.hasAttribute('data-search-result-index') && 'ui:search-result',
         el.hasAttribute('data-open-guide') && 'ui:guide',
         el.classList.contains('adaptive-nav-more') && 'ui:more',

@@ -209,6 +209,7 @@ export class VehicleModule {
         document.querySelectorAll('.vehicle-tab-content').forEach(content => {
             content.classList.toggle('hidden', content.id !== `vehicle-${nextTab}-content`);
         });
+        document.getElementById('vehicle-new-card').hidden = nextTab === 'issues';
         this.activeTab = nextTab;
         if (persist) this.controller.saveUiState?.({ vehicleTab: nextTab });
         if (persist) this.controller.usage?.visit('vehicle-tab:'+nextTab);

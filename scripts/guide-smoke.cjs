@@ -3,7 +3,10 @@ const assert = require('node:assert/strict');
 exports.runGuideSmoke = async function(page, width) {
     const guide = () => page.getByRole('button',{name:'Guía · ¿Dónde hago esto?'});
     if (width < 500) await page.locator('.adaptive-nav-more').click();
-    else await page.locator('#global-search-btn').click();
+    else {
+        await page.locator('#header-tools-btn').click();
+        await page.locator('#global-search-btn').click();
+    }
     await guide().click();
     assert.equal(await page.getByRole('option').count(),8);
     await page.getByRole('option',{name:/Entrenar cardio en cinta/}).waitFor();
@@ -13,6 +16,7 @@ exports.runGuideSmoke = async function(page, width) {
     await page.getByRole('option',{name:/Crear un turno/}).click();
     await page.getByRole('button',{name:'Nuevo turno'}).waitFor({state:'visible'});
     async function search(text, title) {
+        await page.locator('#header-tools-btn').click();
         await page.locator('#global-search-btn').click();
         await page.locator('#global-search-input').fill(text);
         await page.getByRole('option',{name:title}).click();

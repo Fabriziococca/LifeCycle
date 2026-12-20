@@ -1,3 +1,4 @@
+import { getCustomTrackerSections } from '../custom-tracker-utils.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -5,6 +6,7 @@ import { NotificationsCenterModule } from '../modules/NotificationsCenterModule.
 
 function createMockInstance(app) {
     return {
+        __proto__: NotificationsCenterModule.prototype,
         app,
         panel: { classList: { add: () => {} } }
     };
@@ -117,6 +119,8 @@ test('openItem for custom tracker resolves the target section even if in gym, ve
             return true;
         },
         customTrackers: {
+            getSections: () => getCustomTrackerSections([{id: 'cmod_finanzas_pro', name: 'Prueba'}]),
+            isModuleVisible: () => true,
             getTracker: (id) => {
                 if (id === 'trk_salud_1') return { id: 'trk_salud_1', section: 'health' };
                 if (id === 'trk_gym_1') return { id: 'trk_gym_1', section: 'gym' };
@@ -135,5 +139,25 @@ test('openItem for custom tracker resolves the target section even if in gym, ve
     assert.equal(activatedSection, 'gym-section');
 
     assert.equal(NotificationsCenterModule.prototype.openItem.call(instance, { module: 'custom_tracker', id: 'trk_custom_mod' }), true);
-    assert.equal(activatedSection, 'cmod_finanzas_pro');
+    assert.equal(activatedSection, 'cmod_finanzas_pro-section');
+});
+
+test('Abrir selecciona la categoría de Higiene sin registrar, y los estudios no ofrecen Listo', () => {
+    const activated = [];
+    const center = createMockInstance({
+        customTrackers: {
+            getSections: () => getCustomTrackerSections(),
+            isModuleVisible: () => true,
+            getTracker: id => id === 'study' ? {template:'medical-study'} :
+                {section:'hygiene', subsection:'dormitorio_bano'}
+        },
+        hygiene: {activateCategory: key => activated.push(key)},
+        activateSection: key => Boolean(activated.push(key))
+    });
+    assert.equal(center.openItem({module:'custom_tracker', id:'card'}), true);
+    assert.deepEqual(activated, ['dormitorio_bano', 'higiene-section']);
+    assert.equal(center.isItemCompletable({module:'custom_tracker', id:'card'}), true);
+    assert.equal(center.isItemCompletable({module:'custom_tracker', id:'study'}), false);
+    assert.equal(center.isItemCompletable({module:'vehicle', completable:false}), false);
+    assert.equal(center.isItemCompletable({module:'maintenance'}), false);
 });

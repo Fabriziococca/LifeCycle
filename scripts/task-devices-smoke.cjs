@@ -47,6 +47,7 @@ async function run() {
         const flush = page => page.evaluate(()=>window.lifecycle_controller.auth.flushPendingKeySync(true));
         const pull = page => page.evaluate(()=>window.lifecycle_controller.auth.checkAndSyncData({force:true}));
         async function add(page, text) {
+            await page.locator('#header-tools-btn').click();
             await page.locator('#global-quick-task-btn').click();
             await page.locator('#tareas-task-text').fill(text);
             await page.locator('#tareas-task-save').click();

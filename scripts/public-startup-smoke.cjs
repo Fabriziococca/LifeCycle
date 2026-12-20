@@ -10,10 +10,10 @@ const assert=require('node:assert/strict');
    const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
    const page=await context.newPage(),network=[],failed=[],errors=[];
    const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');
-   cdp.on('Network.responseReceived',e=>{const u=new URL(e.response.url);if(u.origin==='https://lifecycle-ykn5.onrender.com')network.push({path:u.pathname,protocol:e.response.protocol,status:e.response.status});});
+   cdp.on('Network.responseReceived',e=>{const u=new URL(e.response.url);if(u.origin==='https://lifecycle-gfvo.onrender.com')network.push({path:u.pathname,protocol:e.response.protocol,status:e.response.status});});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('requestfailed',r=>failed.push({path:new URL(r.url()).pathname,error:r.failure()?.errorText}));
-   await page.goto('https://lifecycle-ykn5.onrender.com/',{waitUntil:'networkidle'});
+   await page.goto('https://lifecycle-gfvo.onrender.com/',{waitUntil:'networkidle'});
    try { await page.locator('#access-gate input[type=email]').first().waitFor({state:'visible',timeout:20000}); }
    catch (error) { console.error(JSON.stringify({width,network,failed,errors,gate:await page.locator('#access-gate').innerText()})); throw error; }
    assert.equal(await page.locator('#app-load-retry').count(),0);

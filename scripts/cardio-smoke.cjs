@@ -51,6 +51,7 @@ async function exercise(browser, url, viewport, supported, theme) {
         await page.goto(url);
         await page.waitForFunction(() => window.lifecycle_controller?.auth?.readyUserId);
         await page.evaluate(theme => window.lifecycle_controller.theme.apply(theme), theme);
+        await page.locator('#header-tools-btn').click();
         await page.locator('#global-search-btn').click();
         await page.locator('#global-search-input').fill('cinta');
         await page.getByRole('option', {name:/Entrenar cardio/}).click();

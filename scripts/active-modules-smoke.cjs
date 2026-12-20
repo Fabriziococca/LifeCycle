@@ -17,6 +17,7 @@ async function runActiveModulesSmoke(page) {
     const cancel = async () => { await page.locator('[data-feedback-cancel]').click(); };
 
     // Tasks: blank validation, safe text, completion and recoverable removal.
+    await page.locator('#header-tools-btn').click();
     await page.locator('#global-quick-task-btn').click();
     await page.locator('#tareas-task-text').fill('   ');
     await page.evaluate(()=>window.lifecycle_controller.tareas.saveTaskCapture());

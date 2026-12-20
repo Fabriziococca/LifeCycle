@@ -52,16 +52,24 @@ exports.runNavigationVisualSmoke = async (page, {width, theme}) => {
 
     for(const id of ['higiene','work-summary']) {
         await page.evaluate(id=>window.lifecycle_controller.activateSection(id+'-section'),id);
-        const icon=page.locator('.adaptive-nav-brand > i');
-        const result=await icon.evaluate(e=>{
-            const style=getComputedStyle(e);
-            const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
-            const lum=c=>rgb(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
-            const a=lum(style.color),b=lum(style.backgroundColor);
-            return {contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),glyph:getComputedStyle(e,'::before').content};
+        const icon=page.locator('.adaptive-nav-brand > img');
+        const result=await icon.evaluate(async e=>{
+            await e.decode();
+            const canvas=document.createElement('canvas');
+            canvas.width=canvas.height=96;
+            const ctx=canvas.getContext('2d');
+            ctx.drawImage(e,0,0,96,96);
+            const pixels=ctx.getImageData(0,0,96,96).data;
+            const luminance=[];
+            for(let i=0;i<pixels.length;i+=4) if(pixels[i+3]===255) {
+                const channels=Array.from(pixels.slice(i,i+3),v=>v/255);
+                luminance.push(channels.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+                    .reduce((sum,v,j)=>sum+v*[.2126,.7152,.0722][j],0));
+            }
+            return {contrast:(Math.max(...luminance)+.05)/(Math.min(...luminance)+.05),width:e.naturalWidth};
         });
+        assert.equal(result.width,96);
         assert.ok(result.contrast>=4.5,`Logo contrast ${result.contrast} in ${id}/${theme}`);
-        assert.ok(result.glyph&&result.glyph!=='none'&&result.glyph!=='""','Brand glyph must be present');
         if(width>900)assert.equal(await icon.isVisible(),true);
         const navContrast=await page.locator('#main-nav .nav-btn.active').evaluate(e=>{
             const s=getComputedStyle(e),rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number);

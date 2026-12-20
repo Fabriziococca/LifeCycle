@@ -284,6 +284,20 @@ export class SubscriptionsModule {
         }
     }
 
+    revealSubscription(id) {
+        const subscription = this.subscriptions.find(item => item.id === id);
+        if (!subscription) return;
+        this.clientScope = subscription.clientId ? 'clients' : 'own';
+        const scope = document.getElementById('sub-client-scope');
+        if (scope) scope.value = this.clientScope;
+        if (!this.getFilteredSubscriptions().includes(subscription)) {
+            this.activeFilter = 'all';
+            document.querySelectorAll('[data-subscription-filter]').forEach(button => {
+                button.classList.toggle('active', button.dataset.subscriptionFilter === 'all');
+            });
+        }
+    }
+
     getFilteredSubscriptions() {
         return this.subscriptions.filter(item => {
             if (!this.matchesClientScope(item)) return false;

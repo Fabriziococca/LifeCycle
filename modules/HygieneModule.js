@@ -486,25 +486,20 @@ export class HygieneModule {
         tabsContainer.addEventListener('click', (e) => {
             const btn = e.target.closest('.tab-btn');
             if (!btn) return;
-            if (
-                btn.dataset.category !== this.currentCategory
-                && this.app.customTrackers?.reorderContext?.scope === 'runtime'
-                && this.app.customTrackers.reorderContext.sectionKey === 'hygiene'
-            ) {
-                this.app.customTrackers.cancelReorderMode();
-            }
-            if (
-                btn.dataset.category !== this.currentCategory
-                && this.app.customTrackers?.bulkContext?.sectionKey === 'hygiene'
-            ) {
-                this.app.customTrackers.cancelBulkMode({ silent: true });
-            }
-            tabsContainer.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
-            btn.classList.add('active');
-            this.currentCategory = btn.dataset.category;
-            this.app.saveUiState?.({ hygieneCategory: this.currentCategory });
+            this.activateCategory(btn.dataset.category);
             this.render();
         });
+    }
+
+    activateCategory(category) {
+        if (category === this.currentCategory) return;
+        const trackers = this.app.customTrackers;
+        if (trackers?.reorderContext?.scope === 'runtime' && trackers.reorderContext.sectionKey === 'hygiene') {
+            trackers.cancelReorderMode();
+        }
+        if (trackers?.bulkContext?.sectionKey === 'hygiene') trackers.cancelBulkMode({ silent: true });
+        this.currentCategory = category;
+        this.app.saveUiState?.({ hygieneCategory: category });
     }
 
     markRobotDirty() {

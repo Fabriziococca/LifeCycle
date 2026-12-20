@@ -8,6 +8,7 @@ async function runPrivacyLockSmoke(page, { width, theme }) {
     const lock = page.locator('#privacy-lock-btn');
     const confirmation = page.locator('#app-feedback-dialog');
     const requestLock = async () => {
+        await page.locator('#header-tools-btn').click();
         await lock.click();
         await confirmation.waitFor({ state: 'visible' });
         await page.locator('#app-feedback-dialog [data-feedback-confirm]').click();
@@ -18,6 +19,7 @@ async function runPrivacyLockSmoke(page, { width, theme }) {
         await page.locator('#privacy-unlock-submit').click();
         await gate.waitFor({ state: 'hidden' });
     };
+    await page.locator('#header-tools-btn').click();
     await lock.click();
     await settings.waitFor({ state: 'visible' });
     await page.locator('#privacy-lock-new').fill(phrase);
@@ -51,6 +53,7 @@ async function runPrivacyLockSmoke(page, { width, theme }) {
     await page.context().setOffline(false);
     // An accidental click, Cancel or Escape must leave the app usable and
     // preserve the configured verifier. Only the explicit second click locks.
+    await page.locator('#header-tools-btn').click();
     await lock.click();
     await confirmation.waitFor({ state: 'visible' });
     assert.match(await confirmation.innerText(), /¿Seguro que querés bloquear la aplicación\?/);
@@ -60,6 +63,7 @@ async function runPrivacyLockSmoke(page, { width, theme }) {
     await confirmation.waitFor({ state: 'hidden' });
     assert.equal(await page.locator('main.container').isVisible(), true);
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('lifecycle_privacy_lock:11111111-1111-4111-8111-111111111111')).locked), false);
+    await page.locator('#header-tools-btn').click();
     await lock.click();
     await confirmation.waitFor({ state: 'visible' });
     await page.keyboard.press('Escape');

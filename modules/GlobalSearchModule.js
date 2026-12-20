@@ -32,7 +32,7 @@ const GUIDE = [
     { title:'Agregar un servicio del cliente', path:'Trabajo → Clientes → Abrir ficha → Suscripciones → Nueva suscripción. El importe lo paga el cliente.', keywords:'servicio del cliente dominio hosting renovación suscripción', section:'work-clients-section', view:'subscriptions' },
     { title:'Crear un turno médico', path:'Personal → Salud → Turnos → Nuevo turno. Elegí la fecha, la hora y los avisos.', keywords:'crear turno cita consulta médico salud', section:'salud-section', view:'turnos' },
     { title:'Editar una comida', path:'Personal → Gimnasio → Nutrición. Elegí una comida fija y tocá Editar para cambiar sus cantidades o valores.', keywords:'nutrición comida alimentos calorías kcal modificar', section:'gym-section', view:'nutrition' },
-    { title:'Anotar una tarea', path:'Tocá Nueva tarea en la barra superior. Elegí la carpeta y guardá. Después la encontrás desde Buscar.', keywords:'crear nueva tarea rápida carpetas pendientes', command:'new-task' },
+    { title:'Anotar una tarea', path:'Acciones (···) → Nueva tarea. Elegí la carpeta y guardá. Después la encontrás en Acciones → Buscar.', keywords:'crear nueva tarea rápida carpetas pendientes', command:'new-task' },
     { title:'Ver mis dispositivos y avisos', path:'Cuenta y ajustes → Notificaciones. Ahí podés revisar los dispositivos registrados y el historial de avisos.', keywords:'dispositivos celular teléfono push notificaciones historial', command:'notification-settings' }
 ];
 
@@ -695,8 +695,7 @@ export class GlobalSearchModule {
         }
 
         if (target.sectionKey === 'hygiene' && this.app.hygiene) {
-            this.app.hygiene.currentCategory = target.subsection;
-            this.app.saveUiState?.({ hygieneCategory: target.subsection });
+            this.app.hygiene.activateCategory(target.subsection);
         }
         this.app.activateSection?.(target.sectionId, { render: true });
         this.deferHighlight('trackerId', target.trackerId);

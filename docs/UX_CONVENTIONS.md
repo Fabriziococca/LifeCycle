@@ -145,10 +145,18 @@ presentan cotizaciones ni datos externos como si fueran información local.
 - En móvil el texto puede reducirse a un icono únicamente si conserva
   `aria-label`, tooltip y tamaño táctil suficiente.
 
-## 7. Registro múltiple
+## 7. Tarjetas y registro múltiple
 
-- El registro múltiple debe comenzar desde un único botón visible y entrar en
-  un modo claramente diferenciado.
+- El acceso «Registrar varias» queda oculto en las secciones por decisión de
+  uso personal del 20/12/2026. Se conserva el modo y su historial. Si se
+  restituye, debe tener un solo botón de entrada y un modo diferenciado.
+- «Nueva tarjeta» abre el editor común con la sección y categoría actuales.
+  Vehículo usa su editor de Mantenimiento o Documentación. Cargas, Turnos y
+  Fallas mantienen los formularios propios.
+- La campana ofrece «Abrir» en cada pendiente y «Listo» sólo si admite
+  registro directo. Abrir debe ofrecer el contexto correcto sin registrar.
+- El encabezado agrupa Nueva tarea, Buscar y Bloquear en Acciones (···).
+  Se mantienen los atajos y el regreso del foco al control visible.
 - La selección no modifica datos; recién el botón final aplica una misma marca
   de tiempo a todas las tarjetas elegidas.
 - Solo se pueden seleccionar tarjetas activas y visibles en la sección o

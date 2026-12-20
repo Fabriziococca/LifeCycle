@@ -49745,3 +49745,63 @@ input::placeholder,textarea::placeholder { color: var(--placeholder-color); opac
     .routine-row { grid-template-columns: minmax(0, 1fr) 1.1rem; gap: .13rem .6rem; padding: .52rem .1rem; }
     .routine-row i { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* Acciones ocasionales y acceso directo a las tareas críticas. */
+.header-tools { position: relative; }
+#header-tools-btn {
+    font: inherit; font-weight: 600; font-size: .85rem;
+    background: transparent; color: var(--text-primary);
+    border-color: var(--divider-color); box-shadow: none;
+}
+#header-tools-btn i { font-size: 1.35rem; }
+#header-tools-btn:is(:hover,[aria-expanded=true]) { background: var(--surface-subtle); }
+#header-tools-panel {
+    position: absolute; top: calc(100% + 10px); right: 0;
+    width: min(204px, calc(100vw - 96px)); padding: 6px;
+    background: var(--surface-solid); border: 1px solid var(--divider-color);
+    border-radius: 16px; box-shadow: 0 14px 32px #0003;
+}
+#header-tools-panel button {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    margin: 0; padding: 10px 14px; min-height: 44px; border: 0;
+    border-radius: 10px; background: transparent; font: inherit;
+    font-size: .89rem; color: var(--text-primary); cursor: pointer;
+}
+#header-tools-panel button i { font-size: 1.15rem; color: var(--text-secondary); }
+#header-tools-panel button:is(:hover,:focus-visible) { background: var(--surface-hover); }
+.header-tools button:focus-visible, .notification-item button:focus-visible {
+    outline: 2px solid var(--primary-color); outline-offset: -2px;
+}
+.notifications-panel { width: min(380px, calc(100vw - 32px)); max-height: min(520px, 100dvh - 104px); }
+.notifications-list { max-height: none; min-height: 0; overscroll-behavior: contain; }
+.notification-item { flex-shrink: 0; padding: 6px 10px 6px 6px; gap: 10px; }
+.notification-item-info {
+    min-width: 0; min-height: 44px; justify-content: center; padding: 5px 6px;
+    background: transparent; text-align: left; border: 0; border-radius: 6px;
+    overflow-wrap: anywhere; font: inherit; line-height: 1.35; cursor: pointer;
+}
+.notification-item-title { font-size: .86rem; font-weight: 650; }
+.notification-item-desc { font-size: .78rem; }
+.notification-open-label {
+    display: inline-flex; gap: 5px; align-items: center; margin-top: 3px;
+    font-weight: 600; font-size: .78rem; color: var(--text-link);
+}
+.notification-item-info:is(:hover,:focus-visible) .notification-open-label { text-decoration: underline; }
+.notification-item-btn {
+    min-height: 36px; padding: 6px 10px; font-size: .81rem;
+    gap: 4px; border-radius: 10px; font-weight: 600;
+}
+.notification-item-btn:hover { color: var(--text-on-accent); box-shadow: none; }
+.vehicle-section-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem;
+}
+.vehicle-section-bar .tabs-container { margin: 0; max-width: 100%; flex-wrap: wrap; }
+.vehicle-section-bar .runtime-new-card { margin-left: auto; }
+.runtime-new-card.btn { margin-block: 0; min-height: 38px; width: auto; padding: .55rem .8rem; font-size: .78rem; }
+#vehicle-new-card[hidden], .custom-runtime-bulk-enter[hidden] { display: none; }
+@media (max-width: 767px), (pointer: coarse) {
+    .notification-item-btn, .runtime-new-card.btn, .custom-runtime-order-enter.btn { min-height: 44px; }
+    .custom-runtime-order-default .btn { padding-inline: .45rem; }
+    .notifications-panel { padding: 12px; right: 0; }
+}

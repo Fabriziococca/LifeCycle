@@ -83,6 +83,7 @@ class AppController {
         this.lastActiveSectionId = this.uiState.section;
         
         this.initNavigation();
+        this.initHeaderTools();
         this.initModalListeners();
         this.deferredPrompt = null;
         this.initPWAInstall();
@@ -343,6 +344,39 @@ class AppController {
     refreshFinancialViews() {
         if (this.finanzas) this.finanzas.render();
         if (this.projects) this.projects.render();
+    }
+
+    initHeaderTools() {
+        const trigger = document.getElementById('header-tools-btn');
+        const panel = document.getElementById('header-tools-panel');
+        const wrapper = trigger.closest('.header-tools');
+        const close = (restore = false) => {
+            if (panel.hidden) return;
+            panel.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            if (restore) trigger.focus({ preventScroll: true });
+        };
+        trigger.addEventListener('click', () => {
+            if (!panel.hidden) return close(true);
+            panel.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.querySelector('button').focus({ preventScroll: true });
+        });
+        // Let the original dialogs remember the visible trigger for focus restoration.
+        panel.addEventListener('click', event => {
+            if (event.target.closest('button')) close(true);
+        }, true);
+        document.addEventListener('keydown', event => {
+            if (panel.hidden) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                close(true);
+            } else if ((event.altKey && event.key.toLowerCase() === 'n')
+                || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) close(true);
+        }, true);
+        const dismiss = event => { if (!wrapper.contains(event.target)) close(); };
+        document.addEventListener('click', dismiss, true);
+        document.addEventListener('focusin', dismiss);
     }
 
     initNavigation() {

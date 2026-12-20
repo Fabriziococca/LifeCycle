@@ -22,7 +22,7 @@ export class WorkModule {
         this.workspacePicker=document.createElement('div');this.workspacePicker.className='workspace-picker';this.workspacePicker.setAttribute('role','group');this.workspacePicker.setAttribute('aria-label','Espacio de LifeCycle');
         this.workspacePicker.innerHTML='<button type="button" data-workspace-choice="personal" class="is-active" aria-pressed="true">Personal</button><button type="button" id="workspace-switch" data-workspace-choice="work" aria-pressed="false">Trabajo</button>';
         this.switchButton=this.workspacePicker.querySelector('#workspace-switch');
-        const header=document.getElementById('privacy-lock-btn')?.parentElement;
+        const header=document.querySelector('main.container > .header-actions');
         header?.prepend(this.workspacePicker);
         this.workspacePicker.addEventListener('click',event=>{const choice=event.target.closest('[data-workspace-choice]');if(choice&&choice.dataset.workspaceChoice!==this.area)this.switchWorkspace();});
         document.getElementById('projects-section')?.addEventListener('click',e=>{const b=e.target.closest('[data-work-action="retainer-open"]');if(b)void this.action('retainer-open',b.dataset.id).catch(err=>app.showToast?.(err.message,{tone:'warning'}));});

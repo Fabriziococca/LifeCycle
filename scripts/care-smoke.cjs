@@ -13,7 +13,10 @@ exports.runCareSmoke=async(page,{width,theme})=>{
  await page.locator('.reminder-advanced > summary').click();await page.locator('#reminder-repeat-until-done').check();await page.locator('#reminder-from-completion').check();
  await page.locator('#btn-add-reminder-time').click();await page.locator('.recurring-extra-time-input').fill('18:00');await saveReminder();
  let f=await page.evaluate(()=>window.lifecycle_controller.work.store.value.followups[0]);assert.equal(f.maintenance.times.length,2);
- await client.locator('[data-work-action=maintenance-done]').click();await field('note').fill('Revisión completada');await save();
+ await client.locator('.cycle-menu summary').click();
+ await client.locator('[data-work-action=maintenance-done-date]').click();
+ await dialog.locator('.schedule-optional summary').click();
+ await field('note').fill('Revisión completada');await save();
  f=await page.evaluate(()=>window.lifecycle_controller.work.store.value.followups[0]);assert.equal(f.maintenance.history.length,1);assert.equal(f.maintenance.history[0].note,'Revisión completada');
  await client.locator('.cycle-menu summary').click();await client.locator('[data-work-action=maintenance-edit]').click();await page.locator('#recurring-reminder-frequency').selectOption('weekly');
  for(const day of [0,2,3,4,6])await page.locator(`#recurring-reminder-days [data-day="${day}"]`).click();await saveReminder();
@@ -49,7 +52,10 @@ exports.runCareSmoke=async(page,{width,theme})=>{
  assert.equal(await locationLink.getAttribute('href'),locationUrl);assert.equal(await locationLink.getAttribute('target'),'_blank');assert.match(await locationLink.getAttribute('rel'),/noopener/);
  await page.context().route('https://www.google.com/maps/**',route=>route.fulfill({contentType:'text/html',body:'<h1>Ubicación QA</h1>'}));
  await locationLink.focus();const popupPromise=page.waitForEvent('popup');await page.keyboard.press('Enter');const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');assert.equal(popup.url(),locationUrl);await popup.close();
- await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+ // Keep the system clipboard intact during the local smoke.
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+    writeText:async value=>{window.qaCopiedLocation=value},readText:async()=>window.qaCopiedLocation
+ }}));
  await health.getByRole('button',{name:'Copiar enlace',exact:true}).click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),locationUrl);
  await page.evaluate(()=>{window.qaLocationClipboardWrite=navigator.clipboard.writeText;navigator.clipboard.writeText=async()=>{throw new Error('QA denied');};});
  await health.getByRole('button',{name:'Copiar enlace',exact:true}).click();

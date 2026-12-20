@@ -472,9 +472,16 @@ export class CustomTrackersModule {
                     </span>
                 </div>
                 <div class="custom-runtime-order-default">
+                    ${section.customModule ? '' : `
+                        <button type="button" class="btn btn-secondary runtime-new-card"
+                            data-custom-module-runtime-action="new-card" data-module-id="${sectionKey}">
+                            <i class="ph ph-plus" aria-hidden="true"></i> Nueva tarjeta
+                        </button>
+                    `}
+
                     <button
                         type="button"
-                        class="btn btn-secondary custom-runtime-bulk-enter"
+                        class="btn btn-secondary custom-runtime-bulk-enter hidden" hidden
                         data-custom-bulk-action="enter"
                         data-section="${sectionKey}"
                     >
@@ -2913,7 +2920,10 @@ export class CustomTrackersModule {
             : 'Nueva tarjeta';
         this.populateSectionOptions(selectedSectionKey);
         this.dialog.querySelector('#custom-tracker-section').value = selectedSectionKey;
-        this.populateSubsectionOptions(selectedSectionKey, tracker?.subsection);
+        const fromHygiene = trigger?.dataset?.customModuleRuntimeAction === 'new-card'
+            && selectedSectionKey === 'hygiene';
+        this.populateSubsectionOptions(selectedSectionKey, tracker?.subsection
+            ?? (fromHygiene ? this.app.hygiene.currentCategory : undefined));
         const templateSelect = this.dialog.querySelector('#custom-tracker-template');
         templateSelect.value = tracker?.template || section.defaultTemplate;
         templateSelect.disabled = this.isTrackerTemplateLocked(tracker);
@@ -3166,6 +3176,7 @@ export class CustomTrackersModule {
 
             this.mirrorLegacyTracker(candidate);
             this.syncAlertConfig(candidate, candidate.alert);
+            const fromSection = this.lastDialogTrigger?.dataset?.customModuleRuntimeAction === 'new-card';
             this.persistRegistry();
             this.closeEditor();
             const capacityNotice = creationCapacity
@@ -3175,11 +3186,13 @@ export class CustomTrackersModule {
                 )
                 : '';
             const successMessage = thresholdsReordered
-                ? `${existing ? 'Tarjeta actualizada' : 'Tarjeta creada y sincronizada'}. Ordené los avisos para que Próximo ocurra antes que Atención.`
-                : (existing ? 'Tarjeta actualizada.' : 'Tarjeta creada y sincronizada.');
-            this.showManagerFeedback(
-                `${successMessage}${capacityNotice ? ` ${capacityNotice}` : ''}`
-            );
+                ? `${existing ? 'Tarjeta actualizada' : 'Tarjeta creada'}. Ordené los avisos para que Próximo ocurra antes que Atención.`
+                : (existing ? 'Tarjeta actualizada.' : 'Tarjeta creada.');
+            const feedback = [successMessage, capacityNotice].filter(Boolean).join(' ');
+            if (fromSection) {
+                this.showRuntimeFeedback(feedback);
+                this.app.notificationsCenter?.openItem({ module: 'custom_tracker', id: candidate.id });
+            } else this.showManagerFeedback(feedback);
         } catch (error) {
             errorElement.textContent = error.message || 'No se pudo guardar la tarjeta.';
             errorElement.classList.remove('hidden');
