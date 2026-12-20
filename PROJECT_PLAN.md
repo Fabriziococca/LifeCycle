@@ -10,8 +10,8 @@ Actualizado el 20/12/2026. Ver PROJECT_STATE.md para la última publicación y s
 | Nutrición móvil y guía | Publicado y comprobado en QA | bc5109c. Edición con altura reducida, búsqueda de acciones y navegación desde Más. Recibo y alcance de pruebas en PROJECT_STATE.md. |
 | Caché de arranque y recuperación | Caché publicada, restauración local verificada | db7042a. Medidas de reapertura, actualización QA y ensayo reproducible en docs/CACHE_Y_RECUPERACION_2026-11-19.md. |
 | Acciones rápidas de Hoy | Publicadas y comprobadas en QA | Destinos de revisión y cobro desde Historial, pendiente puntual por cliente y Nutrición opcionales. Pruebas y limpieza en PROJECT_STATE.md. |
-| Tarjetas y tareas críticas | Publicado el 20/12 | f18f91e. Creación en contexto, apertura sin registro y acciones agrupadas. Ver docs/UX_CONVENTIONS.md. |
-| Diagnóstico de uso personal | Primer corte entregado, ventana de 90 días activa | Consultar a pedido. Comparar por períodos según docs/PROPUESTA_DIAGNOSTICO_DE_USO.md. Cada cambio de visibilidad se decide con Fabrizio. |
+| Tarjetas y tareas críticas | Publicado el 20/12 | f18f91e y 3a766c7. Creación en contexto con fecha opcional, apertura sin registro y acciones agrupadas. Ver docs/UX_CONVENTIONS.md. |
+| Diagnóstico de uso personal | Primer corte entregado, ventana de 90 días activa | Revisión prevista al día 30. Comparar períodos según docs/PROPUESTA_DIAGNOSTICO_DE_USO.md. Cada cambio de visibilidad se decide con Fabrizio. |
 | Cardio en cinta | Implementado en Gimnasio | Etapas manuales, reloj por fases e historial común. Ver PROJECT_STATE.md para la publicación y docs/CARDIO_EN_CINTA.md para las pruebas en el teléfono. |
 | Personal/Trabajo y recordatorios comunes | Implementado/publicado | docs/ORGANIZACION_Y_DISENO_2026-10-21.md; una sola cuenta, una sola vez |
 | Diseño y arranque | Implementado/publicado | docs/REDISENO_VISUAL_2026-10-25.md y docs/ARRANQUE_HTTP2_2026-10-25.md |
