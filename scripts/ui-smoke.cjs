@@ -156,6 +156,13 @@ const { runRecoverySmoke } = require('./recovery-legacy-smoke.cjs');
                 await runPrivacyLockSmoke(page, { width, theme }); assert.deepEqual(errors, []);
                 console.log(JSON.stringify({width,theme,privacyLock:true})); await context.close(); continue;
             }
+            if (process.env.LIFECYCLE_UI_SMOKE_ONLY === 'initial-date') {
+                await require('./initial-date-smoke.cjs').runInitialDateSmoke(page, {width, theme});
+                assert.deepEqual(errors, []);
+                console.log(JSON.stringify({width, theme, initialDate:true}));
+                await context.close();
+                continue;
+            }
             if (process.env.LIFECYCLE_UI_SMOKE_ONLY === 'shortcuts') {
                 await require('./shortcuts-smoke.cjs').runShortcutsSmoke(page, {width, theme});
                 assert.deepEqual(errors, []);

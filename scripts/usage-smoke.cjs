@@ -26,12 +26,33 @@ const path=require('node:path');
                 return r.fulfill({json:r.request().url().endsWith('/config')?{supabaseUrl:'https://qa.invalid',supabaseAnonKey:'qa'}:{devices:[],events:[],deliveries:[],entries:[]}});
             });
             const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+            page.setDefaultTimeout(10000);
             await page.goto('http://127.0.0.1:'+server.address().port);
             await page.waitForFunction(()=>window.lifecycle_controller?.usage?.session);
             const moreKey='more:gym-section';
             await page.waitForFunction(()=>window.lifecycle_controller.usage.chunk?.rows.size>0);
             if(mobile) assert.equal(await page.evaluate(k=>Array.from(window.lifecycle_controller.usage.chunk.rows.values()).some(r=>r[0]===k),moreKey),false);
+            const profile=page.locator(mobile?'#header-profile-btn':'#profile-btn');
+            await profile.click();
+            for (const tab of ['notificaciones','instalacion','backup','seguimientos']) {
+                await page.locator('.profile-menu-item[data-tab='+tab+']').click();
+                await page.locator('#tab-'+tab).waitFor();
+            }
+            await page.locator('#btn-new-custom-tracker').click();
+            await page.locator('#custom-tracker-name').fill('privado-qa');
+            await page.locator('#custom-tracker-form .initial-card-date summary').click();
+            await page.locator('#custom-tracker-initial-date').fill('2020-03-06');
+            await page.keyboard.press('Escape');
+            await page.locator('#custom-tracker-form').waitFor({state:'hidden'});
+            await page.locator('[data-tracker-category-filter=hygiene]').click();
+            await page.locator('.profile-menu-item[data-tab=alertas]').click();
+            await page.locator('[data-hub-action=new]').click();
+            await page.locator('#recurring-reminder-name').fill('privado-qa');
+            await page.locator('[data-recurring-reminder-close]').first().click();
+            await page.evaluate(()=>window.lifecycle_controller.activateSection('faculty-section'));
+            for(const key of ['subjects','agenda','tasks','overview']) await page.locator('[data-faculty-action=view-'+key+']').click();
             await page.evaluate(()=>window.lifecycle_controller.activateSection('higiene-section'));
+            await page.locator('#tabs-container [data-category=dormitorio_bano]').click();
             await page.waitForFunction(()=>[...window.lifecycle_controller.usage.chunk.rows.values()]
                 .some(r=>r[0]==='custom-module-runtime-action:new-card' && r[3]===1));
             await page.locator('#higiene-section .runtime-new-card').click();
@@ -50,6 +71,17 @@ const path=require('node:path');
             await page.evaluate(()=>window.lifecycle_controller.usage.flush());
             await page.waitForFunction(()=>!window.lifecycle_controller.usage.flushing);
             const counters=[...samples.values()].flatMap(s=>s.counters);
+            assert.ok(!JSON.stringify(counters).includes('2020-03-06'));
+            const uses=key=>counters.filter(r=>r[0]===key).reduce((n,r)=>n+r[2],0);
+            for (const key of [
+                mobile?'id:header-profile-btn':'id:profile-btn','visit:profile',
+                ...['notificaciones','instalacion','backup','seguimientos'].flatMap(t=>['tab:'+t,'visit:tab:'+t]),
+                'tab:alertas','visit:personal-reminders-section','hub-action:new',
+                'id:btn-new-custom-tracker','card-filter:hygiene','visit:hygiene:dormitorio_bano',
+                ...['subjects','agenda','tasks','overview'].map(t=>'faculty-action:view-'+t)
+            ]) assert.equal(uses(key),1,key);
+            assert.equal(uses('visit:tab:alertas'),0);
+            assert.ok(!counters.some(r=>r[0]==='ui:unmapped'), 'Unidentified control in the tested flow');
             assert.equal(counters.filter(r=>r[0]==='visit:gym-tab:nutrition'&&r[1]==='search').reduce((n,r)=>n+r[2],0),1);
             assert.equal(counters.filter(r=>r[0]==='gym-tab:nutrition').reduce((n,r)=>n+r[2],0),0);
             assert.equal(counters.filter(r=>r[0]==='custom-module-runtime-action:new-card'&&r[1]==='higiene-section').reduce((n,r)=>n+r[2],0),1);

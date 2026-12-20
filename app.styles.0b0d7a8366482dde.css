@@ -49805,3 +49805,18 @@ input::placeholder,textarea::placeholder { color: var(--placeholder-color); opac
     .custom-runtime-order-default .btn { padding-inline: .45rem; }
     .notifications-panel { padding: 12px; right: 0; }
 }
+
+/* Last known date is optional when a new card starts mid-cycle. */
+.initial-card-date { border: 1px solid var(--surface-border); border-radius: 12px; min-width: 0; }
+.initial-card-date summary {
+    display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer;
+    padding: .65rem .85rem; font-weight: 600; font-size: .86rem; list-style: none;
+}
+.initial-card-date summary::-webkit-details-marker { display: none; }
+.initial-card-date summary small { margin-left: auto; font-weight: 500; }
+.initial-card-date summary i:first-child { color: var(--text-link); font-size: 1.1rem; }
+.initial-card-date[open] .ph-caret-down { transform: rotate(180deg); }
+.initial-date-fields { display: flex; flex-wrap: wrap; gap: .75rem; padding: .35rem .85rem 0; }
+.initial-date-fields .input-group { min-width: 0; margin: 0; flex: 1 1 12rem; }
+.initial-date-fields input { min-width: 0; width: 100%; }
+.initial-date-help { display: block; padding: .45rem .85rem .85rem; }

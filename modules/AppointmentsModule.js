@@ -19,7 +19,7 @@ export class AppointmentsModule {
         this.root.addEventListener('change',e=>{if(e.target.name==='appointment-filter'){this.filter=e.target.value;this.render();}});
         this.render();
     }
-    activate(view='turnos'){this.view=view;this.render();}
+    activate(view='turnos'){this.view=view;this.render();this.app.usage?.visit('appointment-action:'+view);}
     render() {
         document.getElementById('salud-section').dataset.healthView=this.view;
         this.controls.hidden=this.view!=='controls';this.heading.hidden=this.view!=='controls';this.root.hidden=this.view!=='turnos';

@@ -420,6 +420,7 @@ export class SubscriptionsModule {
                 remove.type = 'button';
                 remove.className = 'icon-btn';
                 remove.dataset.removeSubscriptionAlertTime = '';
+                remove.dataset.usageControl = 'subscription-time-remove';
                 remove.setAttribute('aria-label', 'Eliminar horario adicional');
                 remove.innerHTML = '<i class="ph ph-trash"></i>';
                 row.append(input, remove);

@@ -915,6 +915,7 @@ export class TareasModule {
                 const btn = document.createElement('button');
                 btn.className = `tab-btn ${this.currentCategory === cat ? 'active' : ''}`;
                 btn.innerText = cat;
+                btn.dataset.usageControl = 'task-folder';
                 btn.onclick = () => {
                     this.currentCategory = cat;
                     this.rememberNavigationContext();
@@ -1002,6 +1003,7 @@ export class TareasModule {
                     const nameStr = proj.client ? `${proj.client} - ${proj.project}` : proj.project;
                     const fullName = isPinned ? `📌 ${nameStr}` : nameStr;
                     btn.innerText = fullName;
+                    btn.dataset.usageControl = 'task-project';
                     btn.title = nameStr + (isPinned ? ' (Fijado)' : '');
                     btn.style.maxWidth = '250px';
                     btn.style.overflow = 'hidden';
@@ -1099,7 +1101,7 @@ export class TareasModule {
                                     <input type="checkbox" class="task-check" aria-label="Marcar tarea como completada">
                                     <span class="custom-checkbox"></span>
                                 </label>
-                                <span class="task-text-span" style="color:var(--text-primary); font-size:0.95rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText} ${badge}</span>
+                                <span data-usage-control="task-detail" class="task-text-span" style="color:var(--text-primary); font-size:0.95rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText} ${badge}</span>
                             </div>
                             <div style="display:flex; gap:6px; align-items:center; flex-shrink:0; margin-left:10px;">
                                 <button type="button" class="btn-view-task icon-btn icon-btn-sm is-primary" data-tooltip="Ver tarea completa" aria-label="Ver tarea completa"><i class="ph ph-eye" aria-hidden="true"></i></button>
@@ -1148,7 +1150,7 @@ export class TareasModule {
                                 <input type="checkbox" checked class="task-check" aria-label="Marcar tarea como pendiente">
                                 <span class="custom-checkbox"></span>
                             </label>
-                            <span class="task-text-span" style="color:var(--text-secondary); font-size:0.95rem; text-decoration:line-through; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText}</span>
+                            <span data-usage-control="task-detail" class="task-text-span" style="color:var(--text-secondary); font-size:0.95rem; text-decoration:line-through; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText}</span>
                         </div>
                         <div style="display:flex; gap:6px; align-items:center; flex-shrink:0; margin-left:10px;">
                             <button type="button" class="btn-view-task icon-btn icon-btn-sm is-primary" data-tooltip="Ver tarea completa" aria-label="Ver tarea completa"><i class="ph ph-eye" aria-hidden="true"></i></button>
@@ -1257,7 +1259,7 @@ export class TareasModule {
                                     <input type="checkbox" class="task-check" aria-label="Marcar tarea como completada">
                                     <span class="custom-checkbox"></span>
                                 </label>
-                                <span class="task-text-span" style="color:var(--text-primary); font-size:0.95rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText} ${badge}</span>
+                                <span data-usage-control="task-detail" class="task-text-span" style="color:var(--text-primary); font-size:0.95rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText} ${badge}</span>
                             </div>
                             <div style="display:flex; gap:6px; align-items:center; flex-shrink:0; margin-left:10px;">
                                 <button type="button" class="btn-view-task icon-btn icon-btn-sm is-primary" data-tooltip="Ver tarea completa" aria-label="Ver tarea completa"><i class="ph ph-eye" aria-hidden="true"></i></button>
@@ -1302,7 +1304,7 @@ export class TareasModule {
                                 <input type="checkbox" checked class="task-check" aria-label="Marcar tarea como pendiente">
                                 <span class="custom-checkbox"></span>
                             </label>
-                            <span class="task-text-span" style="color:var(--text-secondary); font-size:0.95rem; text-decoration:line-through; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText}</span>
+                            <span data-usage-control="task-detail" class="task-text-span" style="color:var(--text-secondary); font-size:0.95rem; text-decoration:line-through; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; flex:1; cursor:pointer;" title="Haz clic para ver la tarea completa">${safeTaskText}</span>
                         </div>
                         <div style="display:flex; gap:6px; align-items:center; flex-shrink:0; margin-left:10px;">
                             <button type="button" class="btn-view-task icon-btn icon-btn-sm is-primary" data-tooltip="Ver tarea completa" aria-label="Ver tarea completa"><i class="ph ph-eye" aria-hidden="true"></i></button>

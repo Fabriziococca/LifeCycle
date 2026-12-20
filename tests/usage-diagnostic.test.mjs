@@ -22,3 +22,14 @@ test('An unused lock is preserved and a hidden control remains inconclusive',()=
     assert.equal(find('quick:open_nutrition').usos,2);
     assert.equal(find('ui:collapse').lectura,'Sin oportunidad registrada');
 });
+
+test('Shared dialogs identify a section without accepting arbitrary names',()=>{
+    const make=source=>({...sample,counters:[['ui:icon-picker',source,1,1]]});
+    assert.ok(validSample(make('dialog:profile')));
+    assert.ok(validSample(make('dialog:higiene-section')));
+    assert.ok(validSample(make('dialog')));
+    assert.equal(validSample(make('dialog:private-record-id')),false);
+    const rows=buildUsageReport([make('dialog:profile'),make('dialog:higiene-section')]);
+    assert.equal(rows.find(r=>r.control==='ui:icon-picker'&&r.origen==='todos').usos,2);
+    assert.equal(rows.find(r=>r.control==='ui:icon-picker'&&r.origen==='dialog:profile').usos,1);
+});

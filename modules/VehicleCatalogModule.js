@@ -1,4 +1,5 @@
 import { setEntityPaused } from '../pause-utils.mjs';
+import { bindInitialCardDate, initialCardDateField } from './InitialCardDate.js';
 import {
     appendVehicleCardRecord,
     buildVehicleAlertDefinitions,
@@ -53,6 +54,15 @@ function parseOptionalInteger(value) {
     if (value === null || value === undefined || value === '') return null;
     const parsed = Number.parseInt(value, 10);
     return Number.isInteger(parsed) && parsed >= 0 ? parsed : null;
+}
+
+function vehicleRecord(date, km, details = {}) {
+    return {
+        id: `vcr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+        date,
+        ...(km !== null ? { km } : {}),
+        details
+    };
 }
 
 function formatNumber(value) {
@@ -287,12 +297,7 @@ export class VehicleCatalogModule {
     } = {}) {
         const card = this.getCard(cardId);
         if (!card || card.archived || card.deleted || card.paused) return false;
-        const record = {
-            id: `vcr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-            date,
-            ...(km !== null ? { km } : {}),
-            details
-        };
+        const record = vehicleRecord(date, km, details);
         this.catalog = appendVehicleCardRecord(this.catalog, cardId, record);
 
         if (card.source?.kind === 'maintenance') {
@@ -835,6 +840,11 @@ export class VehicleCatalogModule {
                             <label for="vehicle-card-warning-days">Avisar con anticipación</label>
                             <div class="custom-number-with-unit"><input id="vehicle-card-warning-days" type="number" class="number-input" min="1" max="3650"><span>días</span></div>
                         </div>
+                        ${initialCardDateField('vehicle-card', `
+                            <div class="input-group hidden">
+                                <label for="vehicle-card-initial-km">Kilometraje de ese día</label>
+                                <input id="vehicle-card-initial-km" type="number" min="0" max="10000000" class="number-input" inputmode="numeric" autocomplete="off" disabled>
+                            </div>`)}
                     </div>
                     <div class="custom-tracker-alert-block">
                         <label class="custom-tracker-alert-toggle">
@@ -863,6 +873,8 @@ export class VehicleCatalogModule {
         document.body.appendChild(dialog);
         this.editorDialog = dialog;
         this.editorForm = dialog.querySelector('#vehicle-card-form');
+        this.initialDate = bindInitialCardDate(dialog);
+        dialog.querySelector('#vehicle-card-interval-km').addEventListener('input', () => this.updateInitialKm());
         this.iconPicker = createIconPicker(
             dialog.querySelector('#vehicle-card-icon'),
             {
@@ -969,6 +981,9 @@ export class VehicleCatalogModule {
 
     updateEditorFields() {
         const type = this.editorDialog.querySelector('#vehicle-card-type').value;
+        this.initialDate.reset({ hidden: Boolean(this.editingId), expiration: type === 'document' });
+        this.editorDialog.querySelector('#vehicle-card-initial-km').value = '';
+        this.updateInitialKm();
         const section = this.editorDialog.querySelector('#vehicle-card-section');
         if (type !== 'document') {
             section.value = 'maintenance';
@@ -980,6 +995,15 @@ export class VehicleCatalogModule {
         this.editorDialog.querySelector('[data-vehicle-field="warning-km"]').classList.toggle('hidden', type !== 'maintenance');
         this.editorDialog.querySelector('[data-vehicle-field="interval-days"]').classList.toggle('hidden', type === 'document');
         this.editorDialog.querySelector('[data-vehicle-field="warning-days"]').classList.toggle('hidden', false);
+    }
+
+    updateInitialKm() {
+        const km = this.editorDialog.querySelector('#vehicle-card-initial-km');
+        km.disabled = Boolean(this.editingId)
+            || this.editorDialog.querySelector('#vehicle-card-type').value !== 'maintenance'
+            || !this.editorDialog.querySelector('#vehicle-card-interval-km').value;
+        km.closest('.input-group').classList.toggle('hidden', km.disabled);
+        if (km.disabled) km.value = '';
     }
 
     saveEditor() {
@@ -1017,8 +1041,16 @@ export class VehicleCatalogModule {
             } else {
                 const order = this.getCards().filter(card => card.section === section).length;
                 const card = createVehicleCard(input, { order });
+                const date = this.initialDate.read();
+                const kmInput = this.editorDialog.querySelector('#vehicle-card-initial-km');
+                const km = card.intervalKm ? parseOptionalInteger(kmInput.value) : null;
+                if (card.intervalKm && Boolean(date) !== (km !== null)) {
+                    kmInput.closest('details').open = true;
+                    (date ? kmInput : this.editorDialog.querySelector('#vehicle-card-initial-date')).focus();
+                    throw new Error('Para registrar el mantenimiento, completá la fecha y el kilometraje de ese día.');
+                }
                 this.catalog.cards.push(card);
-                this.catalog.records[card.id] = [];
+                this.catalog.records[card.id] = date ? [vehicleRecord(date, km)] : [];
             }
             const savedCard = this.editingId
                 ? this.getCard(this.editingId)

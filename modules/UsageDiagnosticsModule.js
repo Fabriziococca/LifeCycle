@@ -1,15 +1,18 @@
 import { known, localDay } from '../usage-diagnostic.mjs';
 
-const controls='button,select,summary,a[href],input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=button],[type=submit]),[role=button],[role=option],[role=tab],[role=menuitem],[role=switch],[onclick]';
+const controls='button,select,summary,a[href],input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=button],[type=submit]),[role=button],[role=option],[role=tab],[role=menuitem],[role=switch],[onclick],[data-usage-control]';
 const field='select,input:is([type=checkbox],[type=radio],[type=file],[type=range])';
 const queuePrefix='lc-usage-v1/';
 function controlKey(el) {
     const d=el.dataset;
     const special=[
+        d.usageControl && 'ui:'+d.usageControl,
+        d.trackerCategoryFilter && (known('card-filter:'+d.trackerCategoryFilter)?'card-filter:'+d.trackerCategoryFilter:'card-filter:custom'),
+        d.category && el.classList.contains('alerts-tab-btn') && 'alert-category:'+d.category,
         d.quickActionId && 'quick:'+d.quickActionId,
         d.workAction==='client-tab' && 'client-tab:'+d.id,
         d.adaptiveNavModule && (known('more:'+d.adaptiveNavModule)?'more:'+d.adaptiveNavModule:'more:custom'),
-        el.classList.contains('nav-btn') && d.section && (known('section:'+d.section)?'section:'+d.section:'visit:custom'),
+        el.classList.contains('nav-btn') && d.section && (known('section:'+d.section)?'section:'+d.section:'ui:custom-module'),
         el.hasAttribute('data-search-result-index') && 'ui:search-result',
         el.hasAttribute('data-open-guide') && 'ui:guide',
         el.classList.contains('adaptive-nav-more') && 'ui:more',
@@ -27,8 +30,13 @@ function contextOf(el) {
     if(el.closest('#adaptive-navigation-more')) return 'more';
     if(el.closest('#global-search-modal,[data-search-result-index]')) return 'search';
     if(el.closest('#main-nav')) return 'nav';
-    if(el.closest('.modal,[role=dialog],dialog')) return 'dialog';
-    if(el.closest('.profile-sidebar,.profile-main-content')) return 'profile';
+    if(el.closest('.modal,[role=dialog],dialog')) {
+        // Shared editors (e.g. Guardar in planningDialog) can serve several modules.
+        const owner=document.querySelector('.main-section:not(.hidden)')?.id;
+        if(owner==='perfil-section') return 'dialog:profile';
+        return known('section:'+owner)?'dialog:'+owner:'dialog';
+    }
+    if(el.closest('#perfil-section')) return 'profile';
     const section=el.closest('.main-section');
     return section ? (known('section:'+section.id)?section.id:'custom'):'global';
 }
@@ -44,6 +52,8 @@ function exposed(el) {
     if(right<=left || bottom<=top) return false;
     return el.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2));
 }
+export { controls, available, controlKey };
+
 export class UsageDiagnosticsModule {
     constructor(app) {
         this.app=app;
@@ -104,7 +114,7 @@ export class UsageDiagnosticsModule {
             const key=controlKey(el), source=contextOf(el);
             this.begin(source);
             this.record(key,source,true,true);
-            if(/^(?:fw-tab|trading-tab|client-tab):/.test(key)) this.visit(key);
+            if(/^(?:fw-tab:|trading-tab:|client-tab:|faculty-action:view-|alert-category:)/.test(key)) this.visit(key);
         };
         for(const type of ['click','change','submit']) document.addEventListener(type,interact,options);
         this.intersections=new IntersectionObserver(entries=>{
@@ -160,12 +170,13 @@ export class UsageDiagnosticsModule {
             if(!this.active()) return;
             const section=document.querySelector('.main-section:not(.hidden)');
             if(section && exposed(section)) {
-                const dest=known('section:'+section.id)?section.id:'custom';
-                this.record('visit:'+dest,dest,false);
-                const selected=section.querySelectorAll('[aria-pressed=true],[aria-selected=true],.tab-btn.active');
+                const source=section.id==='perfil-section'?'profile':known('section:'+section.id)?section.id:'custom';
+                this.record('visit:'+source,source,false);
+                const selected=section.querySelectorAll('[aria-pressed=true],[aria-selected=true],.tab-btn.active,.profile-menu-item.active');
                 for(const el of selected) {
-                    const key='visit:'+controlKey(el);
-                    if(known(key)) this.record(key,dest,false);
+                    if(el.closest('[hidden],.hidden,details:not([open])')) continue;
+                    const key=el.matches('#tabs-container [data-category]')?'visit:hygiene:'+el.dataset.category:'visit:'+controlKey(el);
+                    if(known(key)) this.record(key,source,false);
                 }
             }
             for(const el of this.visible) {

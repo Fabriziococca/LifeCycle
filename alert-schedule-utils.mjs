@@ -165,6 +165,7 @@ export function renderAlertTimesEditor(container, {
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
                 removeBtn.className = 'icon-btn is-danger btn-remove-time';
+                removeBtn.dataset.usageControl = 'time-remove';
                 removeBtn.setAttribute('aria-label', 'Eliminar este horario');
                 removeBtn.setAttribute('title', 'Eliminar horario');
                 removeBtn.innerHTML = '<i class="ph ph-trash"></i>';
@@ -186,6 +187,7 @@ export function renderAlertTimesEditor(container, {
             const addBtn = document.createElement('button');
             addBtn.type = 'button';
             addBtn.className = 'btn btn-secondary btn-add-time';
+            addBtn.dataset.usageControl = 'time-add';
             addBtn.innerHTML = '<i class="ph ph-plus"></i> Agregar horario';
             addBtn.style.marginTop = '6px';
             addBtn.style.fontSize = '0.8rem';

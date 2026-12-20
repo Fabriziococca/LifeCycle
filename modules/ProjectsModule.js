@@ -1619,7 +1619,7 @@ export class ProjectsModule {
                 </div>
 
                 <div style="margin-bottom: 0.6rem;">
-                    <span class="project-status-pill ${!p.statusNote ? 'empty-status' : ''}" title="Haz clic para cambiar el estado de seguimiento" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; box-sizing: border-box;">
+                    <span data-usage-control="project-status" class="project-status-pill ${!p.statusNote ? 'empty-status' : ''}" title="Haz clic para cambiar el estado de seguimiento" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer; width: 100%; box-sizing: border-box;">
                         <i class="ph ph-push-pin"></i> 
                         <span class="status-note-text" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeStatusNote}</span>
                     </span>

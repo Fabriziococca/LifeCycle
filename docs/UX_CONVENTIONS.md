@@ -153,6 +153,12 @@ presentan cotizaciones ni datos externos como si fueran información local.
 - «Nueva tarjeta» abre el editor común con la sección y categoría actuales.
   Vehículo usa su editor de Mantenimiento o Documentación. Cargas, Turnos y
   Fallas mantienen los formularios propios.
+- En el alta, «Última vez» es opcional y se muestra plegado. Una fecha local
+  hasta hoy inicia el ciclo con un solo registro. En blanco, el historial
+  empieza vacío. Editar la configuración conserva el historial. Los avisos
+  hasta resolver usan su propio estado. En estudios se crea la entrada sin
+  archivo. Si el mantenimiento depende de kilómetros, completar también el
+  kilometraje de ese día. Los documentos admiten vencimientos futuros.
 - La campana ofrece «Abrir» en cada pendiente y «Listo» sólo si admite
   registro directo. Abrir debe ofrecer el contexto correcto sin registrar.
 - El encabezado agrupa Nueva tarea, Buscar y Bloquear en Acciones (···).

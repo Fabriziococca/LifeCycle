@@ -35,9 +35,15 @@ async function runFullAuditSmoke(page, { width, theme }) {
     await seedLegacyAudit(page);
     const inspect = async (label) => {
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-        const issues = await page.evaluate(() => {
+        const issues = await page.evaluate(async () => {
             const visible = e => e.checkVisibility() && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0;
             const issues = [];
+            const { controls, available, controlKey } = await import('/modules/UsageDiagnosticsModule.js');
+            for (const el of document.querySelectorAll(controls)) {
+                if (available(el) && controlKey(el) === 'ui:unmapped') {
+                    issues.push({type:'missing-usage-control', tag:el.tagName, classes:el.className});
+                }
+            }
             const headerItems = [...document.querySelectorAll('.header-actions button, .app-header .header-title, #header-profile-btn')].filter(visible);
             for (let i = 0; i < headerItems.length; i++) for (let j = i + 1; j < headerItems.length; j++) {
                 const a = headerItems[i].getBoundingClientRect(), b = headerItems[j].getBoundingClientRect();
@@ -66,15 +72,20 @@ async function runFullAuditSmoke(page, { width, theme }) {
         results.push({ label, issues });
         if (issues.length || (width === 1440 && theme === 'dark' && ['vehicle','faculty-empty'].includes(label))) await page.screenshot({ path: `.tmp-sb/audit-ui/${width}-${theme}-${label}.png`, fullPage: true, animations: 'disabled' });
     };
-    for (const section of ['hoy','higiene','cuidado','lentes','salud','vehiculo','gym','projects','finanzas','suscripciones','trading','faculty','tareas']) {
+    for (const section of ['hoy','personal-reminders','higiene','cuidado','lentes','salud','vehiculo','gym','work-summary','work-clients','work-followups','work-reminders','projects','finanzas','suscripciones','trading','faculty','tareas']) {
         await page.evaluate(id => window.lifecycle_controller.activateSection(id + '-section'), section);
-        if (section === 'vehiculo') {
+        if (section === 'higiene') {
+            for (const id of ['tecnologia','dormitorio_bano','cuidado_personal','cargas']) {
+                await page.locator('#tabs-container [data-category='+id+']').click();
+                await inspect('higiene-'+id);
+            }
+        } else if (section === 'vehiculo') {
             for (const tab of ['maint','docs','issues']) {
                 await page.evaluate(tab => window.lifecycle_controller.vehicle.activateVehicleTab(tab),tab);
                 await inspect(tab === 'maint' ? 'vehicle' : `vehicle-${tab}`);
             }
         } else if (section === 'gym') {
-            for (const tab of ['records','routine','sessions','nutrition','general-meals']) {
+            for (const tab of ['records','routine','sessions','nutrition','general-meals','cardio']) {
                 await page.evaluate(tab => window.lifecycle_controller.gym.activateGymTab(tab),tab); await inspect(`gym-${tab}`);
             }
         } else if (section === 'trading') {

@@ -2,11 +2,11 @@
 
 Fabrizio aprobó la medición el 29/11/2026. La decisión de conservar, mover u ocultar cada control queda en sus manos.
 
-## Qué se puede saber hoy
+## Qué se podía saber antes del estudio
 
 LifeCycle recuerda la última sección y varias pestañas para poder retomarlas. Hay historiales de tareas, cobros y realizaciones, además de constancias técnicas de Push. Ninguno permite contar cuántas veces se abrió cada pestaña o estuvo disponible un botón. Los clics de meses anteriores no se pueden reconstruir con fiabilidad.
 
-## Qué mediría durante 90 días
+## Qué se mide durante 90 días
 
 | Pregunta | Dato mínimo | Ejemplo |
 | --- | --- | --- |
@@ -52,6 +52,37 @@ Desde la actualización, la campana distingue `critical-action:open` y
 de navegación. Se conserva el catálogo anterior para clientes pendientes.
 Al comparar períodos, considerar que las acciones de cabecera ahora sólo
 acumulan exposición al desplegar Acciones y el ingreso múltiple está oculto.
+
+### Ampliación de cobertura y revisión del día 30
+
+La segunda actualización del 20/12 separa la apertura de Perfil de las
+secciones propias. Para el período anterior, contar los accesos directos
+`id:profile-btn` e `id:header-profile-btn` separados de las visitas.
+Los clics en las pestañas de Perfil usan `tab:*`. Recordatorios redirige
+al espacio activo, por lo que su llegada se cuenta en Personal o Trabajo.
+`hub-action:new` identifica Nuevo recordatorio y `id:btn-new-custom-tracker`
+identifica Nueva tarjeta desde Perfil. Un clic no acredita guardado.
+
+Se distinguen categorías de Higiene y avisos, filtros de tarjetas, vistas de
+Facultad y Salud, acciones de Finanzas y mantenimiento, tareas, proyectos,
+iconos, cargas, horarios y acciones de estudio. En formularios compartidos
+se indica la sección de origen cuando puede identificarse. Las instancias
+de la misma acción se agrupan por función. No enviar valores, textos,
+archivos ni identificadores de personas, tarjetas, carpetas o proyectos.
+El catálogo conserva códigos históricos para admitir lotes pendientes.
+
+Verificar los recorridos con `node scripts/usage-smoke.cjs` y la opción
+`audit` de `scripts/ui-smoke.cjs`. El segundo comprueba que los controles
+reconocibles en el DOM de prueba estén identificados. Para acciones que
+no sean controles nativos, declarar `data-usage-control` y su código fijo
+en `scripts/usage-inventory.mjs`. Una prueba sin controles desconocidos no
+cubre automáticamente estados no renderizados, gestos o acciones externas.
+
+En el corte solicitado al cumplirse 30 días, consultar también el día
+parcial adicional (`--sql 31 owner`), distinguiéndolo de los primeros 30
+días de calendario. Separar datos previos y posteriores por día completo
+y marcar el 20/12 como mixto. No suspender el estudio ni modificar la
+visibilidad por el resultado del informe.
 
 ### Referencias
 

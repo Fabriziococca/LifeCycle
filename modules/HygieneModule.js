@@ -492,6 +492,7 @@ export class HygieneModule {
     }
 
     activateCategory(category) {
+        this.app.usage?.visit('hygiene:'+category);
         if (category === this.currentCategory) return;
         const trackers = this.app.customTrackers;
         if (trackers?.reorderContext?.scope === 'runtime' && trackers.reorderContext.sectionKey === 'hygiene') {

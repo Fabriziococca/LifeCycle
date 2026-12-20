@@ -1,4 +1,5 @@
 import { setEntityPaused } from '../pause-utils.mjs';
+import { bindInitialCardDate, initialCardDateField } from './InitialCardDate.js';
 import { cycleMetrics } from '../cycle-card-view.mjs';
 import {
     APP_MODULES,
@@ -2554,6 +2555,7 @@ export class CustomTrackersModule {
                             <label for="custom-tracker-icon">Icono</label>
                             <select id="custom-tracker-icon" class="text-input"></select>
                         </div>
+                        ${initialCardDateField('custom-tracker')}
                         <div class="input-group custom-day-thresholds custom-form-wide">
                             <label for="custom-tracker-threshold-mode">Avisos previos al vencimiento</label>
                             <select id="custom-tracker-threshold-mode" class="text-input">
@@ -2650,6 +2652,7 @@ export class CustomTrackersModule {
         `;
         document.body.appendChild(dialog);
         this.dialog = dialog;
+        this.initialDate = bindInitialCardDate(dialog);
 
         const sectionSelect = dialog.querySelector('#custom-tracker-section');
         this.populateSectionOptions();
@@ -2710,6 +2713,7 @@ export class CustomTrackersModule {
         });
         templateSelect.addEventListener('change', () => {
             if (!this.editingId) {
+                this.initialDate.reset({ hidden: templateSelect.value === 'state-reminder' });
                 const isMedical = templateSelect.value === 'medical';
                 const isStudy = templateSelect.value === 'medical-study';
                 const isStateReminder = templateSelect.value === 'state-reminder';
@@ -2810,6 +2814,7 @@ export class CustomTrackersModule {
         if (!section) return;
         const templateSelect = this.dialog.querySelector('#custom-tracker-template');
         templateSelect.value = section.defaultTemplate;
+        this.initialDate.reset({ hidden: section.defaultTemplate === 'state-reminder' });
         this.dialog.querySelector('#custom-tracker-action').value = (
             ACTION_PRESETS.includes(section.defaultAction)
                 ? section.defaultAction
@@ -2927,6 +2932,7 @@ export class CustomTrackersModule {
         const templateSelect = this.dialog.querySelector('#custom-tracker-template');
         templateSelect.value = tracker?.template || section.defaultTemplate;
         templateSelect.disabled = this.isTrackerTemplateLocked(tracker);
+        this.initialDate.reset({ hidden: Boolean(tracker) || templateSelect.value === 'state-reminder' });
         this.dialog.querySelector('#custom-tracker-name').value = tracker?.name || '';
         this.dialog.querySelector('#custom-tracker-interval').value = (
             tracker?.cadence?.value
@@ -3028,6 +3034,7 @@ export class CustomTrackersModule {
             removeButton.type = 'button';
             removeButton.className = 'icon-btn';
             removeButton.dataset.customTrackerRemoveTime = '';
+            removeButton.dataset.usageControl = 'card-time-remove';
             removeButton.setAttribute('aria-label', 'Eliminar horario adicional');
             removeButton.setAttribute('title', 'Eliminar horario');
             removeButton.style.color = 'var(--status-red)';
@@ -3079,6 +3086,7 @@ export class CustomTrackersModule {
         const isStateReminder = template === 'state-reminder';
 
         try {
+            const initialDate = this.editingId || isStateReminder ? '' : this.initialDate.read();
             let thresholdsReordered = false;
             const thresholds = isStateReminder
                 ? { yellow: 1, orange: 1, red: 1 }
@@ -3170,8 +3178,14 @@ export class CustomTrackersModule {
                     updatedAt: new Date().toISOString()
                 };
             } else {
+                let history = [];
+                if (initialDate && isMedicalStudyTracker(candidate)) {
+                    history = this.app.health.addInitialStudy(candidate.id, initialDate);
+                } else if (initialDate) {
+                    history = [combineLocalDateWithTime(initialDate).toISOString()];
+                }
                 this.registry.trackers.push(candidate);
-                this.registry.histories[candidate.id] = [];
+                this.registry.histories[candidate.id] = history;
             }
 
             this.mirrorLegacyTracker(candidate);

@@ -11,7 +11,11 @@ export class ChargingModule {
         this.root.addEventListener('click',e=>{const b=e.target.closest('[data-charge-action]');if(b)void this.action(b.dataset.chargeAction,b.dataset.id).catch(err=>app.showToast?.(err.message,{tone:'error'}));});
         this.root.addEventListener('change',e=>{if(e.target.name==='charging-view'){this.view=e.target.value;this.render();void this.refreshNotices();}});
         document.getElementById('tabs-container')?.addEventListener('click',()=>{this.render();void this.refreshNotices();});
-        const managerButton=document.createElement('button');managerButton.type='button';managerButton.className='btn btn-secondary';managerButton.textContent='Administrar cargas';
+        const managerButton=document.createElement('button');
+        managerButton.type='button';
+        managerButton.dataset.usageControl='charging-manager';
+        managerButton.className='btn btn-secondary';
+        managerButton.textContent='Administrar cargas';
         document.getElementById('btn-new-custom-tracker')?.after(managerButton);
         managerButton.addEventListener('click',()=>{this.open();this.app.activateSection('higiene-section');this.root.scrollIntoView({block:'start'});});
         window.addEventListener('lifecycle:auth-ready',()=>{this.reset();this.render();void this.refreshNotices();});

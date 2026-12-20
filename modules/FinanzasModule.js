@@ -2460,7 +2460,7 @@ export class FinanzasModule {
         const breakdownHtml = `
             <!-- Freelance -->
             <div style="display:flex; flex-direction:column; gap:6px;">
-                <div id="fin-freelance-trigger" style="display:flex; justify-content:space-between; font-size:0.9rem; cursor:pointer; user-select:none;">
+                <div id="fin-freelance-trigger" data-usage-control="income-detail" style="display:flex; justify-content:space-between; font-size:0.9rem; cursor:pointer; user-select:none;">
                     <span style="color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
                         <i class="ph ph-caret-right" id="fin-freelance-caret" style="transition: transform 0.2s;"></i>
                         <i class="ph ph-briefcase" style="color:var(--primary-color);"></i> Freelance (Proyectos)

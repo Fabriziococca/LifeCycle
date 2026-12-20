@@ -842,6 +842,7 @@ class AppController {
         if (!profileSection) return false;
 
         profileSection.classList.remove('hidden');
+        this.usage?.visit('profile');
         this.activateProfileTab(tabId, {
             persist,
             render: true

@@ -188,8 +188,8 @@ export class HealthModule {
         return true;
     }
 
-    syncStudyHistory(trackerId) {
-        const dates = this.getStudyEntries(trackerId)
+    getStudyDates(trackerId) {
+        return this.getStudyEntries(trackerId)
             .map(entry => {
                 const date = parseDateLocal(entry.date);
                 if (!date) return null;
@@ -197,9 +197,29 @@ export class HealthModule {
                 return date.toISOString();
             })
             .filter(Boolean);
+    }
+
+    storeStudyEntry(entry) {
+        const previous = this.bloodTests;
+        this.bloodTests = [...previous, entry].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+        try {
+            this.saveBloodTests();
+        } catch (error) {
+            this.bloodTests = previous;
+            throw error;
+        }
+    }
+
+    addInitialStudy(trackerId, date) {
+        // Keep the date in the study log as well as the new card's history.
+        this.storeStudyEntry({ id: 'blood_' + Date.now(), trackerId, date, portalUrl: '', fileName: null });
+        return this.getStudyDates(trackerId);
+    }
+
+    syncStudyHistory(trackerId) {
         return this.controller.customTrackers?.replaceTrackerHistory?.(
             trackerId,
-            dates,
+            this.getStudyDates(trackerId),
             { silent: true }
         ) === true;
     }
@@ -451,9 +471,7 @@ export class HealthModule {
                 entry.isCloudFile = true;
             }
 
-            this.bloodTests.push(entry);
-            this.bloodTests.sort((a, b) => new Date(b.date) - new Date(a.date));
-            this.saveBloodTests();
+            this.storeStudyEntry(entry);
             this.syncStudyHistory(this.activeStudyTrackerId);
             this.clearBloodForm({ restoreFocus: true });
             this.render();
@@ -737,6 +755,7 @@ export class HealthModule {
 
         const link = document.createElement('a');
         link.href = url;
+        link.dataset.usageControl = label === 'Web' ? 'study-portal' : 'study-file';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.className = 'btn-text';
@@ -906,6 +925,7 @@ export class HealthModule {
                     if (test.storagePath) {
                         const privateFileButton = document.createElement('button');
                         privateFileButton.type = 'button';
+                        privateFileButton.dataset.usageControl = 'study-file';
                         privateFileButton.className = 'btn-text';
                         privateFileButton.style.color = 'var(--primary-color)';
                         privateFileButton.style.display = 'flex';
@@ -960,6 +980,7 @@ export class HealthModule {
 
                     const deleteButton = document.createElement('button');
                     deleteButton.type = 'button';
+                    deleteButton.dataset.usageControl = 'study-delete';
                     deleteButton.className = 'btn-delete-blood icon-btn icon-btn-sm is-danger';
                     deleteButton.dataset.tooltip = 'Eliminar registro';
                     deleteButton.setAttribute('aria-label', 'Eliminar estudio médico');

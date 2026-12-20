@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { TODAY_QUICK_ACTIONS } from '../product-preferences.mjs';
+import { CATEGORY_NAMES } from '../utils.js';
 
 const allowed = /^[a-zA-Z][\w-]{0,75}$/;
 export function retainPublishedControls(current, previous) {
@@ -26,7 +27,7 @@ export async function inventory(root, html) {
         for (const [,key,value] of src.matchAll(/\bdata-([\w-]+(?:-action|-tab|-choice)|tab|section)="([\w-]+)"/g)) {
             known(key+':'+value);
         }
-        if (helpers[name]) for (const [,value,label] of src.matchAll(/\b(?:btn|button)\('([\w-]+)',\s*(?:'([^']*)')?/g)) {
+        if (helpers[name]) for (const [,value,label] of src.matchAll(/\b(?:btn|button|menuAction)\('([\w-]+)',\s*(?:'([^']*)')?/g)) {
             known(helpers[name]+value,label);
         }
         const tags=/<(button|select|summary|input|a|form)(?=[\s>])(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
@@ -71,6 +72,54 @@ export async function inventory(root, html) {
     for(const key of ['summary','reminders','retainers','subscriptions','projects','history']) known('client-tab:'+key);
     for(const key of ['summary','movements','accounts','budgets','cards']) known('fw-tab:'+key);
     for(const key of ['more','collapse','guide','search-result','search-shortcut','task-shortcut','unmapped']) known('ui:'+key);
+    // Static destinations and controls built with createElement or dynamic template helpers.
+    // Runtime titles, names, values and record identifiers never become catalogue entries.
+    Object.assign(catalog,{
+        'visit:profile':'Perfil',
+        'id:profile-btn':'Abrir Perfil desde la esquina',
+        'id:header-profile-btn':'Abrir Perfil desde el encabezado',
+        'id:btn-new-custom-tracker':'Nueva tarjeta desde Perfil',
+        'id:btn-new-recurring-reminder':'Nuevo recordatorio desde la configuración de avisos',
+        'hub-action:new':'Nuevo recordatorio desde Recordatorios',
+        'custom-manager-action:new':'Nueva tarjeta por sección desde Perfil',
+        'custom-module-runtime-action:new-card':'Nueva tarjeta en la sección activa',
+        'ui:custom-module':'Abrir una sección propia',
+        'ui:task-folder':'Cambiar de carpeta de tareas',
+        'ui:task-project':'Cambiar de proyecto en Tareas',
+        'ui:task-detail':'Abrir el detalle desde el texto de la tarea',
+        'ui:project-status':'Editar el estado de un proyecto',
+        'ui:income-detail':'Desplegar el detalle de ingresos freelance',
+        'ui:charging-manager':'Administrar cargas desde Perfil',
+        'ui:icon-picker':'Explorar íconos',
+        'ui:icon-choice':'Elegir un ícono del catálogo',
+        'ui:time-add':'Agregar horario',
+        'ui:time-remove':'Quitar horario',
+        'ui:alert-time-remove':'Quitar horario en Recordatorios',
+        'ui:card-time-remove':'Quitar horario de tarjeta',
+        'ui:subscription-time-remove':'Quitar horario de suscripción',
+        'ui:study-file':'Abrir archivo del estudio',
+        'ui:study-portal':'Abrir portal del estudio',
+        'ui:study-delete':'Eliminar registro de estudio',
+        'faculty-action:view-overview':'Facultad · Resumen',
+        'faculty-action:view-subjects':'Facultad · Materias',
+        'faculty-action:view-agenda':'Facultad · Agenda',
+        'faculty-action:view-tasks':'Facultad · Pendientes',
+        'fw-action:new-card':'Finanzas · Nueva tarjeta de crédito',
+        'fw-action:new-account':'Finanzas · Nueva cuenta',
+        'fw-action:projects':'Finanzas · Abrir proyectos',
+        'fw-action:saylor':'Finanzas · Abrir Saylor',
+        'fw-action:retainer':'Finanzas · Abrir mantenimiento',
+        'work-action:maintenance-history':'Ver historial de mantenimiento',
+        'appointment-action:controls':'Salud · Controles',
+        'appointment-action:turnos':'Salud · Turnos',
+        'ui:unmapped':'Control sin identificar'
+    });
+    for (const [key,label] of Object.entries(CATEGORY_NAMES)) add('alert-category:'+key,'Avisos · '+label);
+    for (const [key,label] of Object.entries({all:'Todas',hygiene:'Higiene',grooming:'Cuidado',lenses:'Lentes',
+        health:'Salud',vehicle:'Vehículo',custom:'Sección propia'})) add('card-filter:'+key,'Tarjetas · '+label);
+    for (const [key,label] of Object.entries({tecnologia:'Tecnología',cargas:'Cargas',dormitorio_bano:'Dormitorio y baño',
+        cuidado_personal:'Cuidado personal'})) add('visit:hygiene:'+key,'Higiene · '+label);
+    for (const key of Object.keys(catalog).filter(key=>/^(?:faculty-action:view-|appointment-action:(turnos|controls)$|alert-category:)/.test(key))) add('visit:'+key,catalog[key]);
     for(const key of Object.keys(catalog).filter(k=> /^(gym-tab|vehicle-tab|tab|fw-tab|trading-tab|client-tab):/.test(k))) known('visit:'+key,catalog[key]);
     return { catalog:Object.fromEntries(Object.entries(catalog).sort(([a],[b])=>a<b?-1:a>b?1:0)),sources,taggedHtml };
 }

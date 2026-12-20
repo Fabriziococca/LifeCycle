@@ -43,6 +43,7 @@ export function createIconPicker(select, {
     const catalog = documentRef.createElement('details');
     catalog.className = 'icon-picker-catalog';
     const summary = documentRef.createElement('summary');
+    summary.dataset.usageControl = 'icon-picker';
     summary.append(createIconNode(documentRef, 'ph-squares-four'));
     summary.append(` ${catalogLabel}`);
 
@@ -69,6 +70,7 @@ export function createIconPicker(select, {
         button.type = 'button';
         button.className = 'icon-picker-choice';
         button.dataset.iconValue = value;
+        button.dataset.usageControl = 'icon-choice';
         button.setAttribute('role', 'option');
         button.setAttribute('aria-label', label);
         button.setAttribute('title', label);

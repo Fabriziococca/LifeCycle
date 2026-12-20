@@ -3,6 +3,7 @@ export { catalog };
 export const known = key => typeof key === 'string' && Object.hasOwn(catalog,key);
 const sources = new Set(['global','nav','more','search','shortcut','dialog','profile','custom',
     ...Object.keys(catalog).filter(key=>key.startsWith('section:')).map(key=>key.slice(8))]);
+for (const name of [...sources]) if(name==='profile'||name.endsWith('-section')) sources.add('dialog:'+name);
 export function validSample(sample) {
     if (!sample || Object.keys(sample).length!==5 || !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(sample.stream)
         || !/^\d{4}-\d{2}-\d{2}$/.test(sample.day) || !['pc','mobile'].includes(sample.device)

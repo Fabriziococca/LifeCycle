@@ -221,6 +221,7 @@ export class AlertsModule {
                     const removeButton = document.createElement('button');
                     removeButton.type = 'button';
                     removeButton.className = 'icon-btn btn-remove-extra-time';
+                    removeButton.dataset.usageControl = 'alert-time-remove';
                     removeButton.setAttribute('aria-label', 'Eliminar horario adicional');
                     removeButton.setAttribute('title', 'Eliminar horario');
                     removeButton.style.cssText = 'font-size:.85rem;padding:4px;color:var(--status-red);';
