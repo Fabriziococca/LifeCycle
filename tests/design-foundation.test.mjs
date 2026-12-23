@@ -38,3 +38,23 @@ test('self-hosted design assets are included in browser, recovery and native web
     const icons=await readFile(new URL('../vendor/phosphor/phosphor.css',import.meta.url),'utf8');
     for(const font of icons.matchAll(/url\('\.\/(.*?)'\)/g))await access(new URL('../vendor/phosphor/'+font[1],import.meta.url));
 });
+
+test('bundling preserves every Phosphor glyph and both duotone layers',async()=>{
+    const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
+    const {stylesheet}=browserAssetNames(index);
+    const source=await readFile(new URL('../vendor/phosphor/phosphor.css',import.meta.url),'utf8');
+    const published=await readFile(new URL('../'+stylesheet,import.meta.url),'utf8');
+    function glyphs(css) {
+        const result=new Map();
+        const rules=/(\.ph(?:-[a-z]+)?|:is\(\.ph[^)]+\))(\.ph-[\w-]+:(?:before|after))\s*\{\s*content:\s*"([^"]+)"/g;
+        for(const [,selector,icon,value] of css.matchAll(rules)) {
+            const faces=selector.startsWith(':is(')?selector.slice(4,-1).split(','):[selector];
+            const glyph=value.startsWith('\\')?String.fromCodePoint(parseInt(value.slice(1),16)):value;
+            for(const face of faces) result.set(face+icon,glyph);
+        }
+        return result;
+    }
+    const expected=glyphs(source);
+    assert.ok(expected.size>10000);
+    assert.deepEqual(glyphs(published),expected);
+});

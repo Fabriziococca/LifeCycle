@@ -47,10 +47,6 @@ const {
     safeEqualStrings
 } = require('./security-utils');
 const {
-    createInvitedUser,
-    isInvitedRegistrationConfigured
-} = require('./registration-utils');
-const {
     attachPushDeliveryMetadata,
     createPushReceiptCredential,
     createPushTopic,
@@ -293,11 +289,6 @@ const supabase = supabaseUrl
 const hasSupabaseServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
 const schedulerDocuments = new SchedulerDocumentCache(supabase);
 const subscriptionRenewals = new SubscriptionRenewalWorker(supabase);
-const registrationAccessCodeHash = process.env.REGISTRATION_ACCESS_CODE_SHA256 || '';
-const registrationEnabled = isInvitedRegistrationConfigured({
-    authAdmin: hasSupabaseServiceRole ? supabase?.auth?.admin : null,
-    accessCodeHash: registrationAccessCodeHash
-});
 const transcriptionWorker = new TranscriptionWorker({
     enabled: TRANSCRIPTIONS_ENABLED,
     supabase: hasSupabaseServiceRole ? supabase : null
@@ -1705,31 +1696,13 @@ app.get('/api/config', (req, res) => {
         vapidPublicKey: publicKey,
         transcriptionConfigured: transcriptionWorker.runtime.configured,
         transcriptionEnabled: TRANSCRIPTIONS_ENABLED,
-        registrationEnabled
+        registrationEnabled: false
     });
 });
 
-app.post('/api/auth/register', registrationRateLimiter, async (req, res) => {
-    try {
-        const result = await createInvitedUser({
-            authAdmin: hasSupabaseServiceRole ? supabase?.auth?.admin : null,
-            accessCodeHash: registrationAccessCodeHash,
-            email: req.body?.email,
-            password: req.body?.password,
-            accessCode: req.body?.accessCode
-        });
-
-        if (result.internalErrorCode) {
-            const safeCode = result.internalErrorCode.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-            console.warn(`[Auth] No se pudo crear una cuenta invitada. code=${safeCode || 'unknown'}`);
-        }
-        return res.status(result.status).json(result.body);
-    } catch (error) {
-        console.error('[Auth] Falló el registro por invitación:', error?.message || 'unknown');
-        return res.status(500).json({
-            error: 'No se pudo crear la cuenta en este momento. Intentá nuevamente más tarde.'
-        });
-    }
+// Old clients can still show an invitation form. Never pass its input to Auth.
+app.post('/api/auth/register', registrationRateLimiter, (_req, res) => {
+    res.status(403).json({ error: 'El registro de cuentas no está disponible.' });
 });
 
 app.get('/api/rules', (req, res) => {

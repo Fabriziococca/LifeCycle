@@ -31,13 +31,13 @@ exports.runClientSubscriptionsSmoke=async(page,{width,theme})=>{
  await page.locator('#sub-client-scope').selectOption('clients');assert.equal(await page.locator('#subscriptions-list .subscription-card').count(),2);
  assert.equal(await page.locator('#subs-summary-monthly-usd').innerText(),'$45.00 USD');assert.match(await page.locator('#subs-summary-usd-label').innerText(),/Costo mensual de clientes/);
  await page.locator('#sub-client-scope').selectOption('all');assert.equal(await page.locator('#subs-summary-monthly-usd').innerText(),'$10.00 USD');assert.match(await page.locator('#subs-summary-scope-note').innerText(),/45\.00/);
- await page.locator('[data-subscription-filter=canceled]').click();
+ await page.locator('#sub-status-filter').selectOption('canceled');
  assert.equal(await page.locator('#subscriptions-list article.subscription-card').count(),0);
  await page.locator('#subscriptions-list .empty-state').waitFor();
  await page.evaluate(id=>window.lifecycle_controller.notificationsCenter.openItem({module:'subscriptions',id}),snapshot.subs[0].id);
  await page.locator('#subscriptions-list .subscription-card.highlight-target-pulse').waitFor();
  assert.equal(await page.locator('#sub-client-scope').inputValue(),'clients');
- assert.equal(await page.locator('[data-subscription-filter=all]').evaluate(el=>el.classList.contains('active')),true);
+ assert.equal(await page.locator('#sub-status-filter').inputValue(),'all');
  await page.evaluate(()=>window.lifecycle_controller.auth.flushPendingKeySync(true));await page.reload({waitUntil:'networkidle'});
  await page.waitForFunction(()=>window.lifecycle_controller.work.store.state);await page.evaluate(()=>window.lifecycle_controller.activateSection('work-clients-section'));await section.locator('[data-work-action=detail]').click();await section.locator('[data-work-action=client-tab][data-id=subscriptions]').click();
  assert.equal(await section.locator('.subscription-card').count(),2);assert.deepEqual(await page.evaluate(()=>window.lifecycle_controller.finanzas.data.expenses),snapshot.expenses);

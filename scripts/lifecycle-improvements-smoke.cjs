@@ -76,20 +76,20 @@ async function runLifecycleImprovementsSmoke(page, { width, theme }) {
     assert.match(await sub.textContent(), /Gratis ahora/);
     assert.match(await sub.textContent(), /Precio si pagás: \$20.00/);
     assert.equal(await sub.locator('[data-subscription-action="expense"]').count(), 0);
-    await page.locator('[data-subscription-filter="free"]').click();
+    await page.locator('#sub-status-filter').selectOption('free');
     await sub.waitFor();
     await sub.screenshot({ path: `.tmp-sb/ui-smoke/improvements-free-${width}-${theme}.png` });
     await sub.locator('[data-subscription-action="convert-paid"]').click();
     await page.locator('#sub-renewal-date').fill(stamp);
     await page.locator('#subscription-form button[type="submit"]').click();
-    await page.locator('[data-subscription-filter="active"]').click();
+    await page.locator('#sub-status-filter').selectOption('active');
     await sub.waitFor();
     assert.equal(await page.evaluate(id => window.lifecycle_controller.subscriptions.subscriptions.find(s => s.id === id).billingMode, subscriptionId), 'paid');
     assert.equal(await page.evaluate(() => window.lifecycle_controller.finanzas.data.expenses.length), 0);
     await page.evaluate(id => window.lifecycle_controller.subscriptions.openModal(id), subscriptionId);
     await page.locator('#sub-billing-mode').selectOption('trial');
     await page.locator('#subscription-form button[type="submit"]').click();
-    await page.locator('[data-subscription-filter="free"]').click();
+    await page.locator('#sub-status-filter').selectOption('free');
     await sub.locator('[data-subscription-action="decline"]').click();
     await page.getByRole('button', { name: 'Marcar cancelada', exact: true }).click();
     assert.equal(await page.evaluate(id => window.lifecycle_controller.subscriptions.subscriptions.find(s => s.id === id).status, subscriptionId), 'canceled');
@@ -98,16 +98,16 @@ async function runLifecycleImprovementsSmoke(page, { width, theme }) {
         const { upsertRecurringReminder } = await import('/recurring-reminder-utils.mjs');
         const app = window.lifecycle_controller;
         app.alerts.configs = upsertRecurringReminder(app.alerts.configs, { id: 'reminder_qa_pause', name: 'QA recordatorio pausa', category: 'higiene', times: ['09:00', '22:00'] });
-        app.alerts.saveData(); app.openProfileTab('alertas'); app.alerts.activeCategory = 'higiene'; app.alerts.render();
+        app.alerts.saveData(); app.activateSection('personal-reminders-section');
     });
-    const reminder = page.locator('.alert-card-item[data-alert-key="reminder_qa_pause"]');
-    await reminder.locator('[data-recurring-reminder-action="toggle-pause"]').click();
+    const reminder = page.locator('.reminder-row[data-reminder-id="reminder_qa_pause"]');
+    await reminder.locator('[data-hub-action="pause"]').click();
     assert.match(await reminder.textContent(), /Pausado/);
-    await reminder.locator('[data-recurring-reminder-action="edit"]').click();
+    await reminder.locator('[data-hub-action="edit"]').click();
     await page.locator('#recurring-reminder-name').fill('QA recordatorio pausa editado');
     await page.locator('#recurring-reminder-form button[type="submit"]').click();
     assert.equal(await page.evaluate(() => window.lifecycle_controller.alerts.configs.reminder_qa_pause.paused), true);
-    await reminder.locator('[data-recurring-reminder-action="toggle-pause"]').click();
+    await reminder.locator('[data-hub-action="pause"]').click();
     assert.equal(await page.evaluate(() => window.lifecycle_controller.alerts.configs.reminder_qa_pause.paused), false);
 
     await page.evaluate(() => {

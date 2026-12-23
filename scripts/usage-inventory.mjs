@@ -58,6 +58,9 @@ export async function inventory(root, html) {
         });
     }
     const taggedHtml=transform('index.html',html);
+    for (const [,key,label] of html.matchAll(/<option [^>]*data-filter-key="(u[0-9a-f]{12})"[^>]*>([^<]+)<\/option>/g)) {
+        add(key,'Suscripciones · '+label);
+    }
     const modules=(await readdir(path.join(root,'modules'))).filter(f=>f.endsWith('.js') && f!=='UsageDiagnosticsModule.js');
     const roots=(await readdir(root)).filter(f=>f==='app.js'||f.endsWith('.mjs')&&!f.startsWith('usage-'));
     for (const file of [...modules.map(f=>'modules/'+f),...roots].sort()) {
@@ -109,6 +112,7 @@ export async function inventory(root, html) {
         'fw-action:projects':'Finanzas · Abrir proyectos',
         'fw-action:saylor':'Finanzas · Abrir Saylor',
         'fw-action:retainer':'Finanzas · Abrir mantenimiento',
+        'work-action:archive':'Archivar o reactivar cliente',
         'work-action:maintenance-history':'Ver historial de mantenimiento',
         'appointment-action:controls':'Salud · Controles',
         'appointment-action:turnos':'Salud · Turnos',

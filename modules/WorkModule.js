@@ -15,7 +15,16 @@ export class WorkModule {
         this.app=app;this.maintenance=new MaintenanceView(this);this.retainers=new RetainerView(this);this.area='personal';this.store=new WorkStore(app);this.clientId='';this.clientTab='summary';this.archived=false;this.status='open';this.query='';this.error='';this.lastPersonalSectionId=null;
         for(const id of Object.keys(WORK_NAV)) {
             const section=document.getElementById(id);
-            section.addEventListener('click',e=>{const b=e.target.closest('[data-work-action]');if(b)void this.action(b.dataset.workAction,b.dataset.id).catch(err=>app.showMessage({title:'No se pudo completar',message:err.message,tone:'warning'}));});
+            section.addEventListener('click',e=>{
+                const b=e.target.closest('[data-work-action]');
+                if(!b) return;
+                const menu=b.closest('.work-client-menu');
+                if(menu) {
+                    menu.open=false;
+                    menu.querySelector('summary').focus({preventScroll:true});
+                }
+                void this.action(b.dataset.workAction,b.dataset.id).catch(err=>app.showMessage({title:'No se pudo completar',message:err.message,tone:'warning'}));
+            });
             section.addEventListener('change',e=>{if(e.target.name==='work-archive'){this.archived=e.target.value==='archived';this.clientId='';this.render();}if(e.target.name==='work-status'){this.status=e.target.value;this.render();}});
             section.addEventListener('input',e=>{if(e.target.name==='work-search'){this.query=e.target.value;this.renderClientsList();}});
         }
@@ -101,11 +110,23 @@ export class WorkModule {
     clientCards(data) {return `<div class="work-grid">${this.matchingClients(data).map(c=>`<article class="card planning-card work-client-card"><div class="work-client-card-heading"><span class="work-client-avatar" aria-hidden="true">${esc(this.clientInitials(c))}</span><div><h3>${esc(c.name)}</h3><p>${esc(c.contact||'Sin contacto anotado')}</p></div></div><p>${data.links.filter(l=>l.clientId===c.id).length} proyectos · ${data.followups.filter(f=>f.clientId===c.id&&f.status==='open'&&!f.maintenance?.archived).length} pendientes / recordatorios</p>${btn('detail','Abrir ficha',c.id)}</article>`).join('')||'<p>No hay clientes en esta vista.</p>'}</div>`;}
     clientDirectoryRows(data) {return this.matchingClients(data).map(c=>`<button type="button" class="work-client-directory-row ${c.id===this.clientId?'is-active':''}" data-work-action="detail" data-id="${esc(c.id)}" ${c.id===this.clientId?'aria-current="true"':''}><span class="work-client-avatar" aria-hidden="true">${esc(this.clientInitials(c))}</span><span><strong>${esc(c.name)}</strong><small>${data.links.filter(l=>l.clientId===c.id).length} proyectos</small></span><i class="ph ph-caret-right" aria-hidden="true"></i></button>`).join('')||'<p class="planning-hint">No hay clientes con ese nombre.</p>';}
     renderClientsList(){try{const data=this.store.value;const list=document.querySelector('[data-work-clients-list]');if(list)list.innerHTML=this.clientCards(data);const directory=document.querySelector('[data-client-directory-list]');if(directory)directory.innerHTML=this.clientDirectoryRows(data);}catch{}}
+    clientActions(c) {
+        return btn('back','Todos los clientes') + `
+            <details class="custom-tracker-menu work-client-menu">
+                <summary aria-label="Acciones del cliente" data-tooltip="Acciones del cliente">
+                    <i class="ph ph-dots-three" aria-hidden="true"></i>
+                </summary>
+                <div class="custom-tracker-menu-popover">
+                    <button type="button" data-work-action="edit-client" data-id="${esc(c.id)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar ficha</button>
+                    <button type="button" data-work-action="archive" data-id="${esc(c.id)}"><i class="ph ph-archive" aria-hidden="true"></i>${c.archived?'Reactivar':'Archivar'}</button>
+                </div>
+            </details>`;
+    }
     detail(c,data) {
         const links=data.links.filter(l=>l.clientId===c.id), notes=data.notes.filter(n=>n.clientId===c.id).slice().reverse();
         const tabs=[['summary','Resumen'],['reminders','Tarjetas y avisos'],['retainers','Mantenimiento'],['subscriptions','Suscripciones'],['projects','Proyectos'],['history','Historial']];
         const show=tab=>this.clientTab==='summary'||this.clientTab===tab?'':' hidden';
-        return `<div class="work-client-layout"><aside class="work-client-directory" aria-label="Cambiar de cliente"><label class="work-client-search">Buscar cliente<input type="search" name="work-search" class="text-input" value="${esc(this.query)}"></label><div data-client-directory-list>${this.clientDirectoryRows(data)}</div></aside><div class="work-client-body">`+this.heading(`<span class="work-client-title"><span class="work-client-avatar" aria-hidden="true">${esc(this.clientInitials(c))}</span><span>${esc(c.name)}</span></span>`,c.archived?'Cliente archivado · historial conservado':esc(c.contact||'Cliente activo'),btn('back','Todos los clientes')+btn('client','Editar ficha',c.id)+btn('archive',c.archived?'Reactivar':'Archivar',c.id))+
+        return `<div class="work-client-layout"><aside class="work-client-directory" aria-label="Cambiar de cliente"><label class="work-client-search">Buscar cliente<input type="search" name="work-search" class="text-input" value="${esc(this.query)}"></label><div data-client-directory-list>${this.clientDirectoryRows(data)}</div></aside><div class="work-client-body">`+this.heading(`<span class="work-client-title"><span class="work-client-avatar" aria-hidden="true">${esc(this.clientInitials(c))}</span><span>${esc(c.name)}</span></span>`,c.archived?'Cliente archivado · historial conservado':esc(c.contact||'Cliente activo'),this.clientActions(c))+
             (c.context?`<p class="work-text work-client-context">${esc(c.context)}</p>`:'')+
             `<nav class="work-client-tabs" aria-label="Secciones de la ficha">${tabs.map(([id,label])=>`<button type="button" data-work-action="client-tab" data-id="${id}" aria-pressed="${this.clientTab===id}">${label}</button>`).join('')}</nav>`+
             `<div class="client-reminders${show('reminders')}">${this.maintenance.section(c,data)}</div><div class="client-retainers${show('retainers')}">${this.retainers.section(c)}</div><section class="client-subscriptions${show('subscriptions')}"><header class="planning-heading"><div><h3>Suscripciones del cliente</h3><p>Los mismos ciclos y avisos de Suscripciones, vinculados a ${esc(c.name)}.</p></div>${btn('subscription-new','Nueva suscripción',c.id,c.archived?'disabled':'')}</header><div class="work-grid">${this.app.subscriptions?.clientItems(c.id).map(s=>this.app.subscriptions.renderCard(s,{clientContext:true})).join('')||'<p>Sin suscripciones de este cliente.</p>'}</div></section><section class="client-projects${show('projects')}"><header class="planning-heading"><h3>Proyectos de ${esc(c.name)}</h3>${btn('link','Vincular un proyecto a este cliente',c.id,c.archived?'disabled':'')}</header><p>Cada proyecto pertenece a un solo cliente. Cambiar o quitar un vínculo requiere una selección explícita.</p><div class="work-grid">${links.map(l=>`<article class="card planning-card"><h4>${esc(this.projectName(l.projectId))}</h4><p>${this.projects.some(p=>String(p.id)===l.projectId)?'Activo':'Histórico / no disponible'}</p><div class="planning-actions">${btn('project','Abrir proyecto',l.projectId)}${btn('tasks','Ver tareas',l.projectId)}${btn('relink','Cambiar cliente / desvincular',l.projectId)}</div></article>`).join('')||'<p>Sin proyectos vinculados. Los recordatorios y mantenimientos pueden pertenecer sólo al cliente.</p>'}</div></section>`+
@@ -138,8 +159,10 @@ export class WorkModule {
         if(action==='settings') {
             const s=data.settings;
             planningDialog(this.app,'Avisos de Trabajo',`<label><input type="checkbox" name="dailyEnabled" ${s.dailyEnabled?'checked':''}> Recibir resumen diario si hay pendientes, recordatorios o cobros por confirmar</label>${field('Hora Argentina','dailyTime',s.dailyTime,'time','required')}<p>Los avisos individuales se configuran en cada recordatorio, pendiente o mantenimiento mensual. Ambos son opcionales y dejan de enviarse al resolver o archivar.</p>`,async f=>{data.settings.dailyEnabled=f.has('dailyEnabled');data.settings.dailyTime=f.get('dailyTime');await save();});
-        } else if(action==='client') {
-            const c=data.clients.find(c=>c.id===id),newId=c?.id||crypto.randomUUID();
+        } else if(action==='client'||action==='edit-client') {
+            const c=data.clients.find(c=>c.id===id);
+            if(action==='edit-client'&&!c)return;
+            const newId=c?.id||crypto.randomUUID();
             planningDialog(this.app,c?'Editar cliente':'Nuevo cliente',`${field('Nombre','name',c?.name||'','text','required maxlength="120"')}${field('Contacto / referencia (opcional)','contact',c?.contact||'','text','maxlength="300"')}<label>Contexto<textarea class="text-input" name="context" maxlength="2000">${esc(c?.context||'')}</textarea></label><p>Podés tener varios proyectos por cliente. Los nombres iguales no se fusionan.</p>`,async f=>{const item={...c,id:newId,name:f.get('name').trim(),contact:f.get('contact').trim(),context:f.get('context').trim(),archived:c?.archived||false,updatedAt:stamp()};if(c)data.clients=data.clients.map(x=>x.id===c.id?item:x);else data.clients=[...data.clients.filter(x=>x.id!==newId),item];await save();this.clientId=item.id;if(this.guideClientTab){this.clientTab=this.guideClientTab;this.guideClientTab=null;}this.app.activateSection('work-clients-section');this.render();});
         } else if(action==='archive'||action==='delete-client') {
             const c=data.clients.find(x=>x.id===id);if(!c)return;

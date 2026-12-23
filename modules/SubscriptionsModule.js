@@ -167,13 +167,9 @@ export class SubscriptionsModule {
         document.getElementById('btn-new-subscription')?.addEventListener('click', event => {
             this.openModal(null, event.currentTarget);
         });
-        document.querySelectorAll('[data-subscription-filter]').forEach(button => {
-            button.addEventListener('click', () => {
-                document.querySelectorAll('[data-subscription-filter]')
-                    .forEach(item => item.classList.toggle('active', item === button));
-                this.activeFilter = button.dataset.subscriptionFilter;
-                this.renderList();
-            });
+        document.getElementById('sub-status-filter')?.addEventListener('change', event => {
+            this.activeFilter = event.target.value;
+            this.renderList();
         });
 
         document.getElementById('sub-client-scope')?.addEventListener('change', event => {
@@ -292,9 +288,8 @@ export class SubscriptionsModule {
         if (scope) scope.value = this.clientScope;
         if (!this.getFilteredSubscriptions().includes(subscription)) {
             this.activeFilter = 'all';
-            document.querySelectorAll('[data-subscription-filter]').forEach(button => {
-                button.classList.toggle('active', button.dataset.subscriptionFilter === 'all');
-            });
+            const filter = document.getElementById('sub-status-filter');
+            if (filter) filter.value = this.activeFilter;
         }
     }
 

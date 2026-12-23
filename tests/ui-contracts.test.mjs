@@ -847,7 +847,7 @@ test('vehicle cards are configurable without losing legacy data paths', async ()
     assert.match(serverSource, /buildVehicleCatalogNotification/);
 });
 
-test('access gate supports server-controlled invitation registration', async () => {
+test('account creation stays closed even with legacy invitation settings', async () => {
     const index = await readFile(path.join(ROOT, 'index.html'), 'utf8');
     const authSource = await readFile(
         path.join(ROOT, 'modules', 'AuthSyncModule.js'),
@@ -856,15 +856,12 @@ test('access gate supports server-controlled invitation registration', async () 
     const serverSource = await readFile(path.join(ROOT, 'server.js'), 'utf8');
     const envExample = await readFile(path.join(ROOT, '.env.example'), 'utf8');
 
-    assert.match(index, /id="access-open-registration"/);
-    assert.match(index, /id="access-registration-form"/);
-    assert.match(index, /Código de invitación/);
-    assert.match(authSource, /registrationEnabled/);
-    assert.match(authSource, /\/api\/auth\/register/);
-    assert.match(serverSource, /REGISTRATION_ACCESS_CODE_SHA256/);
-    assert.match(serverSource, /supabase\?\.auth\?\.admin/);
-    assert.doesNotMatch(index, /REGISTRATION_ACCESS_CODE_SHA256/);
-    assert.match(envExample, /REGISTRATION_ACCESS_CODE_SHA256=/);
+    assert.match(index, /id="access-gate-form"/);
+    assert.doesNotMatch(index, /access-.*registration|Código de invitación/);
+    assert.doesNotMatch(authSource, /registerInvitedAccount|registrationEnabled|\/api\/auth\/register|\.signUp\(/);
+    assert.match(serverSource, /registrationEnabled: false/);
+    assert.doesNotMatch(serverSource, /createInvitedUser|REGISTRATION_ACCESS_CODE_SHA256|\.createUser\(/);
+    assert.doesNotMatch(envExample, /REGISTRATION_ACCESS_CODE_SHA256/);
 });
 
 test('push management distinguishes devices, provider acceptance and failures', async () => {

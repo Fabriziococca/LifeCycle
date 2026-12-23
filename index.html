@@ -38,7 +38,7 @@
     <!-- Resumable uploads for imported media larger than 6 MB -->
     <script src="vendor/tus.min.js?v=4.3.1"></script>
     <!-- Styles -->
-    <link rel="stylesheet" href="app.styles.0b0d7a8366482dde.css" onerror="this.dataset.loadFailed='true'">
+    <link rel="stylesheet" href="app.styles.739271d2747c9f8b.css" onerror="this.dataset.loadFailed='true'">
 </head>
 <body>
     <div id="access-gate" class="access-gate" aria-live="polite">
@@ -69,42 +69,6 @@
                 <button type="submit" class="btn btn-primary access-gate-submit" data-usage=u841713dee62c>
                     <i class="ph ph-sign-in"></i> Entrar a LifeCycle
                 </button>
-                <button id="access-open-registration" type="button" class="btn btn-secondary access-gate-register hidden">
-                    <i class="ph ph-user-plus"></i> Crear una cuenta
-                </button>
-            </form>
-
-            <form id="access-registration-form" class="access-gate-form hidden" autocomplete="on">
-                <div class="access-gate-form-heading">
-                    <h2>Crear cuenta</h2>
-                    <p>Necesitás el código de invitación que te compartió el administrador.</p>
-                </div>
-                <div class="input-group">
-                    <label for="access-registration-code">Código de invitación</label>
-                    <input type="password" id="access-registration-code" class="text-input" autocomplete="off" required minlength="8" maxlength="256">
-                </div>
-                <div class="input-group">
-                    <label for="access-registration-email">Correo electrónico</label>
-                    <input type="email" id="access-registration-email" class="text-input" autocomplete="email" required maxlength="254">
-                </div>
-                <div class="input-group">
-                    <label for="access-registration-password">Contraseña</label>
-                    <input type="password" id="access-registration-password" class="text-input" autocomplete="new-password" required minlength="12" maxlength="128">
-                    <small>Usá al menos 12 caracteres.</small>
-                </div>
-                <div class="input-group">
-                    <label for="access-registration-password-confirm">Repetir contraseña</label>
-                    <input type="password" id="access-registration-password-confirm" class="text-input" autocomplete="new-password" required minlength="12" maxlength="128">
-                </div>
-                <p id="access-registration-error" class="access-gate-error hidden"></p>
-                <div class="access-gate-registration-actions">
-                    <button id="access-cancel-registration" type="button" class="btn btn-secondary">
-                        Volver
-                    </button>
-                    <button id="access-submit-registration" type="submit" class="btn btn-primary">
-                        <i class="ph ph-user-plus"></i> Crear cuenta
-                    </button>
-                </div>
             </form>
 
             <div id="access-gate-unavailable" class="access-gate-state hidden">
@@ -1944,10 +1908,9 @@
 
 
         <!-- SECCIÓN: SUSCRIPCIONES (Fase C) -->
-        <section id="suscripciones-section" class="main-section hidden">
+        <section id="suscripciones-section" class="main-section hidden" aria-label="Suscripciones">
             <header class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h2>Suscripciones</h2>
                     <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">Control de servicios recurrentes, costos mensuales y fechas de renovación.</p>
                 </div>
                 <button type="button" id="btn-new-subscription" class="btn btn-primary">
@@ -1956,36 +1919,44 @@
             </header>
 
             <!-- Métricas resumen -->
-            <div class="summary-metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-                <div class="card" style="padding: 1.25rem;">
-                    <span id="subs-summary-usd-label" style="font-size: 0.8rem; color: var(--text-secondary);">Tu gasto mensual (USD)</span>
-                    <h3 id="subs-summary-monthly-usd" style="margin: 0.35rem 0 0 0; font-size: 1.45rem; color: var(--text-primary);">$0.00 USD</h3>
+            <div class="summary-metrics-grid">
+                <div class="card">
+                    <span id="subs-summary-usd-label">Tu gasto mensual (USD)</span>
+                    <h3 id="subs-summary-monthly-usd">$0.00 USD</h3>
                 </div>
-                <div class="card" style="padding: 1.25rem;">
-                    <span id="subs-summary-ars-label" style="font-size: 0.8rem; color: var(--text-secondary);">Tu gasto mensual (ARS est.)</span>
-                    <h3 id="subs-summary-monthly-ars" style="margin: 0.35rem 0 0 0; font-size: 1.45rem; color: var(--text-primary);">—</h3>
+                <div class="card">
+                    <span id="subs-summary-ars-label">Tu gasto mensual (ARS est.)</span>
+                    <h3 id="subs-summary-monthly-ars">—</h3>
                 </div>
-                <div class="card" style="padding: 1.25rem;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Renovaciones próximas (7 días)</span>
-                    <h3 id="subs-summary-upcoming" style="margin: 0.35rem 0 0 0; font-size: 1.45rem; color: var(--text-primary);">0</h3>
+                <div class="card">
+                    <span>Renovaciones próximas (7 días)</span>
+                    <h3 id="subs-summary-upcoming">0</h3>
                 </div>
-                <div class="card" style="padding: 1.25rem;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Total de suscripciones</span>
-                    <h3 id="subs-summary-total" style="margin: 0.35rem 0 0 0; font-size: 1.45rem; color: var(--text-primary);">0</h3>
+                <div class="card">
+                    <span>Total de suscripciones</span>
+                    <h3 id="subs-summary-total">0</h3>
                 </div>
             </div>
 
             <p id="subs-summary-scope-note" class="fw-note">Sólo tus suscripciones propias se pueden registrar como gastos en Finanzas.</p>
-            <!-- Filtros -->
-            <div class="tabs-container" style="display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap;">
-                <button type="button" class="tab-btn active" data-subscription-filter="all" data-usage=ud653cdcb19f7>Todas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="active" data-usage=u9389d8acefd7>Activas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="free" data-usage=u42f276871140>Gratuitas / Pruebas</button>
-                <button type="button" class="tab-btn" data-subscription-filter="expiring" data-usage=u4cdb3727260d>Por vencer (7d)</button>
-                <button type="button" class="tab-btn" data-subscription-filter="canceled" data-usage=u551839701f05>Canceladas / Pausadas</button>
+            <div class="subscription-filters">
+                <label class="planning-filter" for="sub-client-scope">Suscripciones de
+                    <select id="sub-client-scope" class="text-input">
+                        <option value="own">Propias</option>
+                        <option value="clients">Clientes</option>
+                        <option value="all">Todas</option>
+                    </select>
+                </label>
+                <label class="planning-filter" for="sub-status-filter">Mostrar
+                    <select id="sub-status-filter" class="text-input">
+                        <option value="all" data-filter-key="ud653cdcb19f7">Todas</option>
+                        <option value="active" data-filter-key="u9389d8acefd7">Activas</option>
+                        <option value="free" data-filter-key="u42f276871140">Gratuitas / Pruebas</option>
+                        <option value="expiring" data-filter-key="u4cdb3727260d">Por vencer (7 días)</option>
+                        <option value="canceled" data-filter-key="u551839701f05">Canceladas / Pausadas</option>
+                    </select>
+                </label>
             </div>
-
-            <label class="planning-filter" for="sub-client-scope">Suscripciones de<select id="sub-client-scope" class="text-input"><option value="own">Propias</option><option value="clients">Clientes</option><option value="all">Todas</option></select></label>
             <!-- Grilla de suscripciones -->
             <div id="subscriptions-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem;">
                 <!-- Dinámico -->
@@ -4179,7 +4150,7 @@
             window.setTimeout(window.lifecycleBootFailure, 30000);
         })();
     </script>
-    <script type="module" src="app.bundle.47ac170d8f93124a.js" onerror="window.lifecycleBootFailure()"></script>
+    <script type="module" src="app.bundle.221d91397dccf625.js" onerror="window.lifecycleBootFailure()"></script>
     <script>
         if (!window.__LIFECYCLE_IS_NATIVE__ && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {

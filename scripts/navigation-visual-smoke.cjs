@@ -78,5 +78,26 @@ exports.runNavigationVisualSmoke = async (page, {width, theme}) => {
         });
         assert.ok(navContrast>=4.5,`Selected navigation contrast ${navContrast} at ${width}/${theme}`);
     }
+    if (width>=1100) {
+        const original = page.viewportSize();
+        await page.evaluate(()=>window.lifecycle_controller.activateSection('higiene-section'));
+        for (const w of [width,1024,768]) {
+            await page.setViewportSize({width:w,height:480});
+            const geometry = await page.evaluate(async()=>{
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                const nav=document.getElementById('main-nav');
+                const profile=document.getElementById('profile-btn').getBoundingClientRect();
+                const last=[...nav.querySelectorAll('.nav-btn')].filter(b=>b.offsetHeight).at(-1);
+                nav.scrollTop=nav.scrollHeight;
+                return {
+                    scrolls:nav.scrollTop>0,
+                    separate:nav.getBoundingClientRect().bottom<=profile.top,
+                    reachable:last.getBoundingClientRect().bottom<=profile.top && profile.bottom<=innerHeight
+                };
+            });
+            assert.deepEqual(geometry,{scrolls:true,separate:true,reachable:true});
+        }
+        await page.setViewportSize(original);
+    }
     await page.screenshot({path:`.tmp-sb/ui-smoke/${width}-${theme}-navigation-fixed.png`,fullPage:false});
 };

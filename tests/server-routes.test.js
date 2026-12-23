@@ -143,7 +143,7 @@ test('native Android origin can call the API while arbitrary origins receive no 
     assert.equal(untrustedResponse.headers.get('access-control-allow-origin'), null);
 });
 
-test('invited registration fails closed without backend secrets', async () => {
+test('legacy invitation requests return forbidden', async () => {
     const response = await fetch(`${baseUrl}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -155,7 +155,7 @@ test('invited registration fails closed without backend secrets', async () => {
     });
     const result = await response.json();
 
-    assert.equal(response.status, 503);
+    assert.equal(response.status, 403);
     assert.match(result.error, /no está disponible/i);
 });
 

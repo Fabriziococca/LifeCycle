@@ -64,6 +64,14 @@ const path=require('node:path');
             await page.locator('#global-search-input').fill('calorías');
             await page.getByRole('option',{name:/Editar una comida/}).click();
             assert.equal(await page.locator('[data-gym-tab=nutrition]').getAttribute('aria-pressed'),'true');
+            await page.evaluate(()=>window.lifecycle_controller.activateSection('suscripciones-section'));
+            const filter=page.locator('#sub-status-filter');
+            assert.equal(await filter.inputValue(),'all');
+            for (const choice of ['active','free','expiring','canceled','all']) {
+                // selectOption dispatches a synthetic change. Only real input is counted.
+                await filter.press(choice==='all'?'Home':'ArrowDown');
+                assert.equal(await filter.inputValue(),choice);
+            }
             await page.evaluate(()=>window.lifecycle_controller.usage.flush());
             await page.reload();
             fail=false;
@@ -76,6 +84,7 @@ const path=require('node:path');
             for (const key of [
                 mobile?'id:header-profile-btn':'id:profile-btn','visit:profile',
                 ...['notificaciones','instalacion','backup','seguimientos'].flatMap(t=>['tab:'+t,'visit:tab:'+t]),
+                'ud653cdcb19f7','u9389d8acefd7','u42f276871140','u4cdb3727260d','u551839701f05',
                 'tab:alertas','visit:personal-reminders-section','hub-action:new',
                 'id:btn-new-custom-tracker','card-filter:hygiene','visit:hygiene:dormitorio_bano',
                 ...['subjects','agenda','tasks','overview'].map(t=>'faculty-action:view-'+t)

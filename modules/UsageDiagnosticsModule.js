@@ -4,6 +4,12 @@ const controls='button,select,summary,a[href],input:is([type=checkbox],[type=rad
 const field='select,input:is([type=checkbox],[type=radio],[type=file],[type=range])';
 const queuePrefix='lc-usage-v1/';
 function controlKey(el) {
+    // Keep the five historical button keys. Only the displayed choice is exposed.
+    // Never read the option value or label into a sample.
+    if(el.id==='sub-status-filter') {
+        const choice=el.selectedOptions?.[0]?.dataset.filterKey;
+        if(choice && known(choice)) return choice;
+    }
     const d=el.dataset;
     const special=[
         d.usageControl && 'ui:'+d.usageControl,

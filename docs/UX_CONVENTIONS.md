@@ -307,3 +307,14 @@ parte de estas reglas. No reemplazan la verificación funcional en navegador.
   cantidad, importes y total. Respeta mes/filtros y rechaza tandas obsoletas completas.
 - Registrar cuentas y conversiones es opcional; no hay compra de dólares ni
   conexión bancaria. Convertir entre cuentas no duplica ingresos ni gastos.
+
+## Suscripciones y ficha de cliente
+
+- La vista inicial muestra todas las propias. «Suscripciones de» elige quién
+  paga y «Mostrar» filtra el estado de la lista. Los totales respetan el pagador.
+  Un aviso abre la suscripción correcta aunque el filtro anterior la ocultara.
+- Mantener el regreso al listado y las acciones habituales visibles. Editar
+  ficha y Archivar o Reactivar están en el menú de la ficha. El archivo sigue
+  solicitando confirmación y conserva el historial.
+- Desde 768 px el área desplazable de módulos termina antes del botón de Perfil.
+  Verificar también la barra contraída y las alturas reducidas.

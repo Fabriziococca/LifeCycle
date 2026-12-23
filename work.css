@@ -41,3 +41,34 @@
 .work-followups-grid .planning-actions { flex-wrap:wrap; }
 .work-followups-grid .cycle-rule { font-size:.76rem; }
 .work-followups-grid:empty::before { content:'No hay seguimientos en esta vista.'; color:var(--text-secondary); }
+
+.work-client-body > .planning-heading > .planning-actions { margin-block: 0; flex-wrap: nowrap; }
+.work-client-menu { margin-left: auto; }
+.work-client-menu summary { width: 44px; height: 44px; font-size: 1.25rem; }
+.work-client-menu .custom-tracker-menu-popover button { min-height: 44px; font-size: .875rem; }
+.summary-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.summary-metrics-grid .card { min-width: 0; padding: 1.25rem; }
+.summary-metrics-grid span { font-size: .8rem; color: var(--text-secondary); }
+.summary-metrics-grid .card h3 { margin: .35rem 0 0; font-size: 1.45rem; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+    .summary-metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 1rem; }
+    .summary-metrics-grid .card { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
+    .summary-metrics-grid .card h3 { font-size: 1.1rem; }
+}
+.subscription-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 180px) minmax(0, 260px);
+    gap: 12px;
+    margin: 16px 0 20px;
+}
+.subscription-filters .planning-filter { min-width: 0; margin: 0; font-size: .85rem; color: var(--text-secondary); }
+.subscription-filters select { width: 100%; min-width: 0; min-height: 44px; }
+@media (max-width: 510px) {
+    .subscription-filters { grid-template-columns: minmax(0, 1fr); }
+    .subscription-filters .planning-filter { max-width: none; }
+}

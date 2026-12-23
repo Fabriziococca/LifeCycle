@@ -84,6 +84,13 @@ días de calendario. Separar datos previos y posteriores por día completo
 y marcar el 20/12 como mixto. No suspender el estudio ni modificar la
 visibilidad por el resultado del informe.
 
+El 23/12 se agruparon los estados de Suscripciones en Mostrar. Se mantienen
+los cinco códigos históricos. Desde ese cambio sólo la opción seleccionada
+cuenta como expuesta y se registra un uso al cambiar la selección. Antes
+podían estar expuestas las cinco a la vez. Interpretar el día como mixto.
+En Clientes, la edición de la ficha tiene código propio desde ese cambio.
+Antes compartía código con el alta. El menú de la ficha se mide por separado.
+
 ### Referencias
 
 [Última vista del usuario](../ui-state.mjs) · [Navegación](../app.js) · [Atajos de Hoy](../modules/TodayModule.js) · [Visibilidad de módulos](../modules/CustomTrackersModule.js) · [Actividad técnica de Push](../push-management.js)
