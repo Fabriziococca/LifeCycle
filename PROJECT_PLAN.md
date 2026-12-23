@@ -1,6 +1,6 @@
 # Plan de continuidad de LifeCycle
 
-Actualizado el 20/12/2026. Ver PROJECT_STATE.md para la última publicación y sus verificaciones.
+Actualizado el 23/12/2026. Ver PROJECT_STATE.md para la última publicación y sus verificaciones.
 
 ## Estado reconciliado
 | Frente | Estado vigente | Evidencia / límites |
@@ -18,7 +18,8 @@ Actualizado el 20/12/2026. Ver PROJECT_STATE.md para la última publicación y s
 | Clientes, mantenimiento, turnos y tarjetas | Implementado/publicado | Fuentes por dominio enlazadas en PROJECT_MASTER.md; no nueva tanda pendiente |
 | Finanzas USD/ARS y gráfico combinado | Implementado/publicado | docs/FINANZAS_MULTIMONEDA_2026-10-23.md; datos estimados no se inventan como originales |
 | Trading multihorario y renovaciones sin navegador | Pendientes históricos resueltos por ampliación 18/10 | docs/TRADING_Y_RENOVACIONES_2026-10-18.md; pruebas físicas tienen cobertura acotada |
-| Suscripciones de clientes | Implementado/publicado; regla de pagador corregida el 04/11 | Última tanda ab2b87c; PROJECT_STATE.md y recibo específico |
+| Acceso y rendimiento | Publicado el 23/12 | f223557. Altas cerradas y estilos optimizados. El cliente de Supabase conserva su política de versiones. |
+| Suscripciones y Clientes | Publicado el 23/12 | f223557. Filtros agrupados, menú de la ficha y mejora en móvil. Se conserva la separación de pagadores de ab2b87c. |
 | Transcripciones, biblioteca/IA integrada | ARCHIVADO como producto | Conservar código/datos. No READY. No volver a habilitar por el plan antiguo |
 | APK/Android nativo y avisos locales offline | DIFERIDO | No hay nueva autorización ni validación física nativa por inferir de QA web |
 | Escritura offline o nueva arquitectura externa | PROPUESTA, no implementación aprobada | Recuperación cifrada sí es sólo lectura |

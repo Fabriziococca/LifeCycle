@@ -1,6 +1,13 @@
 # Estado actual de LifeCycle
 
-Actualizado el 20/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+Actualizado el 23/12/2026. Leer junto a PROJECT_PLAN.md y DECISIONS.md.
+
+## Acceso, Suscripciones, Clientes y rendimiento del 23/12
+
+- [Producción](https://lifecycle-gfvo.onrender.com/) en `f223557` desde las 01:10 de Argentina. [CI correcta](https://github.com/Fabriziococca/LifeCycle/actions/runs/51244207976) y [despliegue manual](https://dashboard.render.com/web/srv-dci0nflg1s2s739saqug/deploys/dep-dclkj8ss728c73f9tcqg). Revisión de health y hashes de JS y CSS confirmados. Avisos y renovaciones con ciclos exitosos a las 01:10 y sin fallos consecutivos. Muestra de 50 entradas de logs sin advertencias ni errores.
+- Alta pública de Supabase desactivada. LifeCycle devuelve `registrationEnabled: false`, sin formulario de alta. La ruta anterior respondió 403 a un envío vacío. Las cuentas existentes, los datos y las versiones de Supabase no se modificaron. El servidor usa el archivo de bloqueo de npm. El navegador sigue la rama 2 y fijar su versión requiere una decisión posterior.
+- Estilos de 1.033.102 a 621.767 bytes. Transferencia Brotli de 147.009 a 88.746 bytes al abrir la página pública con caché vacía en Chrome a 1440 y 390 px. Ambos arranques sin fallos. El ahorro del 39,6 % es del CSS transferido. En comparación con las mismas fuentes sin compactar, coincidieron las 12 capturas de Higiene, Suscripciones y Clientes en ambos temas y tamaños.
+- Pasaron 577 pruebas de Node, incluyendo la equivalencia de 10.672 reglas de iconos, y la verificación de los paquetes. Recorridos con datos sintéticos de los filtros, gastos separados, menú de cliente, teclado, archivo y reactivación, seguimiento y navegación. Sin solapamiento de Perfil en las alturas ensayadas. Auditoría de 37 vistas en siete anchos y ambos temas. Sin sesión personal, QA autenticada en producción ni teléfono físico en estas pruebas.
 
 ## Fecha inicial y cobertura de uso del 20/12
 
@@ -137,4 +144,4 @@ Regla: las suscripciones vinculadas a clientes las pagan ellos. cost/currency so
 - Automatización Codex Revisión de Supabase LifeCycle cada 5 días: PAUSED, id revisi-n-diaria-de-supabase-lifecycle, heartbeat ligado al chat anterior. No reanudar, duplicar ni trasladar por esta migración. Es diferente del scheduler operativo de avisos de LifeCycle, que sigue activo en Render.
 
 ## Próxima acción
-Al cumplir 30 días de medición, hacer una revisión de solo lectura por días de exposición, uso y dispositivo. Hay una revisión local única programada. Separar los períodos anterior y posterior a las dos actualizaciones del 20/12 y tratar esa fecha como mixta. Se mantiene la ventana de 90 días. La simplificación de filtros de Suscripciones sigue como propuesta. Mantener sin cambios el registro por invitación hasta una decisión expresa.
+Al cumplir 30 días de medición, hacer una revisión de solo lectura por días de exposición, uso y dispositivo. Hay una revisión local única programada. Separar los períodos de las actualizaciones del 20/12 y del 23/12 y tratar ambas fechas como mixtas. Consultar [los cambios de exposición de filtros y edición de clientes](docs/PROPUESTA_DIAGNOSTICO_DE_USO.md). Se mantiene la ventana de 90 días.

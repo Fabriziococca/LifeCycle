@@ -19,6 +19,7 @@ Arquitectura: frontend HTML/CSS/JavaScript modular; bundle esbuild publicado; No
 | Tema | Fuente |
 | --- | --- |
 | Convenciones de interfaz | docs/UX_CONVENTIONS.md |
+| Acceso sólo para cuentas existentes | docs/OPERACION_Y_VERIFICACION.md y server.js |
 | Personal/Trabajo y recordatorios compartidos | docs/ORGANIZACION_Y_DISENO_2026-10-21.md |
 | Diseño actual y prototipo aprobado | docs/REDISENO_VISUAL_2026-10-25.md; design-preview.html; qa-preview/visual-2026-10-25/ |
 | Arranque, bundle y HTTP/2 | docs/ARRANQUE_HTTP2_2026-10-25.md |
